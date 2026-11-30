@@ -68,7 +68,7 @@
       </div>
       <h1>Agent Harness架构讲解</h1>
       <div class="tag-list"><a href="/search/?tag=AI%20Agent"># AI Agent</a></div>
-      <p class="article-source">来源：Notion · 最近更新 <time datetime="2026-11-29T11:50:00.000Z">2026.11.29</time></p>
+      <p class="article-source">来源：Notion · 最近更新 <time datetime="2026-11-30T01:54:00.000Z">2026.11.30</time></p>
       
     </header>
     <details class="reading-outline"><summary>本篇目录</summary><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%BA%94%E5%B1%82%E8%81%8C%E8%B4%A3%EF%BC%9A%E4%BB%8E%E8%AF%B7%E6%B1%82%E6%8E%A5%E5%85%A5%E5%88%B0%E5%8F%97%E6%8E%A7%E6%89%A7%E8%A1%8C"><span class="toc-text">五层职责：从请求接入到受控执行</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%8E%A5%E5%85%A5%E4%B8%8E%E4%BC%9A%E8%AF%9D%E5%B1%82%EF%BC%9A%E6%89%BF%E6%8E%A5%E8%AF%B7%E6%B1%82%E4%B8%8E%E4%BA%A4%E4%BA%92"><span class="toc-text">接入与会话层：承接请求与交互</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BB%BB%E5%8A%A1%E4%B8%8E%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B1%82%EF%BC%9A%E5%AE%9A%E4%B9%89%E7%9B%AE%E6%A0%87%E4%B8%8E%E6%8E%A8%E7%90%86%E8%BE%93%E5%85%A5"><span class="toc-text">任务与上下文层：定义目标与推理输入</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Agent%E8%BF%90%E8%A1%8C%E6%97%B6%E5%B1%82%EF%BC%9A%E9%A9%B1%E5%8A%A8%E5%BE%AA%E7%8E%AF%E3%80%81%E7%8A%B6%E6%80%81%E8%BF%81%E7%A7%BB%E4%B8%8E%E9%AA%8C%E6%94%B6"><span class="toc-text">Agent运行时层：驱动循环、状态迁移与验收</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%83%BD%E5%8A%9B%E6%8E%A5%E5%85%A5%E5%B1%82%EF%BC%9A%E9%80%82%E9%85%8D%E6%8E%A5%E5%8F%A3%E3%80%81%E5%88%86%E6%B4%BE%E8%B0%83%E7%94%A8"><span class="toc-text">能力接入层：适配接口、分派调用</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%89%A7%E8%A1%8C%E7%8E%AF%E5%A2%83%E5%B1%82%EF%BC%9A%E6%98%8E%E7%A1%AE%E5%8A%A8%E4%BD%9C%E5%8F%91%E7%94%9F%E7%9A%84%E4%BD%8D%E7%BD%AE%E4%B8%8E%E9%9A%94%E7%A6%BB%E8%BE%B9%E7%95%8C"><span class="toc-text">执行环境层：明确动作发生的位置与隔离边界</span></a></li></ol></li></ol></details>
@@ -152,9 +152,28 @@
 <li><b>会话 ≠ 任务：</b> 就像你在同一个微信聊天框（会话）里可以先后派发 3 个不同的活（任务），每个任务必须有独立 ID。</li>
 <li><b>断线不丢活：</b> 接口连接和后台任务是解耦的。就算用户关了网页，后台照样跑；用户回来时再通过轮询、SSE（单向推送进度）或 WebSocket（双向实时交互）查看进度、点“同意审批”或拿最终简报。</li>
 </ul>
-<h2 id="任务与上下文层：定义目标与推理输入"><a href="#任务与上下文层：定义目标与推理输入" class="headerlink" title="任务与上下文层：定义目标与推理输入"></a>任务与上下文层：定义目标与推理输入</h2><p>任务契约描述目标、输入、完成条件和预算；指令与 Skills 组织角色、领域知识及操作流程。上下文编排器在每轮推理前装入目标、近期消息、工具结果和相关资料，压缩历史并保留关键决定与证据位置。大结果放入制品存储，只向模型提供摘要和引用。</p>
-<p>配置可以先用 Git 管理 Markdown&#x2F;YAML，并记录指令与 Skills 的版本。检索、长期记忆按需接入：文档摄取与检索可以复用LlamaIndex，语义检索可评估pgvector。长期记忆还需管理来源、权限和有效期。运行状态保存进度，RAG 检索知识，长期记忆复用跨任务信息，三者职责不同，不必统一塞进向量库。</p>
-<h2 id="Agent运行时层：驱动循环、状态迁移与验收"><a href="#Agent运行时层：驱动循环、状态迁移与验收" class="headerlink" title="Agent运行时层：驱动循环、状态迁移与验收"></a>Agent运行时层：驱动循环、状态迁移与验收</h2><h2 id="能力接入层：适配接口、分派调用"><a href="#能力接入层：适配接口、分派调用" class="headerlink" title="能力接入层：适配接口、分派调用"></a>能力接入层：适配接口、分派调用</h2><h2 id="执行环境层：明确动作发生的位置与隔离边界"><a href="#执行环境层：明确动作发生的位置与隔离边界" class="headerlink" title="执行环境层：明确动作发生的位置与隔离边界"></a>执行环境层：明确动作发生的位置与隔离边界</h2></div>
+<h2 id="任务与上下文层：定义目标与推理输入"><a href="#任务与上下文层：定义目标与推理输入" class="headerlink" title="任务与上下文层：定义目标与推理输入"></a>任务与上下文层：定义目标与推理输入</h2><p>大模型每次思考都有字数限制且容易分心，这一层负责<b>在每一轮推理前，把最精准的“案头资料”塞给模型</b>。</p>
+<ul>
+<li><b>定目标与规矩：</b> 明确“任务契约”（要做什么、花多少钱&#x2F;步数、算完成的条件），以及给模型的指令和 Skills（角色设定、操作流程，通常用 Git 管理 Markdown&#x2F;YAML 版本）。</li>
+<li><b>动态瘦身（上下文编排）：</b> 每跑一轮，秘书把任务目标、最近对话、刚查到的工具结果打包给模型。历史太长就压缩，只留关键结论；遇到几十页的网页或大文件，直接存进外部存储，只给模型看<b>摘要和链接</b>。</li>
+<li><b>三类数据分开存（别全塞向量库）：</b><ul>
+<li><b>运行状态：</b> 记当前跑到第几步了（存关系型&#x2F;状态库）。</li>
+<li><b>RAG 知识库：</b> 查外部参考资料（可用 LlamaIndex + pgvector）。</li>
+<li><b>长期记忆：</b> 记跨任务的偏好和历史经验，需要管权限和过期时间。</li>
+</ul>
+</li>
+</ul>
+<h2 id="Agent运行时层：驱动循环、状态迁移与验收"><a href="#Agent运行时层：驱动循环、状态迁移与验收" class="headerlink" title="Agent运行时层：驱动循环、状态迁移与验收"></a>Agent运行时层：驱动循环、状态迁移与验收</h2><p>这是整个系统的<b>核心发动机</b>，负责带着模型一轮一轮循环，直到把活干完。</p>
+<ul>
+<li><b>管循环与异常（Agent Loop）：</b> 不断重复“整理上下文 → 问模型下一步干嘛 → 调工具 → 看结果”的循环。同时盯紧底线：超步数、超时、报错重试、中途暂停&#x2F;恢复、等人工审批，全归它管。如果任务太复杂，再按需拆分给子 Agent。</li>
+<li><b>严把验收关（不能听模型一面之词）：</b> 模型说“简报写好了”不算数，项目经理必须做两道检查：<ol>
+<li><b>自动查格式：</b> 用 JSON Schema &#x2F; Pydantic 检查结构对不对、文件能不能打开。</li>
+<li><b>核对内容与证据：</b> 检查简报里的引用能不能定位到原始资料、结论有没有依据。</li>
+</ol>
+</li>
+<li><b>技术选型：</b> 简单循环用 <b>LangChain</b>；需要自定义分支、并行、复杂状态流转和断点恢复（Checkpoints）时，直接用 <b>LangGraph</b>。</li>
+</ul>
+<h2 id="能力接入层：适配接口、分派调用"><a href="#能力接入层：适配接口、分派调用" class="headerlink" title="能力接入层：适配接口、分派调用"></a>能力接入层：适配接口、分派调用</h2><h2 id="执行环境层：明确动作发生的位置与隔离边界"><a href="#执行环境层：明确动作发生的位置与隔离边界" class="headerlink" title="执行环境层：明确动作发生的位置与隔离边界"></a>执行环境层：明确动作发生的位置与隔离边界</h2></div>
     <footer class="article-footer"><a href="/archives/">继续阅读</a></footer>
   </article>
   <aside class="article-toc" aria-label="文章目录"><h2>文章目录</h2><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%BA%94%E5%B1%82%E8%81%8C%E8%B4%A3%EF%BC%9A%E4%BB%8E%E8%AF%B7%E6%B1%82%E6%8E%A5%E5%85%A5%E5%88%B0%E5%8F%97%E6%8E%A7%E6%89%A7%E8%A1%8C"><span class="toc-text">五层职责：从请求接入到受控执行</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%8E%A5%E5%85%A5%E4%B8%8E%E4%BC%9A%E8%AF%9D%E5%B1%82%EF%BC%9A%E6%89%BF%E6%8E%A5%E8%AF%B7%E6%B1%82%E4%B8%8E%E4%BA%A4%E4%BA%92"><span class="toc-text">接入与会话层：承接请求与交互</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BB%BB%E5%8A%A1%E4%B8%8E%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B1%82%EF%BC%9A%E5%AE%9A%E4%B9%89%E7%9B%AE%E6%A0%87%E4%B8%8E%E6%8E%A8%E7%90%86%E8%BE%93%E5%85%A5"><span class="toc-text">任务与上下文层：定义目标与推理输入</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Agent%E8%BF%90%E8%A1%8C%E6%97%B6%E5%B1%82%EF%BC%9A%E9%A9%B1%E5%8A%A8%E5%BE%AA%E7%8E%AF%E3%80%81%E7%8A%B6%E6%80%81%E8%BF%81%E7%A7%BB%E4%B8%8E%E9%AA%8C%E6%94%B6"><span class="toc-text">Agent运行时层：驱动循环、状态迁移与验收</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%83%BD%E5%8A%9B%E6%8E%A5%E5%85%A5%E5%B1%82%EF%BC%9A%E9%80%82%E9%85%8D%E6%8E%A5%E5%8F%A3%E3%80%81%E5%88%86%E6%B4%BE%E8%B0%83%E7%94%A8"><span class="toc-text">能力接入层：适配接口、分派调用</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%89%A7%E8%A1%8C%E7%8E%AF%E5%A2%83%E5%B1%82%EF%BC%9A%E6%98%8E%E7%A1%AE%E5%8A%A8%E4%BD%9C%E5%8F%91%E7%94%9F%E7%9A%84%E4%BD%8D%E7%BD%AE%E4%B8%8E%E9%9A%94%E7%A6%BB%E8%BE%B9%E7%95%8C"><span class="toc-text">执行环境层：明确动作发生的位置与隔离边界</span></a></li></ol></li></ol></aside>
