@@ -10,7 +10,7 @@
 .learning-caption{font-size:13px;line-height:1.8;color:var(--muted);max-width:75ch;margin:12px 0 0}
 .learning-mascot{position:relative;align-self:stretch;min-height:300px;pointer-events:none;z-index:1}
 .learning-mascot-gesture{position:absolute;inset:0;transform-origin:0% 72%}
-.learning-mascot-art{position:absolute;bottom:-8px;left:-54px;width:288px;aspect-ratio:4/5;max-width:none;background-size:800% 100%;background-position:0 0;background-repeat:no-repeat;transform:scale(.68);transform-origin:23% 100%}
+.learning-mascot-art{position:absolute;bottom:-8px;left:-54px;width:288px;aspect-ratio:4/5;max-width:none;background-size:800% 500%;background-position:100% 100%;background-repeat:no-repeat;transform:scale(.68);transform-origin:23% 100%}
 .recent-solves{font-size:14px;margin:16px 0 24px}.learning-panel .recent-solves{margin-bottom:0}.recent-solves summary{min-height:44px;display:list-item;align-content:center;cursor:pointer;color:var(--accent)}.recent-solves ul{list-style:none;padding:0;margin:0}.recent-solves li{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px solid var(--line)}.recent-solves time{color:var(--muted);white-space:nowrap}
 @media(min-width:1440px){.practice-stage{grid-template-columns:minmax(0,1fr) 176px}.learning-mascot{min-height:320px}.learning-mascot-art{left:-60px;width:320px}}
 @media(max-width:959px){.practice-stage{grid-template-columns:minmax(0,1fr) 112px}.learning-panel{padding:24px}.learning-mascot{min-height:260px}.learning-mascot-art{left:-40px;width:208px}}

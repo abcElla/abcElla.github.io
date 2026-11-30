@@ -9,3 +9,7 @@ https://github.com/Clad3815/character-sprite-maker
 Used to plan, extract, align, validate and preview full-body animation frames.
 The website playback and timing code are implemented for the Ella blog theme.
 No external animation runtime is bundled. No IK or mesh warping is used.
+
+Version 4 contains forty full-body poses in five eight-frame rows: reach,
+brace, right-foot pull, left-foot pull and recovery. Runtime playback is a
+7.8-second performance with three resisted pulls and a forehead-wipe ending.
