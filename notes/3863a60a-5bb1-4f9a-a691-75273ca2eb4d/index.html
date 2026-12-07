@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff8fa">
+  <meta name="description" content="算法刷题、技术学习与项目实践，记录每一次从理解到实现的过程。">
+  <title>研迹核心算法机制总结 · Ella 的学习手记</title>
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/ella-ui.css">
+  
+  <link rel="stylesheet" href="/css/pink.css">
+  
+  
+  
+  <script defer src="/assets/ella-ui.js"></script>
+  <script defer src="/js/main.js"></script>
+  <script defer src="/assets/knowledge.js"></script>
+<meta name="generator" content="Hexo 8.1.2"></head>
+<body class="is-reading-page">
+  <a class="skip-link" href="#main">跳转到内容</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/" aria-label="Ella 的学习手记，首页"><svg class="brand-symbol" aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="30"
+  height="30"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.7"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <line x1="6" x2="10" y1="11" y2="11" />
+  <line x1="8" x2="8" y1="9" y2="13" />
+  <line x1="15" x2="15.01" y1="12" y2="12" />
+  <line x1="18" x2="18.01" y1="10" y2="10" />
+  <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z" />
+</svg>
+<span>Ella<span class="brand-period">.</span></span></a>
+      <button class="menu-toggle" type="button" aria-label="展开导航" aria-expanded="false" aria-controls="navigation"><span></span><span></span><span></span></button>
+      <nav class="navigation" id="navigation" aria-label="主导航">
+        
+        <a href="/">首页</a><a href="/algorithms/">算法笔记</a><a href="/notes/">技术笔记</a><a href="/projects/">项目</a><a href="/journal/" class="active" aria-current="page">随记</a><a href="/about/">关于我</a>
+      </nav>
+      <div class="header-tools"><a class="search-link" href="/search/" aria-label="搜索笔记和项目"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span>搜索</span></a><a class="github-link" href="https://github.com/abcElla" target="_blank" rel="noopener noreferrer" aria-label="Ella 的 GitHub"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4 1-4-2-6-2m12 5v-4a3.5 3.5 0 0 0-1-3c3-.3 6-1.5 6-6a5 5 0 0 0-1.4-3.5A4.5 4.5 0 0 0 18.5 2S17.3 1.7 15 3.4a12 12 0 0 0-6 0C6.7 1.7 5.5 2 5.5 2a4.5 4.5 0 0 0-.1 3.5A5 5 0 0 0 4 9c0 4.5 3 5.7 6 6a3.5 3.5 0 0 0-1 3v4"/></svg><span>GitHub</span></a></div>
+    </div>
+  </header>
+  <main id="main" class="site-main">
+
+<div class="article-layout">
+  <article class="article">
+    <header class="article-header">
+      <a class="back-link" href="/archives/">全部文章</a>
+      <div class="post-meta">
+        <span>随记</span>
+        <span class="meta-separator">/</span>
+        <time datetime="2026-12-07T13:23:41.217Z">2026.12.07</time>
+      </div>
+      <h1>研迹核心算法机制总结</h1>
+      <div class="tag-list"></div>
+      
+      
+    </header>
+    <details class="reading-outline"><summary>本篇目录</summary><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E3%80%8C%E7%A0%94%E8%BF%B9%E3%80%8D%E6%99%BA%E8%83%BD%E7%A7%91%E7%A0%94%E5%9F%B9%E5%85%BB%E4%B8%8E%E7%AE%A1%E7%90%86%E5%B9%B3%E5%8F%B0%E2%80%94%E2%80%94%E6%A0%B8%E5%BF%83%E7%AE%97%E6%B3%95%E6%9C%BA%E5%88%B6%E6%80%BB%E7%BB%93"><span class="toc-text">「研迹」智能科研培养与管理平台——核心算法机制总结</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E3%80%81-%E6%80%BB%E4%BD%93%E7%AE%97%E6%B3%95%E9%97%AD%E7%8E%AF%EF%BC%9A%E3%80%8C%E5%AD%A6%E2%80%94%E8%A7%84%E2%80%94%E9%AA%8C%E3%80%8D%E6%8C%81%E7%BB%AD%E8%BF%9B%E5%8C%96%E6%9E%B6%E6%9E%84"><span class="toc-text">一、 总体算法闭环：「学—规—验」持续进化架构</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%A0%B8%E5%BF%83%E7%AE%97%E6%B3%95%E7%9F%A9%E9%98%B5%E6%80%BB%E8%A7%88"><span class="toc-text">核心算法矩阵总览</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%E3%80%81-%E6%A0%B8%E5%BF%83%E7%AE%97%E6%B3%95%E8%AF%A6%E8%A7%A3%E4%B8%8E%E5%8F%AF%E8%A7%86%E5%8C%96%E6%8B%86%E8%A7%A3"><span class="toc-text">二、 核心算法详解与可视化拆解</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-BTA-Mem-MMR%EF%BC%9A%E8%B6%8A%E7%94%A8%E8%B6%8A%E6%87%82%E5%AF%BC%E5%B8%88%E7%9A%84%E2%80%9C%E7%BB%8F%E9%AA%8C%E6%8F%90%E7%BA%AF%E2%80%9D%E6%9C%BA%E5%88%B6"><span class="toc-text">1. BTA-Mem + MMR：越用越懂导师的“经验提纯”机制</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-SAGE-Router-%E4%BB%BB%E5%8A%A1%E4%BE%9D%E8%B5%96%E5%9B%BE%EF%BC%9A%E7%B4%A7%E6%89%A3%E7%9C%9F%E5%AE%9E%E8%BF%9B%E5%BA%A6%E7%9A%84%E6%8E%92%E6%9C%9F%E6%9C%BA%E5%88%B6"><span class="toc-text">2. SAGE-Router + 任务依赖图：紧扣真实进度的排期机制</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-CiteGuard%EF%BC%9A%E5%8F%8C%E9%80%9A%E9%81%93%E9%9A%94%E7%A6%BB%E7%9A%84%E9%98%B2%E5%B9%BB%E8%A7%89%E6%BA%AF%E6%BA%90%E6%9C%BA%E5%88%B6"><span class="toc-text">3. CiteGuard：双通道隔离的防幻觉溯源机制</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-%E6%9D%83%E9%99%90%E9%9A%94%E7%A6%BB%E7%9A%84%E6%8E%88%E6%9D%83%E6%B7%B7%E5%90%88%E6%A3%80%E7%B4%A2%E4%B8%8E-RRF-%E8%9E%8D%E5%90%88%E6%8E%92%E5%BA%8F"><span class="toc-text">4. 权限隔离的授权混合检索与 RRF 融合排序</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89%E3%80%81-%E6%A0%B8%E5%BF%83%E7%AE%97%E6%B3%95%E5%AE%9E%E6%B5%8B%E6%95%88%E6%9E%9C%E5%AF%B9%E6%AF%94"><span class="toc-text">三、 核心算法实测效果对比</span></a></li></ol></li></ol></details>
+    <div class="prose"><h1 id="「研迹」智能科研培养与管理平台——核心算法机制总结"><a href="#「研迹」智能科研培养与管理平台——核心算法机制总结" class="headerlink" title="「研迹」智能科研培养与管理平台——核心算法机制总结"></a>「研迹」智能科研培养与管理平台——核心算法机制总结</h1><p>本文档基于《研迹技术报告》与决赛答辩演示逻辑，系统梳理了平台在智能体推理、经验记忆演化、可信归因检索及人机协同规划中融合的 <strong>6 项核心算法机制</strong>，并通过流程图与案例拆解呈现其底层工作原理。</p>
+<hr>
+<h2 id="一、-总体算法闭环：「学—规—验」持续进化架构"><a href="#一、-总体算法闭环：「学—规—验」持续进化架构" class="headerlink" title="一、 总体算法闭环：「学—规—验」持续进化架构"></a>一、 总体算法闭环：「学—规—验」持续进化架构</h2><p>研迹打破了传统通用 AI “单次泛化问答、无私有上下文”的局限，构建了分布于 <strong>Agent 生成、后端状态检查与客户端交互</strong> 三个层面的持续感知闭环：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br></pre></td><td class="code"><pre><span class="line">flowchart LR</span><br><span class="line">    subgraph S1[&quot;① 学：经验动态演化&quot;]</span><br><span class="line">        A1[&quot;导师批注 / 周报审阅 / 修改理由&quot;] --&gt; A2[&quot;BTA-Mem 双时序冲突过滤&quot;]</span><br><span class="line">        A2 --&gt; A3[&quot;MMR 加权多样性精选 Top-5&quot;]</span><br><span class="line">    end</span><br><span class="line"></span><br><span class="line">    subgraph S2[&quot;② 规：任务感知规划&quot;]</span><br><span class="line">        B1[&quot;科研阶段与任务依赖图 (DAG)&quot;] --&gt; B2&#123;&quot;信息是否完整?&quot;&#125;</span><br><span class="line">        B2 -- &quot;存在缺口&quot; --&gt; B3[&quot;SAGE-Router 主动点选反问&quot;]</span><br><span class="line">        B3 --&gt; B1</span><br><span class="line">        B2 -- &quot;条件完备&quot; --&gt; B4[&quot;约束感知规划与有限修正&quot;]</span><br><span class="line">    end</span><br><span class="line"></span><br><span class="line">    subgraph S3[&quot;③ 验：双通道防幻觉&quot;]</span><br><span class="line">        C1[&quot;策略通道 (仅管方法/顺序)&quot;] -.-&gt; C3[&quot;大模型约束生成&quot;]</span><br><span class="line">        C2[&quot;事实通道 (授权原文+定位)&quot;] --&gt; C3</span><br><span class="line">        C3 --&gt; C4[&quot;CiteGuard 三级归因角标核验&quot;]</span><br><span class="line">    end</span><br><span class="line"></span><br><span class="line">    S1 --&gt; S2</span><br><span class="line">    S2 --&gt; S3</span><br><span class="line">    S3 --&gt; D[&quot;师生确认采纳 / 落盘真实任务&quot;]</span><br><span class="line">    D -. &quot;反馈与修改理由持续反哺&quot; .-&gt; S1</span><br><span class="line"></span><br><span class="line">    style S1 fill:#eff6ff,stroke:#3b82f6,stroke-width:2px</span><br><span class="line">    style S2 fill:#f0fdf4,stroke:#22c55e,stroke-width:2px</span><br><span class="line">    style S3 fill:#fefce8,stroke:#eab308,stroke-width:2px</span><br><span class="line">    style D fill:#faf5ff,stroke:#a855f7,stroke-width:2px</span><br></pre></td></tr></table></figure>
+
+<h3 id="核心算法矩阵总览"><a href="#核心算法矩阵总览" class="headerlink" title="核心算法矩阵总览"></a>核心算法矩阵总览</h3><table>
+<thead>
+<tr>
+<th align="left">算法&#x2F;机制名称</th>
+<th align="left">所属模块与阶段</th>
+<th align="left">核心解决痛点</th>
+<th align="left">学术理论借鉴</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>基于 MMR 的经验更新机制</strong></td>
+<td align="left">经验提取与召回阶段</td>
+<td align="left">历史指导经验冗余、检索相关性与多样性失衡</td>
+<td align="left">Reflexion [2]</td>
+</tr>
+<tr>
+<td align="left"><strong>BTA-Mem 双时序记忆演化图谱</strong></td>
+<td align="left">经验召回前过滤与回溯</td>
+<td align="left">过时导师意见、多稿件修改极性冲突干扰当前建议</td>
+<td align="left">AgeMem [7]、A-MEM [8]</td>
+</tr>
+<tr>
+<td align="left"><strong>SAGE-Router 主动不确定性澄清</strong></td>
+<td align="left">交互澄清与缺口补全</td>
+<td align="left">科研条件（硬件&#x2F;数据&#x2F;指标）缺失导致盲目生成</td>
+<td align="left">SAGE-Agent [9]</td>
+</tr>
+<tr>
+<td align="left"><strong>任务依赖图约束感知规划</strong></td>
+<td align="left">任务编排与合规校验</td>
+<td align="left">科研步骤前置条件缺失、循环依赖与执行顺序违规</td>
+<td align="left">LLM-Modulo [4]</td>
+</tr>
+<tr>
+<td align="left"><strong>CiteGuard 双通道归因机制</strong></td>
+<td align="left">生成提示约束与结果核验</td>
+<td align="left">策略经验污染原文事实、大模型幻觉与出处难定位</td>
+<td align="left">CiteGuard [10]、Self-RAG [3]</td>
+</tr>
+<tr>
+<td align="left"><strong>授权混合检索与 RRF 融合排序</strong></td>
+<td align="left">课题组共享资料检索</td>
+<td align="left">跨权限越权访问、单一词面或语义检索召回不准</td>
+<td align="left">混合检索 &#x2F; RRF</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="二、-核心算法详解与可视化拆解"><a href="#二、-核心算法详解与可视化拆解" class="headerlink" title="二、 核心算法详解与可视化拆解"></a>二、 核心算法详解与可视化拆解</h2><h3 id="1-BTA-Mem-MMR：越用越懂导师的“经验提纯”机制"><a href="#1-BTA-Mem-MMR：越用越懂导师的“经验提纯”机制" class="headerlink" title="1. BTA-Mem + MMR：越用越懂导师的“经验提纯”机制"></a>1. BTA-Mem + MMR：越用越懂导师的“经验提纯”机制</h3><p>针对导师历史批注繁杂、旧意见随稿次迭代失效的问题，系统结合 <strong>BTA-Mem 双时序冲突过滤</strong> 与 <strong>MMR 最大边际相关性精选</strong>，像漏斗一样从历史经验池中提纯精华（如图示经典场景：当学生询问*“下一步怎么做对比实验？”*时，系统自动剔除半年前的“PPT 字号太小”等无关或过时反馈）：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line">flowchart TD</span><br><span class="line">    Pool[(&quot;导师历史经验池&lt;br/&gt;• 半年前: &#x27;PPT字号太小&#x27;&lt;br/&gt;• 30天前: &#x27;记得补充消融实验&#x27;&lt;br/&gt;• 3天前: &#x27;消融固定数据划分&#x27;&lt;br/&gt;• 昨天: &#x27;先跑通基线再改进&#x27;&quot;)]</span><br><span class="line"></span><br><span class="line">    Step1[&quot;① BTA-Mem 双时序冲突过滤 (filterSupersededCandidates)&lt;br/&gt;按 observed_at 观察时间 + 稿件修订号从新到旧扫描&lt;br/&gt;淘汰同论文/同类别旧意见与极性冲突&quot;]</span><br><span class="line">    </span><br><span class="line">    Step2[&quot;② 多维加权排序 (ExperienceRanking)&lt;br/&gt;Score = 0.65×相关度 + 0.20×时间衰减 + 0.15×反馈信号&quot;]</span><br><span class="line">    </span><br><span class="line">    Step3[&quot;③ MMR 贪心去重留精华 (Top-5)&lt;br/&gt;MMR = 0.8×Score(c_i) - 0.2×max Sim(c_i, c_j)&quot;]</span><br><span class="line">    </span><br><span class="line">    Out[&quot;提纯精华输入 AI（强制绑定导师原话 ≤ 5条）&lt;br/&gt;01. 先跑通基线再改进&lt;br/&gt;02. 消融实验前先固定数据划分&quot;]</span><br><span class="line"></span><br><span class="line">    Pool --&gt; Step1 --&gt; Step2 --&gt; Step3 --&gt; Out</span><br><span class="line"></span><br><span class="line">    style Pool fill:#1e293b,color:#fff,stroke:#334155</span><br><span class="line">    style Step1 fill:#fee2e2,stroke:#ef4444</span><br><span class="line">    style Step2 fill:#e0f2fe,stroke:#0284c7</span><br><span class="line">    style Step3 fill:#dcfce7,stroke:#16a34a</span><br><span class="line">    style Out fill:#fef3c7,stroke:#d97706</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li><strong>BTA-Mem 三态记忆演化视图（<code>memory_evolution</code>）</strong>：<ul>
+<li><strong><code>active</code>（活跃态）</strong>：最新稿件的当前有效反馈。</li>
+<li><strong><code>superseded</code>（已替代态）</strong>：被新要求覆盖的旧稿反馈（避免旧建议干扰新计划）。</li>
+<li><strong><code>consolidated</code>（汇总态）</strong>：近期周报审阅与计划修改记录聚合而成的阶段性总结节点。</li>
+</ul>
+</li>
+<li><strong>数学公式定义</strong>：<ul>
+<li><strong>加权排序得分</strong>：<br>$$\text{Score} &#x3D; 0.65 \times S_{\text{relevance}} + 0.20 \times S_{\text{time_decay}} + 0.15 \times S_{\text{feedback}}$$</li>
+<li><strong>MMR 多样性目标函数</strong>（兼顾高相关性与内容互补性）：<br>$$\text{MMR} &#x3D; 0.8 \times \text{Score}(c_i) - 0.2 \times \max_{c_j \in S} \text{Sim}(c_i, c_j)$$</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h3 id="2-SAGE-Router-任务依赖图：紧扣真实进度的排期机制"><a href="#2-SAGE-Router-任务依赖图：紧扣真实进度的排期机制" class="headerlink" title="2. SAGE-Router + 任务依赖图：紧扣真实进度的排期机制"></a>2. SAGE-Router + 任务依赖图：紧扣真实进度的排期机制</h3><p>当学生提问模糊或当前科研流程存在信息缺口时（例如*“我下一步该怎么做？”*，但前置任务“数据集划分”尚未确定划分比例），系统绝不拍脑袋瞎编，而是通过 <strong>DAG 依赖图校验</strong> 发现阻塞点，并由 <strong>SAGE-Router</strong> 触发点选式反问补全：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line">sequenceDiagram</span><br><span class="line">    actor Student as 学生</span><br><span class="line">    participant Agent as 研迹 Agent (SAGE-Router)</span><br><span class="line">    participant DAG as 任务依赖图校验器</span><br><span class="line"></span><br><span class="line">    Student-&gt;&gt;Agent: &quot;我下一步该怎么做？&quot;</span><br><span class="line">    Agent-&gt;&gt;DAG: 扫描科研阶段与前置任务状态</span><br><span class="line">    DAG--&gt;&gt;Agent: 发现阻塞：任务1(基线)已完成，但任务2(数据划分)缺比例，导致任务3(模型改进)被阻塞</span><br><span class="line">    </span><br><span class="line">    Note over Agent: 触发 SAGE-EVPI 澄清策略&lt;br/&gt;命中&quot;数据划分&quot;规则生成可点选选项</span><br><span class="line">    Agent--&gt;&gt;Student: 主动反问卡片：&quot;推进模型改进前，请先确认数据集按哪种比例划分？&quot;&lt;br/&gt;[ 8:1:1 ]  [ 7:2:1 ]  [ 沿用基线 ]</span><br><span class="line">    </span><br><span class="line">    Student-&gt;&gt;Agent: 点击选择：&quot;我选 8:1:1 划分！&quot;</span><br><span class="line">    Agent-&gt;&gt;DAG: 补充参数并执行约束规划与有限修正 (≤ 5步)</span><br><span class="line">    DAG--&gt;&gt;Agent: 依赖链校验通过 (无缺失前置 / 无循环依赖)</span><br><span class="line">    Agent--&gt;&gt;Student: 输出确切科研行动清单（师生确认后一键入库）</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li><strong>SAGE-Router 领域澄清规则（<code>SAGE-EVPI</code>）</strong>：<ul>
+<li><strong>硬件&#x2F;端侧场景</strong>：命中硬件、端侧或时延词项时，主动追问设备型号、Batch Size 与输入尺寸。</li>
+<li><strong>数据准备场景</strong>：命中数据划分、样本或采集词项时，主动追问训练&#x2F;验证&#x2F;测试集比例与采样口径。</li>
+<li><strong>通用缺口场景</strong>：围绕前两项核心信息缺口与最新导师要求生成可点选卡片（<code>ProactiveClarificationCard</code>）。</li>
+</ul>
+</li>
+<li><strong>约束感知规划与有限修正（<code>ConstraintAwarePlanning</code>）</strong>：<ul>
+<li>将建议步骤组织为有向无环图（Mini-DAG），校验 <code>step_id</code>、<code>task_mode</code>、<code>existing_task_id</code> 与 <code>depends_on</code>。</li>
+<li>检测到前置未完成或顺序违规时，反馈给大模型执行<strong>有限次数自我修正</strong>；检测到循环依赖时生成澄清建议。</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h3 id="3-CiteGuard：双通道隔离的防幻觉溯源机制"><a href="#3-CiteGuard：双通道隔离的防幻觉溯源机制" class="headerlink" title="3. CiteGuard：双通道隔离的防幻觉溯源机制"></a>3. CiteGuard：双通道隔离的防幻觉溯源机制</h3><p>为了彻底杜绝“把导师的历史经验当成客观实验数据”或“大模型无中生有编造指标”，CiteGuard 设计了<strong>入站安检、双通道物理隔离、出站 X 光溯源校验</strong>三道防线：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br></pre></td><td class="code"><pre><span class="line">flowchart TD</span><br><span class="line">    Query[&quot;用户请求：&#x27;总结本周实验结论&#x27;&quot;] --&gt; Gate[&quot;① 入站安检门&lt;br/&gt;拦截恶意注入 / 校验师生与实验室权限边界&quot;]</span><br><span class="line">    </span><br><span class="line">    Gate --&gt; ChA[&quot;通道 A：策略经验通道 (ExperienceInstructions)&lt;br/&gt;输入：导师历史经验 (&#x27;结论写清对比指标&#x27;)&lt;br/&gt;作用：仅控制检索词、步骤顺序与表达风格&lt;br/&gt;⚠️ 红线：严禁篡改或编造客观事实数据&quot;]</span><br><span class="line">    </span><br><span class="line">    Gate --&gt; ChB[&quot;通道 B：事实证据通道 (GroundedGuidance)&lt;br/&gt;输入：实验日志 v2 / 授权共享文献 / 已确认记录&lt;br/&gt;动作：X光溯源扫描，绑定 source_id + quote + locator&quot;]</span><br><span class="line">    </span><br><span class="line">    ChA --&gt; LLM[&quot;大模型受限生成&quot;]</span><br><span class="line">    ChB --&gt; LLM</span><br><span class="line">    </span><br><span class="line">    LLM --&gt; Check&#123;&quot;③ 出站强校验 (evaluateClaimAttribution)&quot;&#125;</span><br><span class="line">    </span><br><span class="line">    Check -- &quot;完整定位 + 有效状态 + 活跃修订号&quot; --&gt; Strong[&quot;🟢 strong (绿灯放行)&lt;br/&gt;&#x27;本周完成基线复现，准确率 86.2%。&#x27;&lt;br/&gt;[出处：实验日志 v2 · 第 3 行]&quot;]</span><br><span class="line">    Check -- &quot;含引用但定位或版本不完整&quot; --&gt; Partial[&quot;🟡 partial (部分归因)&lt;br/&gt;展示引用来源，提示补充核对&quot;]</span><br><span class="line">    Check -- &quot;无引用且含信息缺口&quot; --&gt; Unverified[&quot;🔴 unverified (红灯拦截)&lt;br/&gt;&#x27;新模型比基线提升了 12%&#x27; (未匹配原文)&lt;br/&gt;➔ 触发重写或标记缺失证据&quot;]</span><br><span class="line"></span><br><span class="line">    style Gate fill:#f1f5f9,stroke:#475569</span><br><span class="line">    style ChA fill:#fff7ed,stroke:#f97316</span><br><span class="line">    style ChB fill:#eff6ff,stroke:#2563eb</span><br><span class="line">    style Strong fill:#dcfce7,stroke:#16a34a</span><br><span class="line">    style Partial fill:#fef9c3,stroke:#ca8a04</span><br><span class="line">    style Unverified fill:#fee2e2,stroke:#dc2626</span><br></pre></td></tr></table></figure>
+
+<hr>
+<h3 id="4-权限隔离的授权混合检索与-RRF-融合排序"><a href="#4-权限隔离的授权混合检索与-RRF-融合排序" class="headerlink" title="4. 权限隔离的授权混合检索与 RRF 融合排序"></a>4. 权限隔离的授权混合检索与 RRF 融合排序</h3><p>在课题组共享资料库（「求职经验」「导师经验」「文献学习」「论文写作」）中，系统将<strong>权限过滤</strong>置于向量检索之前，再融合词面与语义双路召回：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line">flowchart LR</span><br><span class="line">    Doc[(&quot;课题组共享资料库&lt;br/&gt;(PDF / DOCX 带定位解析)&quot;)] --&gt; Auth[&quot;前置权限边界过滤&lt;br/&gt;身份 + 实验室成员关系 + 共享范围&quot;]</span><br><span class="line">    </span><br><span class="line">    Auth --&gt; Lexical[&quot;词面检索通路&lt;br/&gt;jieba 词典 + DAG 分词&quot;]</span><br><span class="line">    Auth --&gt; Semantic[&quot;稠密向量通路&lt;br/&gt;BAAI/bge-small-zh-v1.5 (512维)&quot;]</span><br><span class="line">    </span><br><span class="line">    Lexical --&gt; RRF[&quot;RRF 倒数排名融合&lt;br/&gt;Score(d) = ∑ 1 / (60 + rank_r(d))&quot;]</span><br><span class="line">    Semantic --&gt; RRF</span><br><span class="line">    </span><br><span class="line">    RRF --&gt; TopK[&quot;高相关授权原文片段&lt;br/&gt;送入 CiteGuard 事实通道&quot;]</span><br><span class="line"></span><br><span class="line">    style Auth fill:#fef3c7,stroke:#d97706</span><br><span class="line">    style RRF fill:#e0e7ff,stroke:#4f46e5</span><br></pre></td></tr></table></figure>
+
+<hr>
+<h2 id="三、-核心算法实测效果对比"><a href="#三、-核心算法实测效果对比" class="headerlink" title="三、 核心算法实测效果对比"></a>三、 核心算法实测效果对比</h2><p>研迹在 <strong>ARIES</strong>（审稿意见识别）、<strong>SciFact</strong>（科学结论核验）、<strong>QASPER</strong>（学术论文问答）以及 <strong>10 组跨学科真实科研工作流</strong>中进行了严格的消融与对照实测：</p>
+<table>
+<thead>
+<tr>
+<th align="left">评测维度与数据集</th>
+<th align="center">基线表现 (Baseline)</th>
+<th align="center">引入研迹算法后 (完整组&#x2F;受限组)</th>
+<th align="left">核心增益与算法贡献</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>反馈语义识别</strong> (ARIES 85条)</td>
+<td align="center">81.76% (关键词规则)</td>
+<td align="center"><strong>89.41%</strong> (语义提取)</td>
+<td align="left"><strong>+7.65%</strong> 准确率，精准识别学术隐含修改意图</td>
+</tr>
+<tr>
+<td align="left"><strong>科学结论核验</strong> (SciFact 30条)</td>
+<td align="center">70.00% (标签准确率)<br>70.37% (Macro-F1)</td>
+<td align="center"><strong>83.33%</strong> (标签准确率)<br><strong>87.38%</strong> (Macro-F1)</td>
+<td align="left"><strong>+13.33%</strong> 准确率 &#x2F; <strong>+17.01%</strong> Macro-F1；受限组证据句 F1 达 <strong>63.62%</strong></td>
+</tr>
+<tr>
+<td align="left"><strong>学术论文问答</strong> (QASPER 30问)</td>
+<td align="center">46.24% (Answer F1)</td>
+<td align="center"><strong>87.39%</strong> (Answer F1)</td>
+<td align="left"><strong>+41.15%</strong> 大幅跃升，验证结构化约束与经验复用的协同价值</td>
+</tr>
+<tr>
+<td align="left"><strong>科研工作流合规</strong> (10组场景)</td>
+<td align="center">90.0% (归因通过率)</td>
+<td align="center"><strong>100.0%</strong> (约束与归因通过率)</td>
+<td align="left">初稿违规数由 2 降至 <strong>0</strong>，实现<strong>零违规、全归因</strong>交付</td>
+</tr>
+<tr>
+<td align="left"><strong>真实跨学科应用</strong> (30条全链路用例)</td>
+<td align="center">—</td>
+<td align="center"><strong>100%</strong> 完成率 &#x2F; <strong>86.67%</strong> 完全通过</td>
+<td align="left">覆盖烧伤建模、CAD理解、边缘量化、MARL 等 10 个真实课题组方向</td>
+</tr>
+</tbody></table>
+</div>
+    <footer class="article-footer"><a href="/archives/">继续阅读</a></footer>
+  </article>
+  <aside class="article-toc" aria-label="文章目录"><h2>文章目录</h2><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E3%80%8C%E7%A0%94%E8%BF%B9%E3%80%8D%E6%99%BA%E8%83%BD%E7%A7%91%E7%A0%94%E5%9F%B9%E5%85%BB%E4%B8%8E%E7%AE%A1%E7%90%86%E5%B9%B3%E5%8F%B0%E2%80%94%E2%80%94%E6%A0%B8%E5%BF%83%E7%AE%97%E6%B3%95%E6%9C%BA%E5%88%B6%E6%80%BB%E7%BB%93"><span class="toc-text">「研迹」智能科研培养与管理平台——核心算法机制总结</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E3%80%81-%E6%80%BB%E4%BD%93%E7%AE%97%E6%B3%95%E9%97%AD%E7%8E%AF%EF%BC%9A%E3%80%8C%E5%AD%A6%E2%80%94%E8%A7%84%E2%80%94%E9%AA%8C%E3%80%8D%E6%8C%81%E7%BB%AD%E8%BF%9B%E5%8C%96%E6%9E%B6%E6%9E%84"><span class="toc-text">一、 总体算法闭环：「学—规—验」持续进化架构</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%A0%B8%E5%BF%83%E7%AE%97%E6%B3%95%E7%9F%A9%E9%98%B5%E6%80%BB%E8%A7%88"><span class="toc-text">核心算法矩阵总览</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%E3%80%81-%E6%A0%B8%E5%BF%83%E7%AE%97%E6%B3%95%E8%AF%A6%E8%A7%A3%E4%B8%8E%E5%8F%AF%E8%A7%86%E5%8C%96%E6%8B%86%E8%A7%A3"><span class="toc-text">二、 核心算法详解与可视化拆解</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-BTA-Mem-MMR%EF%BC%9A%E8%B6%8A%E7%94%A8%E8%B6%8A%E6%87%82%E5%AF%BC%E5%B8%88%E7%9A%84%E2%80%9C%E7%BB%8F%E9%AA%8C%E6%8F%90%E7%BA%AF%E2%80%9D%E6%9C%BA%E5%88%B6"><span class="toc-text">1. BTA-Mem + MMR：越用越懂导师的“经验提纯”机制</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-SAGE-Router-%E4%BB%BB%E5%8A%A1%E4%BE%9D%E8%B5%96%E5%9B%BE%EF%BC%9A%E7%B4%A7%E6%89%A3%E7%9C%9F%E5%AE%9E%E8%BF%9B%E5%BA%A6%E7%9A%84%E6%8E%92%E6%9C%9F%E6%9C%BA%E5%88%B6"><span class="toc-text">2. SAGE-Router + 任务依赖图：紧扣真实进度的排期机制</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-CiteGuard%EF%BC%9A%E5%8F%8C%E9%80%9A%E9%81%93%E9%9A%94%E7%A6%BB%E7%9A%84%E9%98%B2%E5%B9%BB%E8%A7%89%E6%BA%AF%E6%BA%90%E6%9C%BA%E5%88%B6"><span class="toc-text">3. CiteGuard：双通道隔离的防幻觉溯源机制</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-%E6%9D%83%E9%99%90%E9%9A%94%E7%A6%BB%E7%9A%84%E6%8E%88%E6%9D%83%E6%B7%B7%E5%90%88%E6%A3%80%E7%B4%A2%E4%B8%8E-RRF-%E8%9E%8D%E5%90%88%E6%8E%92%E5%BA%8F"><span class="toc-text">4. 权限隔离的授权混合检索与 RRF 融合排序</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89%E3%80%81-%E6%A0%B8%E5%BF%83%E7%AE%97%E6%B3%95%E5%AE%9E%E6%B5%8B%E6%95%88%E6%9E%9C%E5%AF%B9%E6%AF%94"><span class="toc-text">三、 核心算法实测效果对比</span></a></li></ol></li></ol></aside>
+</div>
+</main>
+  <footer class="site-footer"><div><a class="footer-brand" href="/">Ella 的学习手记</a></div><div><a href="/timeline/">学习动态</a><a href="/archives/">文章归档</a><span>© 2026 Ella</span></div></footer>
+</body>
+</html>
