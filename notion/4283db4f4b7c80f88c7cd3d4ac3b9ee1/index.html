@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff8fa">
+  <meta name="description" content="一个现代的智能体，其核心能力在于能将大语言模型的推理能力与外部世界联通。它能够自主地理解用户意图、拆解复杂任务，并通过调用代码解释器、搜索引擎、API等一系列“工具”，来获取信息、执行操作，最终达成目标。 然而，智能体并非万能，它同样面临着…">
+  <title>第四章 智能体经典范式构建 · Ella 的学习手记</title>
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/ella-ui.css">
+  <link rel="stylesheet" href="/assets/katex/katex.min.css">
+  <link rel="stylesheet" href="/css/pink.css">
+  
+  
+  
+  <script defer src="/assets/ella-ui.js"></script>
+  <script defer src="/js/main.js"></script>
+  <script defer src="/assets/knowledge.js"></script>
+<meta name="generator" content="Hexo 8.1.2"></head>
+<body class="is-reading-page">
+  <a class="skip-link" href="#main">跳转到内容</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/" aria-label="Ella 的学习手记，首页"><svg class="brand-symbol" aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  width="30"
+  height="30"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.7"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <line x1="6" x2="10" y1="11" y2="11" />
+  <line x1="8" x2="8" y1="9" y2="13" />
+  <line x1="15" x2="15.01" y1="12" y2="12" />
+  <line x1="18" x2="18.01" y1="10" y2="10" />
+  <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z" />
+</svg>
+<span>Ella<span class="brand-period">.</span></span></a>
+      <button class="menu-toggle" type="button" aria-label="展开导航" aria-expanded="false" aria-controls="navigation"><span></span><span></span><span></span></button>
+      <nav class="navigation" id="navigation" aria-label="主导航">
+        
+        <a href="/">首页</a><a href="/algorithms/">算法笔记</a><a href="/notes/" class="active" aria-current="page">技术笔记</a><a href="/projects/">项目</a><a href="/journal/">随记</a><a href="/about/">关于我</a>
+      </nav>
+      <div class="header-tools"><a class="search-link" href="/search/" aria-label="搜索笔记和项目"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span>搜索</span></a><a class="github-link" href="https://github.com/abcElla" target="_blank" rel="noopener noreferrer" aria-label="Ella 的 GitHub"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4 1-4-2-6-2m12 5v-4a3.5 3.5 0 0 0-1-3c3-.3 6-1.5 6-6a5 5 0 0 0-1.4-3.5A4.5 4.5 0 0 0 18.5 2S17.3 1.7 15 3.4a12 12 0 0 0-6 0C6.7 1.7 5.5 2 5.5 2a4.5 4.5 0 0 0-.1 3.5A5 5 0 0 0 4 9c0 4.5 3 5.7 6 6a3.5 3.5 0 0 0-1 3v4"/></svg><span>GitHub</span></a></div>
+    </div>
+  </header>
+  <main id="main" class="site-main">
+
+<nav class="notion-breadcrumbs" aria-label="笔记位置">
+  <ol>
+    <li><a href="/notes/">技术笔记</a></li>
+    <li><a href="/notion/3f03db4f4b7c809aa284ed7db5e4dd8c/">八股学习</a></li><li><a href="/notion/3fa3db4f4b7c80c9a9c5dce5b58ea226/">Agent</a></li><li><a href="/notion/4283db4f4b7c80a4bc88cb09a43a9208/">Hello-Agent</a></li>
+    <li aria-current="page"><span>第四章 智能体经典范式构建</span></li>
+  </ol>
+</nav>
+
+<div class="article-layout">
+  <article class="article">
+    <header class="article-header">
+      <a class="back-link" href="/archives/">全部文章</a>
+      <div class="post-meta">
+        <span>技术笔记</span>
+        <span class="meta-separator">/</span>
+        <time datetime="2026-11-30T02:46:00.000Z">2026.11.30</time>
+      </div>
+      <h1>第四章 智能体经典范式构建</h1>
+      <div class="tag-list"><a href="/search/?tag=AI%20Agent"># AI Agent</a><a href="/search/?tag=Hello-Agent"># Hello-Agent</a><a href="/search/?tag=%E5%A4%A7%E6%A8%A1%E5%9E%8B"># 大模型</a></div>
+      <p class="article-source">来源：Notion · 最近更新 <time datetime="2026-11-30T03:31:00.000Z">2026.11.30</time></p>
+      
+    </header>
+    <details class="reading-outline"><summary>本篇目录</summary><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%85%AC%E5%85%B1%E5%BA%95%E5%BA%A7%EF%BC%9ALLM%E5%AE%A2%E6%88%B7%E7%AB%AF%E5%B0%81%E8%A3%85"><span class="toc-text">公共底座：LLM客户端封装</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E8%8C%83%E5%BC%8F%E4%B8%80%EF%BC%9AReAct%EF%BC%88%E8%BE%B9%E6%83%B3%E8%BE%B9%E5%81%9A%EF%BC%8C%E5%8A%A8%E6%80%81%E8%B0%83%E6%95%B4%EF%BC%89"><span class="toc-text">范式一：ReAct（边想边做，动态调整）</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%AE%BE%E8%AE%A1%E7%90%86%E5%BF%B5"><span class="toc-text">设计理念</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%B7%A5%E4%BD%9C%E5%8E%9F%E7%90%86"><span class="toc-text">工作原理</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%A0%B8%E5%BF%83%E6%A8%A1%E5%9D%97%E8%AE%BE%E8%AE%A1"><span class="toc-text">核心模块设计</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%89%B9%E7%82%B9%E4%B8%8E%E5%B1%80%E9%99%90%E6%80%A7"><span class="toc-text">特点与局限性</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E8%8C%83%E5%BC%8F%E4%BA%8C%EF%BC%9APlan-and-Solve%EF%BC%88%E5%85%88%E8%B0%8B%E5%90%8E%E5%8A%A8%EF%BC%8C%E8%A7%84%E5%88%92%E4%B8%8E%E6%89%A7%E8%A1%8C%E8%A7%A3%E8%80%A6%EF%BC%89"><span class="toc-text">范式二：Plan-and-Solve（先谋后动，规划与执行解耦）</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E8%8C%83%E5%BC%8F%E4%B8%89%EF%BC%9AReflection%EF%BC%88%E4%BA%8B%E5%90%8E%E5%A4%8D%E7%9B%98%EF%BC%8C%E4%BB%A5%E6%88%90%E6%9C%AC%E6%8D%A2%E8%B4%A8%E9%87%8F%EF%BC%89"><span class="toc-text">范式三：Reflection（事后复盘，以成本换质量）</span></a></li></ol></details>
+    <div class="prose"><p>一个现代的智能体，其核心能力在于能将大语言模型的推理能力与外部世界联通。它能够自主地理解用户意图、拆解复杂任务，并通过调用代码解释器、搜索引擎、API等一系列“工具”，来获取信息、执行操作，最终达成目标。 然而，智能体并非万能，它同样面临着来自大模型本身的“幻觉”问题、在复杂任务中可能陷入推理循环、以及对工具的错误使用等挑战，这些也构成了智能体的能力边界。</p>
+<p>为了更好地组织智能体的“思考”与“行动”过程，业界涌现出了多种经典的架构范式。在本章中，我们将聚焦于其中最具代表性的三种，并一步步从零实现它们：</p>
+<ul>
+<li><b>ReAct (Reasoning and Acting)：</b> 一种将“思考”和“行动”紧密结合的范式，让智能体边想边做，动态调整。</li>
+<li><b>Plan-and-Solve：</b> 一种“三思而后行”的范式，智能体首先生成一个完整的行动计划，然后严格执行。</li>
+<li><b>Reflection：</b> 一种赋予智能体“反思”能力的范式，通过自我批判和修正来优化结果。</li>
+</ul>
+<h1 id="公共底座：LLM客户端封装"><a href="#公共底座：LLM客户端封装" class="headerlink" title="公共底座：LLM客户端封装"></a>公共底座：LLM客户端封装</h1><p>在实现具体范式前，本章先抽离了一个通用的 <code>HelloAgentsLLM</code> 模块，使上层智能体逻辑与底层模型接口解耦：</p>
+<ul>
+<li><b>配置管理</b>：通过 <code>.env</code> 环境变量统一管理 <code>LLM_MODEL_ID</code>、<code>LLM_API_KEY</code>、<code>LLM_BASE_URL</code> 和超时时间，兼容所有 OpenAI 接口规范的模型服务。</li>
+<li><b>统一交互入口</b>：仅对外暴露一个 <code>think(messages, temperature)</code> 方法，内部封装流式响应（streaming）拼接与异常捕获，让上层 Agent 只需关心“传什么提示词”和“拿回什么文本”。</li>
+</ul>
+<h1 id="范式一：ReAct（边想边做，动态调整）"><a href="#范式一：ReAct（边想边做，动态调整）" class="headerlink" title="范式一：ReAct（边想边做，动态调整）"></a>范式一：ReAct（边想边做，动态调整）</h1><h2 id="设计理念"><a href="#设计理念" class="headerlink" title="设计理念"></a><b>设计理念</b></h2><p>
+模仿人类解决问题的直觉，将推理（Reasoning）<b>与</b>行动（Acting）显式绑定为 <code>Thought -> Action -> Observation</code> 闭环。它弥补了纯思维链（CoT）无法感知外部世界、容易产生幻觉的缺陷，也弥补了纯行动模式缺乏规划与纠错能力的短板。   
+</p>
+
+<p>ReAct的巧妙之处在于，它认识到<b>思考与行动是相辅相成的</b>。思考指导行动，而行动的结果又反过来修正思考。为此，ReAct范式通过一种特殊的提示工程来引导模型，使其每一步的输出都遵循一个固定的轨迹：</p>
+<ul>
+<li><b>Thought (思考)：</b> 这是智能体的“内心独白”。它会分析当前情况、分解任务、制定下一步计划，或者反思上一步的结果。</li>
+<li><b>Action (行动)：</b> 这是智能体决定采取的具体动作，通常是调用一个外部工具，例如 <code>Search[&#39;华为最新款手机&#39;]</code>。</li>
+<li><b>Observation (观察)：</b> 这是执行<code>Action</code>后从外部工具返回的结果，例如搜索结果的摘要或API的返回值。</li>
+</ul>
+<h2 id="工作原理"><a href="#工作原理" class="headerlink" title="工作原理"></a>工作原理</h2><ul>
+<li>围绕 <code>Thought（思考） -&gt; Action（行动） -&gt; Observation（观察）</code> 形成动态闭环。</li>
+<li>在每个时间步 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6151em;"></span><span class="mord mathnormal">t</span></span></span></span>，模型基于初始问题 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi></mrow><annotation encoding="application/x-tex">q</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">q</span></span></span></span> 与历史轨迹生成当前思考和行动：<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>t</mi><msub><mi>h</mi><mi>t</mi></msub><mo separator="true">,</mo><msub><mi>a</mi><mi>t</mi></msub><mo stretchy="false">)</mo><mo>&#x3D;</mo><mi>π</mi><mo stretchy="false">(</mo><mi>q</mi><mo separator="true">,</mo><mo stretchy="false">(</mo><msub><mi>a</mi><mn>1</mn></msub><mo separator="true">,</mo><msub><mi>o</mi><mn>1</mn></msub><mo stretchy="false">)</mo><mo separator="true">,</mo><mo>…</mo><mo separator="true">,</mo><mo stretchy="false">(</mo><msub><mi>a</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo separator="true">,</mo><msub><mi>o</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(th_t, a_t) &#x3D; \pi(q, (a_1, o_1), \dots, (a_{t-1}, o_{t-1}))</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">t</span><span class="mord"><span class="mord mathnormal">h</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&#x3D;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">π</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">o</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner">…</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">t</span><span class="mbin mtight">−</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2083em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">o</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">t</span><span class="mbin mtight">−</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2083em;"><span></span></span></span></span></span></span><span class="mclose">))</span></span></span></span>；外部工具执行行动返回新观察：<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>o</mi><mi>t</mi></msub><mo>&#x3D;</mo><mi>T</mi><mo stretchy="false">(</mo><msub><mi>a</mi><mi>t</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">o_t &#x3D; T(a_t)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">o</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&#x3D;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">T</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">t</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span>。</li>
+<li>将新的行动与观察不断追加到历史上下文中循环迭代，直到模型在思考中判定信息足够并输出 <code>Finish[最终答案]</code>。</li>
+</ul>
+<p><img src="/notion-assets/4cfd86ff542ce2c62944d3f4.png" alt="笔记插图"></p>
+<h2 id="核心模块设计"><a href="#核心模块设计" class="headerlink" title="核心模块设计"></a>核心模块设计</h2><ul>
+<li><b>工具层（Tool &amp; </b><b><code>ToolExecutor</code></b><b>）</b><ul>
+<li><b>工具三要素</b>：每个工具由<b>名称（Name）、描述（Description）和执行逻辑（Function）</b>构成；其中描述最关键，LLM 完全依赖它决定何时调用哪个工具。</li>
+<li><b>结果清洗</b>：工具内部做“智能解析”（如搜索工具优先提取直接答案框或知识图谱，其次才返回摘要），减少喂给 LLM 的噪声。</li>
+<li><b>统一注册调度</b>：<code>ToolExecutor</code> 用字典集中管理所有工具，对外提供注册、按名获取函数、生成格式化工具清单三个能力。</li>
+</ul>
+</li>
+<li><b>提示词模板（</b><b><code>REACT_PROMPT_TEMPLATE</code></b><b>）</b>：注入四大要素——角色定义、可用工具清单、严格的输出格式约束（<code>Thought:</code> &#x2F; <code>Action: 工具名[参数]</code> &#x2F; <code>Finish[答案]</code>）、原始问题与累积历史。</li>
+<li><b>输出解析器（</b><b><code>_parse_output</code></b><b> &amp; </b><b><code>_parse_action</code></b><b>）</b>：通过正则表达式从 LLM 返回的纯文本中拆出 <code>Thought</code> 和 <code>Action</code>，再进一步拆出工具名与入参。</li>
+<li><b>主控循环（</b><b><code>ReActAgent.run</code></b><b>）</b>：用 <code>while</code> 循环串联“拼 Prompt → 调 LLM → 解析 → 判断是否 <code>Finish</code> → 执行工具 → 将 <code>Action</code> 和 <code>Observation</code> 追加进 <code>history</code>”，并以 <code>max_steps</code> 作为防止死循环的安全阀。</li>
+</ul>
+<h2 id="特点与局限性"><a href="#特点与局限性" class="headerlink" title="特点与局限性"></a>特点与局限性</h2><p>（1）ReAct 的主要特点</p>
+<ol>
+<li><b>高可解释性</b>：ReAct 最大的优点之一就是透明。通过 <code>Thought</code> 链，我们可以清晰地看到智能体每一步的“心路历程”——它为什么会选择这个工具，下一步又打算做什么。这对于理解、信任和调试智能体的行为至关重要。</li>
+<li><b>动态规划与纠错能力</b>：与一次性生成完整计划的范式不同，ReAct 是“走一步，看一步”。它根据每一步从外部世界获得的 <code>Observation</code> 来动态调整后续的 <code>Thought</code> 和 <code>Action</code>。如果上一步的搜索结果不理想，它可以在下一步中修正搜索词，重新尝试。</li>
+<li><b>工具协同能力</b>：ReAct 范式天然地将大语言模型的推理能力与外部工具的执行能力结合起来。LLM 负责运筹帷幄（规划和推理），工具负责解决具体问题（搜索、计算），二者协同工作，突破了单一 LLM 在知识时效性、计算准确性等方面的固有局限。</li>
+</ol>
+<p>（2）ReAct 的固有局限性</p>
+<ol>
+<li><b>对LLM自身能力的强依赖</b>：ReAct 流程的成功与否，高度依赖于底层 LLM 的综合能力。如果 LLM 的逻辑推理能力、指令遵循能力或格式化输出能力不足，就很容易在 <code>Thought</code> 环节产生错误的规划，或者在 <code>Action</code> 环节生成不符合格式的指令，导致整个流程中断。</li>
+<li><b>执行效率问题</b>：由于其循序渐进的特性，完成一个任务通常需要多次调用 LLM。每一次调用都伴随着网络延迟和计算成本。对于需要很多步骤的复杂任务，这种串行的“思考-行动”循环可能会导致较高的总耗时和费用。</li>
+<li><b>提示词的脆弱性</b>：整个机制的稳定运行建立在一个精心设计的提示词模板之上。模板中的任何微小变动，甚至是用词的差异，都可能影响 LLM 的行为。此外，并非所有模型都能持续稳定地遵循预设的格式，这增加了在实际应用中的不确定性。</li>
+<li><b>可能陷入局部最优</b>：步进式的决策模式意味着智能体缺乏一个全局的、长远的规划。它可能会因为眼前的 <code>Observation</code> 而选择一个看似正确但长远来看并非最优的路径，甚至在某些情况下陷入“原地打转”的循环中。</li>
+</ol>
+<h1 id="范式二：Plan-and-Solve（先谋后动，规划与执行解耦）"><a href="#范式二：Plan-and-Solve（先谋后动，规划与执行解耦）" class="headerlink" title="范式二：Plan-and-Solve（先谋后动，规划与执行解耦）"></a>范式二：Plan-and-Solve（先谋后动，规划与执行解耦）</h1><h1 id="范式三：Reflection（事后复盘，以成本换质量）"><a href="#范式三：Reflection（事后复盘，以成本换质量）" class="headerlink" title="范式三：Reflection（事后复盘，以成本换质量）"></a>范式三：Reflection（事后复盘，以成本换质量）</h1></div>
+    <footer class="article-footer"><a href="/archives/">继续阅读</a></footer>
+  </article>
+  <aside class="article-toc" aria-label="文章目录"><h2>文章目录</h2><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%85%AC%E5%85%B1%E5%BA%95%E5%BA%A7%EF%BC%9ALLM%E5%AE%A2%E6%88%B7%E7%AB%AF%E5%B0%81%E8%A3%85"><span class="toc-text">公共底座：LLM客户端封装</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E8%8C%83%E5%BC%8F%E4%B8%80%EF%BC%9AReAct%EF%BC%88%E8%BE%B9%E6%83%B3%E8%BE%B9%E5%81%9A%EF%BC%8C%E5%8A%A8%E6%80%81%E8%B0%83%E6%95%B4%EF%BC%89"><span class="toc-text">范式一：ReAct（边想边做，动态调整）</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%AE%BE%E8%AE%A1%E7%90%86%E5%BF%B5"><span class="toc-text">设计理念</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%B7%A5%E4%BD%9C%E5%8E%9F%E7%90%86"><span class="toc-text">工作原理</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%A0%B8%E5%BF%83%E6%A8%A1%E5%9D%97%E8%AE%BE%E8%AE%A1"><span class="toc-text">核心模块设计</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%89%B9%E7%82%B9%E4%B8%8E%E5%B1%80%E9%99%90%E6%80%A7"><span class="toc-text">特点与局限性</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E8%8C%83%E5%BC%8F%E4%BA%8C%EF%BC%9APlan-and-Solve%EF%BC%88%E5%85%88%E8%B0%8B%E5%90%8E%E5%8A%A8%EF%BC%8C%E8%A7%84%E5%88%92%E4%B8%8E%E6%89%A7%E8%A1%8C%E8%A7%A3%E8%80%A6%EF%BC%89"><span class="toc-text">范式二：Plan-and-Solve（先谋后动，规划与执行解耦）</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E8%8C%83%E5%BC%8F%E4%B8%89%EF%BC%9AReflection%EF%BC%88%E4%BA%8B%E5%90%8E%E5%A4%8D%E7%9B%98%EF%BC%8C%E4%BB%A5%E6%88%90%E6%9C%AC%E6%8D%A2%E8%B4%A8%E9%87%8F%EF%BC%89"><span class="toc-text">范式三：Reflection（事后复盘，以成本换质量）</span></a></li></ol></aside>
+</div>
+</main>
+  <footer class="site-footer"><div><a class="footer-brand" href="/">Ella 的学习手记</a></div><div><a href="/timeline/">学习动态</a><a href="/archives/">文章归档</a><span>© 2026 Ella</span></div></footer>
+</body>
+</html>

@@ -68,10 +68,10 @@
       </div>
       <h1>Agent Harness架构讲解</h1>
       <div class="tag-list"><a href="/search/?tag=AI%20Agent"># AI Agent</a></div>
-      <p class="article-source">来源：Notion · 最近更新 <time datetime="2026-11-30T01:54:00.000Z">2026.11.30</time></p>
+      <p class="article-source">来源：Notion · 最近更新 <time datetime="2026-11-30T02:41:00.000Z">2026.11.30</time></p>
       
     </header>
-    <details class="reading-outline"><summary>本篇目录</summary><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%BA%94%E5%B1%82%E8%81%8C%E8%B4%A3%EF%BC%9A%E4%BB%8E%E8%AF%B7%E6%B1%82%E6%8E%A5%E5%85%A5%E5%88%B0%E5%8F%97%E6%8E%A7%E6%89%A7%E8%A1%8C"><span class="toc-text">五层职责：从请求接入到受控执行</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%8E%A5%E5%85%A5%E4%B8%8E%E4%BC%9A%E8%AF%9D%E5%B1%82%EF%BC%9A%E6%89%BF%E6%8E%A5%E8%AF%B7%E6%B1%82%E4%B8%8E%E4%BA%A4%E4%BA%92"><span class="toc-text">接入与会话层：承接请求与交互</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BB%BB%E5%8A%A1%E4%B8%8E%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B1%82%EF%BC%9A%E5%AE%9A%E4%B9%89%E7%9B%AE%E6%A0%87%E4%B8%8E%E6%8E%A8%E7%90%86%E8%BE%93%E5%85%A5"><span class="toc-text">任务与上下文层：定义目标与推理输入</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Agent%E8%BF%90%E8%A1%8C%E6%97%B6%E5%B1%82%EF%BC%9A%E9%A9%B1%E5%8A%A8%E5%BE%AA%E7%8E%AF%E3%80%81%E7%8A%B6%E6%80%81%E8%BF%81%E7%A7%BB%E4%B8%8E%E9%AA%8C%E6%94%B6"><span class="toc-text">Agent运行时层：驱动循环、状态迁移与验收</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%83%BD%E5%8A%9B%E6%8E%A5%E5%85%A5%E5%B1%82%EF%BC%9A%E9%80%82%E9%85%8D%E6%8E%A5%E5%8F%A3%E3%80%81%E5%88%86%E6%B4%BE%E8%B0%83%E7%94%A8"><span class="toc-text">能力接入层：适配接口、分派调用</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%89%A7%E8%A1%8C%E7%8E%AF%E5%A2%83%E5%B1%82%EF%BC%9A%E6%98%8E%E7%A1%AE%E5%8A%A8%E4%BD%9C%E5%8F%91%E7%94%9F%E7%9A%84%E4%BD%8D%E7%BD%AE%E4%B8%8E%E9%9A%94%E7%A6%BB%E8%BE%B9%E7%95%8C"><span class="toc-text">执行环境层：明确动作发生的位置与隔离边界</span></a></li></ol></li></ol></details>
+    <details class="reading-outline"><summary>本篇目录</summary><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%BA%94%E5%B1%82%E8%81%8C%E8%B4%A3%EF%BC%9A%E4%BB%8E%E8%AF%B7%E6%B1%82%E6%8E%A5%E5%85%A5%E5%88%B0%E5%8F%97%E6%8E%A7%E6%89%A7%E8%A1%8C"><span class="toc-text">五层职责：从请求接入到受控执行</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%8E%A5%E5%85%A5%E4%B8%8E%E4%BC%9A%E8%AF%9D%E5%B1%82%EF%BC%9A%E6%89%BF%E6%8E%A5%E8%AF%B7%E6%B1%82%E4%B8%8E%E4%BA%A4%E4%BA%92"><span class="toc-text">接入与会话层：承接请求与交互</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BB%BB%E5%8A%A1%E4%B8%8E%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B1%82%EF%BC%9A%E5%AE%9A%E4%B9%89%E7%9B%AE%E6%A0%87%E4%B8%8E%E6%8E%A8%E7%90%86%E8%BE%93%E5%85%A5"><span class="toc-text">任务与上下文层：定义目标与推理输入</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Agent%E8%BF%90%E8%A1%8C%E6%97%B6%E5%B1%82%EF%BC%9A%E9%A9%B1%E5%8A%A8%E5%BE%AA%E7%8E%AF%E3%80%81%E7%8A%B6%E6%80%81%E8%BF%81%E7%A7%BB%E4%B8%8E%E9%AA%8C%E6%94%B6"><span class="toc-text">Agent运行时层：驱动循环、状态迁移与验收</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%83%BD%E5%8A%9B%E6%8E%A5%E5%85%A5%E5%B1%82%EF%BC%9A%E9%80%82%E9%85%8D%E6%8E%A5%E5%8F%A3%E3%80%81%E5%88%86%E6%B4%BE%E8%B0%83%E7%94%A8"><span class="toc-text">能力接入层：适配接口、分派调用</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%89%A7%E8%A1%8C%E7%8E%AF%E5%A2%83%E5%B1%82%EF%BC%9A%E6%98%8E%E7%A1%AE%E5%8A%A8%E4%BD%9C%E5%8F%91%E7%94%9F%E7%9A%84%E4%BD%8D%E7%BD%AE%E4%B8%8E%E9%9A%94%E7%A6%BB%E8%BE%B9%E7%95%8C"><span class="toc-text">执行环境层：明确动作发生的位置与隔离边界</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%B8%89%E7%BB%84%E5%85%B1%E4%BA%AB%E6%94%AF%E6%92%91%EF%BC%9A%E8%B4%AF%E7%A9%BF%E5%90%84%E5%B1%82%EF%BC%8C%E8%80%8C%E9%9D%9E%E6%9C%80%E5%90%8E%E4%B8%80%E6%AD%A5"><span class="toc-text">三组共享支撑：贯穿各层，而非最后一步</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E6%9D%83%E9%99%90%E4%B8%8E%E6%89%A7%E8%A1%8C%E7%AD%96%E7%95%A5%EF%BC%9A%E6%B3%95%E5%8A%A1%E4%B8%8E%E5%AE%89%E4%BF%9D"><span class="toc-text">1. 权限与执行策略：法务与安保</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E7%8A%B6%E6%80%81%E4%B8%8E%E5%88%B6%E5%93%81%E5%AD%98%E5%82%A8%EF%BC%9A%E6%A1%A3%E6%A1%88%E5%AE%A4%E4%B8%8E%E5%BA%93%E6%88%BF"><span class="toc-text">2. 状态与制品存储：档案室与库房</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E8%A7%82%E6%B5%8B%E4%B8%8E%E8%AF%84%E6%B5%8B%EF%BC%9A%E7%9B%91%E6%8E%A7%E5%AE%A4%E4%B8%8E%E8%B4%A8%E6%A3%80%E9%83%A8"><span class="toc-text">3. 观测与评测：监控室与质检部</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%B7%A5%E4%BD%9C%E6%B5%81%E7%A8%8B"><span class="toc-text">工作流程</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E6%8A%80%E6%9C%AF%E9%80%89%E5%9E%8B"><span class="toc-text">技术选型</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%95%B4%E4%BD%93Harness%EF%BC%9A%E5%85%88%E5%86%B3%E5%AE%9A%E6%90%AD%E5%88%B0%E5%93%AA%E4%B8%80%E5%B1%82"><span class="toc-text">整体Harness：先决定搭到哪一层</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%AF%8F%E4%B8%80%E5%B1%82%E6%8A%80%E6%9C%AF%E9%80%89%E5%9E%8B%E5%BB%BA%E8%AE%AE"><span class="toc-text">每一层技术选型建议</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%B2%99%E7%AE%B1%E9%9A%94%E7%A6%BB%EF%BC%9A%E5%8C%BA%E5%88%86%E5%B9%B3%E5%8F%B0%E3%80%81%E6%89%A7%E8%A1%8C%E9%95%9C%E5%83%8F%E5%92%8C%E5%BA%95%E5%B1%82%E6%9C%BA%E5%88%B6"><span class="toc-text">沙箱隔离：区分平台、执行镜像和底层机制</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Agent%E8%AF%84%E6%B5%8B%EF%BC%9A%E5%B9%B3%E5%8F%B0%E7%AE%A1%E7%90%86%E5%AE%9E%E9%AA%8C%EF%BC%8C%E8%AF%84%E6%B5%8B%E5%BA%93%E6%89%A7%E8%A1%8C%E6%B5%8B%E8%AF%95"><span class="toc-text">Agent评测：平台管理实验，评测库执行测试</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Trace%EF%BC%9A%E5%85%88%E9%80%89%E4%B8%80%E4%B8%AA%E4%B8%BB%E5%B9%B3%E5%8F%B0%EF%BC%8C%E5%86%8D%E7%BB%9F%E4%B8%80%E5%9F%8B%E7%82%B9"><span class="toc-text">Trace：先选一个主平台，再统一埋点</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%8E%A8%E8%8D%90%E7%9A%84%E9%80%89%E5%9E%8B%E6%96%B9%E6%A1%88"><span class="toc-text">推荐的选型方案</span></a></li></ol></li></ol></details>
     <div class="prose"><p>一个 Agent 能回答问题，也能调用工具，但要让它连续工作几十步，还能处理失败、等待审批、恢复任务，就需要一套完整的运行机制。<b>Harness 就是围绕模型建立的执行与治理系统：管理模型看见什么、能够做什么，以及任务如何结束。</b></p>
 <p>可以把 <b>Agent Harness（运行底座）</b> 想象成一家<b>外包研究公司</b>：大模型只是里面最聪明的“大脑（研究员）”，而这五层架构，就是为了保证大脑不乱来、不失忆、能干完几十步复杂活的<b>整套公司运转机制</b>。</p>
 <p>以“围绕一个主题收集资料、交叉核验，并生成带引用的研究简报”为例，把这五层重新拆解一遍：</p>
@@ -173,10 +173,405 @@
 </li>
 <li><b>技术选型：</b> 简单循环用 <b>LangChain</b>；需要自定义分支、并行、复杂状态流转和断点恢复（Checkpoints）时，直接用 <b>LangGraph</b>。</li>
 </ul>
-<h2 id="能力接入层：适配接口、分派调用"><a href="#能力接入层：适配接口、分派调用" class="headerlink" title="能力接入层：适配接口、分派调用"></a>能力接入层：适配接口、分派调用</h2><h2 id="执行环境层：明确动作发生的位置与隔离边界"><a href="#执行环境层：明确动作发生的位置与隔离边界" class="headerlink" title="执行环境层：明确动作发生的位置与隔离边界"></a>执行环境层：明确动作发生的位置与隔离边界</h2></div>
+<h2 id="能力接入层：适配接口、分派调用"><a href="#能力接入层：适配接口、分派调用" class="headerlink" title="能力接入层：适配接口、分派调用"></a>能力接入层：适配接口、分派调用</h2><p>这一层是<b>统一的转接头和调度台</b>，屏蔽底层五花八门的接口差异。</p>
+<ul>
+<li><b>管大模型（模型适配）：</b> 统一各家大模型的调用方式、流式输出和 Token 账单。单模型自己包一层 SDK 就行；要多模型切换、降级或算总账，可以接 <b>LiteLLM</b>。</li>
+<li><b>管工具（注册与分发）：</b> 维护一份“工具说明书”（参数、返回值、用途、有没有写操作&#x2F;副作用）。模型要调工具时，这里先<b>校验参数、查权限</b>，再决定走哪条路去执行。</li>
+<li><b>接外部系统：</b> 内部工具直接封成函数或 HTTP API，跨系统对接可以用 <b>MCP</b> 协议（但注意：MCP 只管“连得上”，权限校验、防重复提交&#x2F;幂等性还得自己写）。</li>
+</ul>
+<h2 id="执行环境层：明确动作发生的位置与隔离边界"><a href="#执行环境层：明确动作发生的位置与隔离边界" class="headerlink" title="执行环境层：明确动作发生的位置与隔离边界"></a>执行环境层：明确动作发生的位置与隔离边界</h2><p>上一层决定了“调用哪个工具”，这一层才是<b>真正跑代码、发请求的地方</b>，核心原则是<b>按风险分流隔离</b>。</p>
+<ul>
+<li><b>普通路线（常规 Worker）：</b> 调受信任的业务 API（比如查公司数据库、发邮件）。按用户身份鉴权，控制超时、并发和幂等（防止报错重试导致扣两次款），记录业务回执。</li>
+<li><b>高危路线（沙箱隔离）：</b> 只要涉及<b>运行模型写的动态代码、操作浏览器、读写临时文件</b>，必须扔进沙箱（受限容器、虚拟机或托管沙箱）。</li>
+<li><b>沙箱的铁律：</b><ul>
+<li><b>隔离五要素：</b> 进程、文件系统、网络出口（配白名单&#x2F;代理）、凭据（按需给最小权限）、CPU&#x2F;内存配额全部锁死。<i>（注意：光套个 Docker 容器不等于真安全，必须配齐上述限制。）</i></li>
+<li><b>核心资产在沙箱外：</b> Agent 运行时、审批状态、核心数据库都在沙箱外面。沙箱里生成的简报或图表，必须通过受控接口导出，摘要回传给下一轮上下文。</li>
+<li>如果一个 Agent 只调常规业务 API、不跑代码，可以不要沙箱，但权限和资源限制依然不能省。</li>
+</ul>
+</li>
+</ul>
+<p><img src="/notion-assets/dd37771e105a8985aceae65e.png" alt="笔记插图"></p>
+<h1 id="三组共享支撑：贯穿各层，而非最后一步"><a href="#三组共享支撑：贯穿各层，而非最后一步" class="headerlink" title="三组共享支撑：贯穿各层，而非最后一步"></a>三组共享支撑：贯穿各层，而非最后一步</h1><p>前面五层是直接干活的业务部门，而这三组共享支撑，就是公司的<b>法务安保、档案库房、监控质检</b>。它们必须贯穿在每一步操作里，绝不是等系统做完了最后才补的“附加题”。</p>
+<table>
+<tr>
+<td>
+<b>共享支撑</b>
+</td>
+<td>
+<b>一句话角色</b>
+</td>
+<td>
+<b>核心解决什么问题</b>
+</td>
+</tr>
+<tr>
+<td>
+<b>1. 权限与执行策略</b>
+</td>
+<td>
+<b>法务与安保</b>
+</td>
+<td>
+决定“能不能干、要不要签字”，防越权和恶意诱导
+</td>
+</tr>
+<tr>
+<td>
+<b>2. 状态与制品存储</b>
+</td>
+<td>
+<b>档案室与库房</b>
+</td>
+<td>
+记进度、存大文件，保证断电可恢复、操作不重复
+</td>
+</tr>
+<tr>
+<td>
+<b>3. 观测与评测</b>
+</td>
+<td>
+<b>监控室与质检部</b>
+</td>
+<td>
+线上查案（看这次哪步挂了），线下考试（看改完有没有变强）
+</td>
+</tr>
+</table>
+
+<h3 id="1-权限与执行策略：法务与安保"><a href="#1-权限与执行策略：法务与安保" class="headerlink" title="1. 权限与执行策略：法务与安保"></a>1. 权限与执行策略：法务与安保</h3><p>这一块负责定规矩、查门禁，核心是“不信任模型，只信任代码”。</p>
+<ul>
+<li><b>动前必查：</b> 每次调用工具或执行动作前，系统根据“谁发起的（身份）+ 动什么资源 + 具体参数”，给出三个裁决之一：<b>放行、拒绝、或暂停等人工审批</b>。</li>
+<li><b>审批锁死参数：</b> 人工点“同意”时，只针对这一次的具体操作和参数生效。任务暂停后再恢复时，必须<b>重新检查一遍权限</b>，防止期间环境变了。</li>
+<li><b>两条安全铁律：</b><ol>
+<li><b>外部数据不能改规矩：</b> 抓回来的网页内容、工具返回的结果都只是“待处理数据”，绝不能让里面的文字覆盖系统策略（防提示词注入）。</li>
+<li><b>Prompt 管不住权限：</b> 写在指令或 Skills 里的约束只是“口头提醒”，真正的拦截必须靠代码硬执行（同时配合执行环境的网络、文件和凭据隔离）。</li>
+</ol>
+</li>
+<li><b>怎么落地：</b> 初期直接复用现有账号权限体系，在服务端加<b>中间件或调用拦截器</b>即可；等规则复杂到管不过来时，再引入独立策略引擎。</li>
+</ul>
+<h3 id="2-状态与制品存储：档案室与库房"><a href="#2-状态与制品存储：档案室与库房" class="headerlink" title="2. 状态与制品存储：档案室与库房"></a>2. 状态与制品存储：档案室与库房</h3><p>Agent 要连续跑几十步，靠的就是随时记账、随时存档，这样才能<b>支持暂停恢复、事后追责</b>。</p>
+<ul>
+<li><b>账本和成品分开存（都在沙箱外）：</b><ul>
+<li><b>运行账本进数据库：</b> 持续记录每次运行（Run）、每一步（Step）、工具调用（ToolCall）和检查点（Checkpoint）。</li>
+<li><b>大文件进外部存储：</b> 生成的报告、图片、大段抓取结果，放在持久化本地目录或对象存储（如 OSS&#x2F;S3），数据库里只存元数据和链接。核心状态和要保留的成品必须放在<b>临时沙箱之外</b>，并做好备份。</li>
+</ul>
+</li>
+<li><b>写操作防重（避坑重点）：</b> 涉及修改外部数据（发邮件、提交报告、扣费）时，必须<b>先在库里记下“调用意图 + 幂等键”</b>，再去执行并记录回执。如果中途超时不知道成没成，先去查目标系统的实际状态，别盲目重试。<blockquote>
+<p><b>注意：</b> 框架自带的 Checkpoint 只能帮你恢复“程序跑到哪一步”，<b>不能保证外部接口只被调用一次</b>。防重复提交（幂等）或失败补偿，还是得应用层和目标系统自己兜底。</p>
+</blockquote>
+</li>
+<li><b>数据库怎么选（别按“原型&#x2F;生产”一刀切）：</b> 选型只看<b>部署方式和写入并发</b>。<ul>
+<li><b>SQLite：</b> 单机、桌面端或低写入并发场景直接用（<b>包括生产环境</b>）。但注意它同一时刻只允许一个写者，<b>不要</b>让多台机器通过网络文件系统（NFS）共享同一个 SQLite 文件。</li>
+<li><b>PostgreSQL：</b> 多实例部署、需要共享状态或并发写入高时，直接上它。</li>
+</ul>
+</li>
+</ul>
+<h3 id="3-观测与评测：监控室与质检部"><a href="#3-观测与评测：监控室与质检部" class="headerlink" title="3. 观测与评测：监控室与质检部"></a>3. 观测与评测：监控室与质检部</h3><p>Agent 的行为带有随机性，没有监控就是“开盲盒”。这两件事分工明确：<b>观测用来查单次任务发生了什么，评测用来判断改动有没有让整体变好。</b></p>
+<ul>
+<li><b>一根线串到底（链路追踪）：</b> 用一个统一的 <code>run_id</code>，把模型调用、工具执行、权限拦截、状态流转和最终产物全串起来，记下耗时、Token 消耗、报错信息以及<b>脱敏后的输入输出</b>。</li>
+<li><b>线上盯四个核心指标：</b> 任务成功率、恢复失败率、人工介入率、单任务成本。</li>
+<li><b>线下跑回归测试：</b> 攒一套固定的测试任务集。每次换模型、改 Prompt 或加新工具，先拿这套题跑一遍，确认没有“修好一个 Bug，搞坏十个功能”。</li>
+<li><b>技术选型：</b> 用 <b>OpenTelemetry</b> 接入公司现有的监控大盘；用 <b>Langfuse</b> 专门管理 Agent 的调用链路、评测数据集和对比实验。</li>
+</ul>
+<h1 id="工作流程"><a href="#工作流程" class="headerlink" title="工作流程"></a>工作流程</h1><p><img src="/notion-assets/496fd7c2c1db68d96ff0ed15.png" alt="笔记插图"></p>
+<p>仍以生成研究简报为例：接入层接收主题、时间范围和交付格式；任务与上下文层整理要求与已有资料；运行时通过能力接入层调用模型、搜索和文档读取工具，逐步收集证据。资料过长时保存原文并回传摘要，需要补充依据就进入下一轮；如果需要运行脚本统计数据，则把代码交给沙箱执行。完成内容与引用核验后，再返回简报及其文件引用。</p>
+<p>网页读取超时可以按策略重试或换用来源；报告上传超时则应先按产物标识查询是否已成功，避免重复创建。工具权限不足或需要用户补充任务范围时，运行时保存检查点并等待，获得必要输入后再恢复。每一步都使用共享状态、权限策略和观测能力，是否进入沙箱由具体工具与执行风险决定。</p>
+<p>图中的“回到循环”始终受步数、时间与费用预算约束。不可恢复的错误、拒绝审批或预算耗尽，都应产生明确的终止状态与原因。生产实现中，建议把状态写入、工具调用前后、模型返回后和交付前做成清晰的扩展点，统一接入策略、检查点和观测。</p>
+<h1 id="技术选型"><a href="#技术选型" class="headerlink" title="技术选型"></a>技术选型</h1><p>搭建 Harness，我建议按三个步骤选型：先选主运行时或完整方案，再补业务所需能力，最后接入统一的观测与评测。 下面列出值得优先评估的开源项目与平台，推荐依据是能力边界和适用场景，不代表市场占有率排名；框架能力依据官方资料核对，组合建议是本文的工程判断。</p>
+<h2 id="整体Harness：先决定搭到哪一层"><a href="#整体Harness：先决定搭到哪一层" class="headerlink" title="整体Harness：先决定搭到哪一层"></a>整体Harness：先决定搭到哪一层</h2><table>
+<tr>
+<td>
+候选方案
+</td>
+<td>
+定位与适用场景
+</td>
+<td>
+选型建议
+</td>
+</tr>
+<tr>
+<td>
+[Pi Agent Core（pi-agent-core）](https://github.com/earendil-works/pi/tree/main/packages/agent)
+</td>
+<td>
+可嵌入的 TypeScript Agent 核心，提供工具执行、运行状态与事件流；不是 Pi 编程 CLI
+</td>
+<td>
+核心状态不等于持久化任务。可配套独立的 SQLite Session Backend，但会话存储不等于完整的任务恢复；审批、权限和业务幂等仍需集成
+</td>
+</tr>
+<tr>
+<td>
+[LangChain](https://docs.langchain.com/oss/python/langchain/overview)
+</td>
+<td>
+上层 Agent 抽象；当前 create\_agent 基于 LangGraph，提供预置工具调用循环与中间件
+</td>
+<td>
+可配置检查点、暂停恢复与人工介入；适合标准循环，需要自定义图拓扑时直接使用 LangGraph
+</td>
+</tr>
+<tr>
+<td>
+[LangGraph](https://docs.langchain.com/oss/python/langgraph/overview)
+</td>
+<td>
+底层状态图与编排运行时；适合显式定义分支、并行和恢复路径
+</td>
+<td>
+控制力强，但图结构、状态模型和业务完成条件需要自己设计；不是只有它才能实现人工介入
+</td>
+</tr>
+<tr>
+<td>
+[Deep Agents](https://docs.langchain.com/oss/python/deepagents/overview)
+</td>
+<td>
+基于 LangChain、使用 LangGraph 运行时的 Harness 库，集成上下文管理、文件后端和子 Agent
+</td>
+<td>
+适合多步任务，不是 LangGraph 的替代品；需适配默认行为与执行后端，锁定版本并验证权限、持久化和恢复
+</td>
+</tr>
+<tr>
+<td>
+[DeerFlow](https://github.com/bytedance/deer-flow)
+</td>
+<td>
+较完整的应用级 Harness，整合 Skills、记忆、子 Agent 与沙箱；也提供 Embedded Python Client
+</td>
+<td>
+适合复用完整产品能力，也可嵌入现有应用；需评估身份、配置、存储和生命周期的集成成本，不能当作仅有 Agent Loop 的轻量库
+</td>
+</tr>
+</table>
+
+<p>这些方案的抽象层级不同：LangChain 的 Agent、Deep Agents 和 DeerFlow 都与 LangGraph 有构建关系，无需把它们各自包装成一套并行主循环。Pi 的模型调用可配套使用 <a target="_blank" rel="noopener" href="https://github.com/earendil-works/pi/tree/main/packages/ai">pi-ai</a>。Python 团队若重视类型和结构化结果，还可评估 <a target="_blank" rel="noopener" href="https://pydantic.dev/docs/ai/overview/">Pydantic AI</a>；多角色分工明确时，再考虑 <a target="_blank" rel="noopener" href="https://docs.crewai.com/en/introduction">CrewAI</a>。</p>
+<h2 id="每一层技术选型建议"><a href="#每一层技术选型建议" class="headerlink" title="每一层技术选型建议"></a>每一层技术选型建议</h2><table>
+<tr>
+<td>
+架构
+</td>
+<td>
+可选框架与组件
+</td>
+<td>
+建议
+</td>
+</tr>
+<tr>
+<td>
+接入与会话层
+</td>
+<td>
+Python：[FastAPI](https://fastapi.tiangolo.com/)；TypeScript：[NestJS](https://docs.nestjs.com/)；现有网关与身份系统
+</td>
+<td>
+优先复用现有服务，任务 API 与 SSE 进度接口通常足够
+</td>
+</tr>
+<tr>
+<td>
+任务与上下文层
+</td>
+<td>
+主框架的上下文机制、Git 管理的指令与 Skills；[LlamaIndex](https://developers.llamaindex.ai/python/framework/)；[pgvector](https://github.com/pgvector/pgvector)
+</td>
+<td>
+先做好上下文预算和压缩，知识检索与长期记忆按需加入
+</td>
+</tr>
+<tr>
+<td>
+Agent 运行时层
+</td>
+<td>
+Pi Agent Core、LangChain、LangGraph；或采用 Deep Agents / DeerFlow
+</td>
+<td>
+先确定一个主运行时；需要跨服务持久化工作流时，再搭配 Temporal，而非用它替代 Agent 循环
+</td>
+</tr>
+<tr>
+<td>
+能力接入层
+</td>
+<td>
+厂商 SDK、pi-ai、[LiteLLM](https://docs.litellm.ai/docs/)、[MCP SDK](https://modelcontextprotocol.io/docs/learn/architecture)
+</td>
+<td>
+单厂商先用 SDK；多厂商统一路由再加网关；业务接口封装为类型明确的工具
+</td>
+</tr>
+<tr>
+<td>
+执行环境层
+</td>
+<td>
+常规 Worker、Docker、E2B、Daytona；自建隔离可评估 gVisor / Firecracker
+</td>
+<td>
+只调用业务 API 时先用 Worker；执行动态代码或浏览器时配置独立沙箱，见下节
+</td>
+</tr>
+<tr>
+<td>
+权限与执行策略
+</td>
+<td>
+公司原有的身份与权限体系、调用拦截器、[OPA](https://www.openpolicyagent.org/docs)
+</td>
+<td>
+OPA 可集中做动作授权与数据访问策略判定；身份和权限数据需接入，应用或数据库负责强制执行
+</td>
+</tr>
+<tr>
+<td>
+状态与制品存储
+</td>
+<td>
+SQLite / PostgreSQL + 持久化本地目录 / 对象存储；按框架适配 Checkpointer / Store 或 Session Backend
+</td>
+<td>
+单机、低写入并发可选 SQLite；多实例共享状态或高写入并发优先考虑 PostgreSQL。区分会话与任务检查点，大制品独立存放，落实备份与幂等
+</td>
+</tr>
+<tr>
+<td>
+观测与评测
+</td>
+<td>
+LangSmith、Langfuse、Phoenix；DeepEval、Ragas 等评测库
+</td>
+<td>
+先选一个主要 Trace 与实验平台，再按测试需求补评测库，避免重复建设
+</td>
+</tr>
+</table>
+
+<p>表格中的框架不是必须全选。比如选用 DeerFlow 等完整方案后，它本身已经提供了很多能力，应先检查它已经覆盖哪些模块，再替换不符合业务要求的部分。</p>
+<h2 id="沙箱隔离：区分平台、执行镜像和底层机制"><a href="#沙箱隔离：区分平台、执行镜像和底层机制" class="headerlink" title="沙箱隔离：区分平台、执行镜像和底层机制"></a>沙箱隔离：区分平台、执行镜像和底层机制</h2><table>
+<tr>
+<td>
+需求
+</td>
+<td>
+优先评估
+</td>
+<td>
+建议
+</td>
+</tr>
+<tr>
+<td>
+受信任工具、本地原型
+</td>
+<td>
+受限 [Docker](https://docs.docker.com/engine/security/) 容器
+</td>
+<td>
+部署简单，但共享宿主机内核；不应把默认容器配置视为任意不可信代码的充分隔离
+</td>
+</tr>
+<tr>
+<td>
+希望通过 SDK 快速管理沙箱
+</td>
+<td>
+[E2B](https://docs.e2b.dev/) / [Daytona](https://www.daytona.io/docs/)
+</td>
+<td>
+复用沙箱创建与代码执行接口；重点比较网络控制、生命周期、持久化、部署区域与费用
+</td>
+</tr>
+<tr>
+<td>
+已有容器平台，需要加强隔离
+</td>
+<td>
+[gVisor](https://gvisor.dev/docs/)
+</td>
+<td>
+通过应用内核减少直接暴露的宿主内核接口；需要验证系统调用兼容性与性能
+</td>
+</tr>
+<tr>
+<td>
+自建 VM 级隔离基础设施
+</td>
+<td>
+[Firecracker](https://firecracker-microvm.github.io/)
+</td>
+<td>
+使用 microVM 边界，但镜像、网络、调度、回收和监控需要配套建设，工程成本更高
+</td>
+</tr>
+</table>
+
+<p>如果需要把浏览器、Shell、文件操作和 MCP 一起装进执行环境，可评估 <a target="_blank" rel="noopener" href="https://github.com/agent-infra/sandbox">AIO Sandbox</a>。它解决工具环境的集成，隔离强度仍取决于底层运行方式和配置。小团队需要执行动态代码时，我会先评估 E2B&#x2F;Daytona；已有私有化容器平台时评估 gVisor；有明确基础设施需求和维护能力时再自建 Firecracker 方案。</p>
+<h2 id="Agent评测：平台管理实验，评测库执行测试"><a href="#Agent评测：平台管理实验，评测库执行测试" class="headerlink" title="Agent评测：平台管理实验，评测库执行测试"></a>Agent评测：平台管理实验，评测库执行测试</h2><table>
+<tr>
+<td>
+需求
+</td>
+<td>
+推荐候选
+</td>
+<td>
+应该评什么
+</td>
+</tr>
+<tr>
+<td>
+数据集、实验对比、人工标注和线上反馈
+</td>
+<td>
+[LangSmith](https://docs.langchain.com/langsmith/evaluation) / [Langfuse](https://langfuse.com/docs)
+</td>
+<td>
+把真实失败任务沉淀为回归集，对比模型、指令与 Harness 版本
+</td>
+</tr>
+<tr>
+<td>
+把 Agent 测试纳入代码与 CI
+</td>
+<td>
+[DeepEval](https://deepeval.com/docs/getting-started)
+</td>
+<td>
+端到端结果、工具调用轨迹与组件表现，配合自定义业务断言
+</td>
+</tr>
+<tr>
+<td>
+知识检索与回答质量是主要瓶颈
+</td>
+<td>
+[Ragas](https://docs.ragas.io/en/stable/)
+</td>
+<td>
+检索相关性、回答依据等指标；再补业务任务成功与动作正确性检查
+</td>
+</tr>
+</table>
+
+<p>通用 Agent 至少要评估任务完成、工具与参数正确性、权限遵守、失败恢复、延迟和成本。精确的业务事实用代码断言，开放式内容质量再用人工或 LLM 评分；不要只评最终回答是否流畅。需要外部写操作的测试使用测试环境或替身，避免回归评测反复执行真实业务动作。</p>
+<h2 id="Trace：先选一个主平台，再统一埋点"><a href="#Trace：先选一个主平台，再统一埋点" class="headerlink" title="Trace：先选一个主平台，再统一埋点"></a>Trace：先选一个主平台，再统一埋点</h2><p>采用 LangChain&#x2F;LangGraph 体系，可以优先评估 LangSmith，把运行链路与评测实验连起来；希望跨框架使用并掌握自托管方式，可以优先评估<a target="_blank" rel="noopener" href="https://langfuse.com/docs">Langfuse</a>；重视基于开放遥测标准的链路分析与评测，可以评估<a target="_blank" rel="noopener" href="https://arize.com/docs/phoenix">Phoenix</a>。这几类平台能力有重叠，通常先选一个即可。</p>
+<p><a target="_blank" rel="noopener" href="https://opentelemetry.io/docs/">OpenTelemetry</a>是埋点与传输标准，不是另一个 Trace 管理平台。 按所选平台支持的 SDK、自动集成或 OTel 导出方式接入，将模型、工具、子 Agent 和沙箱调用串在同一条 Trace 中。接入评测库不会自动补齐业务工具的追踪，仍要检查跨进程关联、敏感数据脱敏与采样策略。</p>
+<h2 id="推荐的选型方案"><a href="#推荐的选型方案" class="headerlink" title="推荐的选型方案"></a>推荐的选型方案</h2><p>以下是按场景给出的参考组合，具体集成、权限和恢复行为仍需用自己的任务集验证：</p>
+<ul>
+<li>企业业务 Agent：FastAPI + LangChain（标准循环）或 LangGraph（自定义状态图）+ 状态与制品存储 + 业务 API 工具 + Langfuse 或 LangSmith。单机低写入并发可用 SQLite + 持久化本地目录；多实例部署可用 PostgreSQL + 对象存储。需要 CI 回归时接 DeepEval，知识检索按需加入，执行动态代码等任务再增加沙箱。</li>
+<li>TypeScript 定制产品：NestJS + Pi Agent Core &#x2F; pi-ai + 会话后端 + 业务状态与制品存储 + Langfuse；需要隔离执行时接 E2B 或 Daytona。单机可采用 SQLite 会话后端，业务状态与制品按上述部署条件选型；任务恢复、审批、幂等与追踪仍需设计，不能只靠会话持久化。</li>
+<li>通用研究与交付助手：需要完整应用能力时优先评估 DeerFlow；已有应用层、希望引入 Harness 库时评估 Deep Agents，也可比较 DeerFlow 的嵌入式客户端。按实际集成成本选择，并验证工具授权、沙箱配置、持久化与恢复。</li>
+</ul>
+<p>真正影响选型的，是任务状态有多复杂、是否执行不可信代码、是否要求私有化，以及团队愿意维护多少基础设施。先确定这些约束，再挑组件，比一次引入所有框架更容易得到稳定的系统。</p>
+</div>
     <footer class="article-footer"><a href="/archives/">继续阅读</a></footer>
   </article>
-  <aside class="article-toc" aria-label="文章目录"><h2>文章目录</h2><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%BA%94%E5%B1%82%E8%81%8C%E8%B4%A3%EF%BC%9A%E4%BB%8E%E8%AF%B7%E6%B1%82%E6%8E%A5%E5%85%A5%E5%88%B0%E5%8F%97%E6%8E%A7%E6%89%A7%E8%A1%8C"><span class="toc-text">五层职责：从请求接入到受控执行</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%8E%A5%E5%85%A5%E4%B8%8E%E4%BC%9A%E8%AF%9D%E5%B1%82%EF%BC%9A%E6%89%BF%E6%8E%A5%E8%AF%B7%E6%B1%82%E4%B8%8E%E4%BA%A4%E4%BA%92"><span class="toc-text">接入与会话层：承接请求与交互</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BB%BB%E5%8A%A1%E4%B8%8E%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B1%82%EF%BC%9A%E5%AE%9A%E4%B9%89%E7%9B%AE%E6%A0%87%E4%B8%8E%E6%8E%A8%E7%90%86%E8%BE%93%E5%85%A5"><span class="toc-text">任务与上下文层：定义目标与推理输入</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Agent%E8%BF%90%E8%A1%8C%E6%97%B6%E5%B1%82%EF%BC%9A%E9%A9%B1%E5%8A%A8%E5%BE%AA%E7%8E%AF%E3%80%81%E7%8A%B6%E6%80%81%E8%BF%81%E7%A7%BB%E4%B8%8E%E9%AA%8C%E6%94%B6"><span class="toc-text">Agent运行时层：驱动循环、状态迁移与验收</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%83%BD%E5%8A%9B%E6%8E%A5%E5%85%A5%E5%B1%82%EF%BC%9A%E9%80%82%E9%85%8D%E6%8E%A5%E5%8F%A3%E3%80%81%E5%88%86%E6%B4%BE%E8%B0%83%E7%94%A8"><span class="toc-text">能力接入层：适配接口、分派调用</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%89%A7%E8%A1%8C%E7%8E%AF%E5%A2%83%E5%B1%82%EF%BC%9A%E6%98%8E%E7%A1%AE%E5%8A%A8%E4%BD%9C%E5%8F%91%E7%94%9F%E7%9A%84%E4%BD%8D%E7%BD%AE%E4%B8%8E%E9%9A%94%E7%A6%BB%E8%BE%B9%E7%95%8C"><span class="toc-text">执行环境层：明确动作发生的位置与隔离边界</span></a></li></ol></li></ol></aside>
+  <aside class="article-toc" aria-label="文章目录"><h2>文章目录</h2><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%BA%94%E5%B1%82%E8%81%8C%E8%B4%A3%EF%BC%9A%E4%BB%8E%E8%AF%B7%E6%B1%82%E6%8E%A5%E5%85%A5%E5%88%B0%E5%8F%97%E6%8E%A7%E6%89%A7%E8%A1%8C"><span class="toc-text">五层职责：从请求接入到受控执行</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%8E%A5%E5%85%A5%E4%B8%8E%E4%BC%9A%E8%AF%9D%E5%B1%82%EF%BC%9A%E6%89%BF%E6%8E%A5%E8%AF%B7%E6%B1%82%E4%B8%8E%E4%BA%A4%E4%BA%92"><span class="toc-text">接入与会话层：承接请求与交互</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BB%BB%E5%8A%A1%E4%B8%8E%E4%B8%8A%E4%B8%8B%E6%96%87%E5%B1%82%EF%BC%9A%E5%AE%9A%E4%B9%89%E7%9B%AE%E6%A0%87%E4%B8%8E%E6%8E%A8%E7%90%86%E8%BE%93%E5%85%A5"><span class="toc-text">任务与上下文层：定义目标与推理输入</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Agent%E8%BF%90%E8%A1%8C%E6%97%B6%E5%B1%82%EF%BC%9A%E9%A9%B1%E5%8A%A8%E5%BE%AA%E7%8E%AF%E3%80%81%E7%8A%B6%E6%80%81%E8%BF%81%E7%A7%BB%E4%B8%8E%E9%AA%8C%E6%94%B6"><span class="toc-text">Agent运行时层：驱动循环、状态迁移与验收</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%83%BD%E5%8A%9B%E6%8E%A5%E5%85%A5%E5%B1%82%EF%BC%9A%E9%80%82%E9%85%8D%E6%8E%A5%E5%8F%A3%E3%80%81%E5%88%86%E6%B4%BE%E8%B0%83%E7%94%A8"><span class="toc-text">能力接入层：适配接口、分派调用</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%89%A7%E8%A1%8C%E7%8E%AF%E5%A2%83%E5%B1%82%EF%BC%9A%E6%98%8E%E7%A1%AE%E5%8A%A8%E4%BD%9C%E5%8F%91%E7%94%9F%E7%9A%84%E4%BD%8D%E7%BD%AE%E4%B8%8E%E9%9A%94%E7%A6%BB%E8%BE%B9%E7%95%8C"><span class="toc-text">执行环境层：明确动作发生的位置与隔离边界</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%B8%89%E7%BB%84%E5%85%B1%E4%BA%AB%E6%94%AF%E6%92%91%EF%BC%9A%E8%B4%AF%E7%A9%BF%E5%90%84%E5%B1%82%EF%BC%8C%E8%80%8C%E9%9D%9E%E6%9C%80%E5%90%8E%E4%B8%80%E6%AD%A5"><span class="toc-text">三组共享支撑：贯穿各层，而非最后一步</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E6%9D%83%E9%99%90%E4%B8%8E%E6%89%A7%E8%A1%8C%E7%AD%96%E7%95%A5%EF%BC%9A%E6%B3%95%E5%8A%A1%E4%B8%8E%E5%AE%89%E4%BF%9D"><span class="toc-text">1. 权限与执行策略：法务与安保</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E7%8A%B6%E6%80%81%E4%B8%8E%E5%88%B6%E5%93%81%E5%AD%98%E5%82%A8%EF%BC%9A%E6%A1%A3%E6%A1%88%E5%AE%A4%E4%B8%8E%E5%BA%93%E6%88%BF"><span class="toc-text">2. 状态与制品存储：档案室与库房</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E8%A7%82%E6%B5%8B%E4%B8%8E%E8%AF%84%E6%B5%8B%EF%BC%9A%E7%9B%91%E6%8E%A7%E5%AE%A4%E4%B8%8E%E8%B4%A8%E6%A3%80%E9%83%A8"><span class="toc-text">3. 观测与评测：监控室与质检部</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%B7%A5%E4%BD%9C%E6%B5%81%E7%A8%8B"><span class="toc-text">工作流程</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E6%8A%80%E6%9C%AF%E9%80%89%E5%9E%8B"><span class="toc-text">技术选型</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%95%B4%E4%BD%93Harness%EF%BC%9A%E5%85%88%E5%86%B3%E5%AE%9A%E6%90%AD%E5%88%B0%E5%93%AA%E4%B8%80%E5%B1%82"><span class="toc-text">整体Harness：先决定搭到哪一层</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%AF%8F%E4%B8%80%E5%B1%82%E6%8A%80%E6%9C%AF%E9%80%89%E5%9E%8B%E5%BB%BA%E8%AE%AE"><span class="toc-text">每一层技术选型建议</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%B2%99%E7%AE%B1%E9%9A%94%E7%A6%BB%EF%BC%9A%E5%8C%BA%E5%88%86%E5%B9%B3%E5%8F%B0%E3%80%81%E6%89%A7%E8%A1%8C%E9%95%9C%E5%83%8F%E5%92%8C%E5%BA%95%E5%B1%82%E6%9C%BA%E5%88%B6"><span class="toc-text">沙箱隔离：区分平台、执行镜像和底层机制</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Agent%E8%AF%84%E6%B5%8B%EF%BC%9A%E5%B9%B3%E5%8F%B0%E7%AE%A1%E7%90%86%E5%AE%9E%E9%AA%8C%EF%BC%8C%E8%AF%84%E6%B5%8B%E5%BA%93%E6%89%A7%E8%A1%8C%E6%B5%8B%E8%AF%95"><span class="toc-text">Agent评测：平台管理实验，评测库执行测试</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Trace%EF%BC%9A%E5%85%88%E9%80%89%E4%B8%80%E4%B8%AA%E4%B8%BB%E5%B9%B3%E5%8F%B0%EF%BC%8C%E5%86%8D%E7%BB%9F%E4%B8%80%E5%9F%8B%E7%82%B9"><span class="toc-text">Trace：先选一个主平台，再统一埋点</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%8E%A8%E8%8D%90%E7%9A%84%E9%80%89%E5%9E%8B%E6%96%B9%E6%A1%88"><span class="toc-text">推荐的选型方案</span></a></li></ol></li></ol></aside>
 </div>
 </main>
   <footer class="site-footer"><div><a class="footer-brand" href="/">Ella 的学习手记</a></div><div><a href="/timeline/">学习动态</a><a href="/archives/">文章归档</a><span>© 2026 Ella</span></div></footer>
