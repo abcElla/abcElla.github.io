@@ -161,9 +161,17 @@ svg { flex-shrink: 0; vertical-align: middle; }
 .prose .katex { font-size: 1.05em; }
 .prose .katex-display { overflow-x: auto; overflow-y: hidden; padding: 12px 0; }
 .prose .mermaid-diagram { margin: 28px 0; padding: 20px 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); overflow-x: auto; overflow-wrap: normal; line-height: 1.45; text-align: center; }
+.prose .mermaid-diagram[data-mermaid-rendered="true"] { cursor: zoom-in; }
 .prose .mermaid-diagram .mermaid-svg { display: flex; justify-content: center; }
 .prose .mermaid-diagram svg { display: block; margin-inline: auto; max-width: 100%; height: auto; }
 .prose .mermaid-diagram pre.mermaid { margin: 0; padding: 0; border: 0; background: transparent; text-align: left; }
+.mermaid-lightbox { max-width: min(94vw, 1600px); max-height: 90vh; width: auto; padding: 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); color: var(--text); box-shadow: 0 24px 64px rgba(73, 50, 63, .22); }
+.mermaid-lightbox::backdrop { background: rgba(73, 50, 63, .45); }
+.mermaid-lightbox-bar { display: flex; justify-content: flex-end; padding: 10px 14px; border-bottom: 1px solid var(--line); background: var(--bg); }
+.mermaid-lightbox-close { min-height: 36px; padding: 4px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--accent); font-size: 14px; }
+.mermaid-lightbox-close:hover { background: var(--soft); }
+.mermaid-lightbox-body { padding: 24px; overflow: auto; max-height: calc(90vh - 60px); line-height: 1.45; }
+.mermaid-lightbox-body svg { display: block; margin-inline: auto; height: auto; }
 .prose .notion-callout { color: var(--text); }
 .notion-directory { margin-bottom: 40px; padding: 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); }
 .notion-tree, .notion-children { list-style: none; padding: 0; margin: 0; }
