@@ -160,6 +160,10 @@ svg { flex-shrink: 0; vertical-align: middle; }
 .prose summary { font-weight: 600; }
 .prose .katex { font-size: 1.05em; }
 .prose .katex-display { overflow-x: auto; overflow-y: hidden; padding: 12px 0; }
+.prose .mermaid-diagram { margin: 28px 0; padding: 20px 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); overflow-x: auto; overflow-wrap: normal; line-height: 1.45; text-align: center; }
+.prose .mermaid-diagram .mermaid-svg { display: flex; justify-content: center; }
+.prose .mermaid-diagram svg { display: block; margin-inline: auto; max-width: 100%; height: auto; }
+.prose .mermaid-diagram pre.mermaid { margin: 0; padding: 0; border: 0; background: transparent; text-align: left; }
 .prose .notion-callout { color: var(--text); }
 .notion-directory { margin-bottom: 40px; padding: 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); }
 .notion-tree, .notion-children { list-style: none; padding: 0; margin: 0; }
@@ -285,6 +289,7 @@ summary.notion-row::-webkit-details-marker { display: none; }
   .prose h3 { font-size: 19px; }
   .prose figure.highlight pre { padding: 12px; }
   .prose figure.highlight .gutter pre { padding-inline: 8px; }
+  .prose .mermaid-diagram { padding: 12px; }
   .notion-directory { padding: 12px 8px; }
   .notion-row { gap: 8px; padding-inline: 8px; }
   .notion-children { margin-left: 16px; padding-left: 8px; }
