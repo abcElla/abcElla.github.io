@@ -43,17 +43,47 @@
       <button class="menu-toggle" type="button" aria-label="展开导航" aria-expanded="false" aria-controls="navigation"><span></span><span></span><span></span></button>
       <nav class="navigation" id="navigation" aria-label="主导航">
         
-        <a href="/">首页</a><a href="/algorithms/">算法笔记</a><a href="/notes/">技术笔记</a><a href="/projects/">项目</a><a href="/journal/" class="active" aria-current="page">随记</a><a href="/about/">关于我</a>
+        <a href="/">首页</a>
+        <a href="/records/" class="active" aria-current="page">闯关记录</a>
+        <a href="/timeline/">学习动态</a>
+        <a href="/about/">关于我</a>
       </nav>
       <div class="header-tools"><a class="search-link" href="/search/" aria-label="搜索笔记和项目"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span>搜索</span></a><a class="github-link" href="https://github.com/abcElla" target="_blank" rel="noopener noreferrer" aria-label="Ella 的 GitHub"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4 1-4-2-6-2m12 5v-4a3.5 3.5 0 0 0-1-3c3-.3 6-1.5 6-6a5 5 0 0 0-1.4-3.5A4.5 4.5 0 0 0 18.5 2S17.3 1.7 15 3.4a12 12 0 0 0-6 0C6.7 1.7 5.5 2 5.5 2a4.5 4.5 0 0 0-.1 3.5A5 5 0 0 0 4 9c0 4.5 3 5.7 6 6a3.5 3.5 0 0 0-1 3v4"/></svg><span>GitHub</span></a></div>
     </div>
   </header>
   <main id="main" class="site-main">
+<div class="records-shell records-shell--article">
+  
+<aside class="records-sidebar" aria-label="随记目录">
+  <details class="records-sidebar-box" open>
+    <summary class="records-sidebar-toggle">随记目录</summary>
+    <nav class="records-sidebar-nav" aria-label="随记导航">
+      <a class="sidebar-back" href="/records/">← 返回闯关记录</a>
+      <a class="sidebar-module-title" href="/journal/">
+        <span>随记</span>
+        <span class="sidebar-count">2</span>
+      </a>
+      <ul class="sidebar-list sidebar-list--root">
+        
+          
+          
+          <li class="sidebar-item"><a class="sidebar-link" href="/notes/3863a60a-5bb1-4f9a-a691-75273ca2eb4d/">研迹核心算法机制总结</a></li>
+          
+          <li class="sidebar-item"><a class="sidebar-link is-active" href="/2026/11/25/personal-blog/" aria-current="page">Hexo + GitHub Pages：个人博客搭建与实践</a></li>
+          
+        
+      </ul>
+    </nav>
+  </details>
+</aside>
+
+
+  <div class="records-main">
 
 <div class="article-layout">
   <article class="article">
     <header class="article-header">
-      <a class="back-link" href="/archives/">全部文章</a>
+      <a class="back-link" href="/journal/">返回随记</a>
       <div class="post-meta">
         <span>随记</span>
         <span class="meta-separator">/</span>
@@ -184,6 +214,8 @@
     <footer class="article-footer"><a href="/archives/">继续阅读</a></footer>
   </article>
   <aside class="article-toc" aria-label="文章目录"><h2>文章目录</h2><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%A1%B9%E7%9B%AE%E8%83%8C%E6%99%AF"><span class="toc-text">项目背景</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Hexo-%E5%A6%82%E4%BD%95%E7%94%9F%E6%88%90%E5%8D%9A%E5%AE%A2"><span class="toc-text">Hexo 如何生成博客</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E3%80%81%E5%87%86%E5%A4%87%E8%BF%90%E8%A1%8C%E7%8E%AF%E5%A2%83"><span class="toc-text">一、准备运行环境</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%E3%80%81%E5%88%9D%E5%A7%8B%E5%8C%96-Hexo"><span class="toc-text">二、初始化 Hexo</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89%E3%80%81%E9%85%8D%E7%BD%AE%E7%AB%99%E7%82%B9%E4%B8%8E%E6%9C%AC%E5%9C%B0%E9%A2%84%E8%A7%88"><span class="toc-text">三、配置站点与本地预览</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B%E3%80%81%E5%8F%91%E5%B8%83%E5%88%B0-GitHub-Pages"><span class="toc-text">四、发布到 GitHub Pages</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94%E3%80%81%E5%86%99%E4%B8%80%E7%AF%87%E6%96%B0%E6%96%87%E7%AB%A0"><span class="toc-text">五、写一篇新文章</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%AD%E3%80%81%E4%BB%8E%E5%9F%BA%E7%A1%80%E5%8D%9A%E5%AE%A2%E5%88%B0%E7%8E%B0%E5%9C%A8%E7%9A%84%E5%B0%8F%E7%AB%99"><span class="toc-text">六、从基础博客到现在的小站</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%B2%89%E8%89%B2%E4%B8%BB%E9%A2%98%E4%B8%8E-Loopy-%E9%A6%96%E9%A1%B5"><span class="toc-text">粉色主题与 Loopy 首页</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Notion-%E5%90%8C%E6%AD%A5%E4%B8%8E%E4%B8%93%E9%A2%98%E6%95%B4%E7%90%86"><span class="toc-text">Notion 同步与专题整理</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%85%A8%E6%96%87%E6%90%9C%E7%B4%A2%E4%B8%8E%E5%86%85%E5%AE%B9%E6%A0%87%E7%AD%BE"><span class="toc-text">全文搜索与内容标签</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%BB%B4%E6%8A%A4%E4%B8%AD%E7%9A%84%E5%87%A0%E4%B8%AA%E6%B3%A8%E6%84%8F%E7%82%B9"><span class="toc-text">维护中的几个注意点</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99"><span class="toc-text">参考资料</span></a></li></ol></aside>
+</div>
+  </div>
 </div>
 </main>
   <footer class="site-footer"><div><a class="footer-brand" href="/">Ella的闯关记录</a></div><div><a href="/timeline/">学习动态</a><a href="/archives/">文章归档</a><span>© 2026 Ella</span></div></footer>

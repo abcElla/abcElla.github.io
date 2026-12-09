@@ -18,3 +18,10 @@ if (menuToggle && navigation && menuToggle.dataset.enhanced !== 'true') {
   navigation.addEventListener('click', event => { if (event.target.closest('a')) closeMenu(); });
   window.matchMedia('(min-width: 761px)').addEventListener('change', closeMenu);
 }
+const sidebarBox = document.querySelector('.records-sidebar-box');
+if (sidebarBox) {
+  const desktopQuery = window.matchMedia('(min-width: 1121px)');
+  const syncSidebar = () => { sidebarBox.open = desktopQuery.matches; };
+  syncSidebar();
+  desktopQuery.addEventListener('change', syncSidebar);
+}
