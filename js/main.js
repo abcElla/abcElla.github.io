@@ -25,3 +25,14 @@ if (sidebarBox) {
   syncSidebar();
   desktopQuery.addEventListener('change', syncSidebar);
 }
+const railLinks = [...document.querySelectorAll('[data-rail-target]')];
+if (railLinks.length) {
+  const sections = railLinks.map(link => document.getElementById(link.dataset.railTarget)).filter(Boolean);
+  const activate = id => railLinks.forEach(link => link.classList.toggle('is-active', link.dataset.railTarget === id));
+  const observer = new IntersectionObserver(entries => {
+    const visible = entries.filter(e => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+    if (visible[0]) activate(visible[0].target.id);
+  }, { rootMargin: '-80px 0px -65% 0px', threshold: 0 });
+  sections.forEach(sec => observer.observe(sec));
+  railLinks.forEach(link => link.addEventListener('click', () => activate(link.dataset.railTarget)));
+}
