@@ -1188,3 +1188,101 @@ summary.notion-row::-webkit-details-marker { display: none; }
   .nikki-name { font-size: 26px; }
   .nikki-portrait-img { height: 132px; }
 }
+
+/* 8. Pixel Top Navigation Header */
+.site-header {
+  background: var(--px-paper);
+  border-bottom: 3px solid var(--px-outline);
+  box-shadow: inset 0 -3px 0 0 var(--px-shade), 0 4px 0 0 rgba(110, 63, 83, .10);
+}
+.brand {
+  gap: 12px;
+  font-size: 24px;
+  font-weight: 800;
+  color: #5b2d42;
+  text-shadow: 2px 2px 0 #f4d6e1;
+}
+.brand-px-icon {
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #fde0eb;
+  border: 2px solid var(--px-outline);
+  box-shadow: inset -2px -2px 0 0 #e5acc2, inset 2px 2px 0 0 #fff, 2px 2px 0 0 rgba(110, 63, 83, .18);
+  transition: transform 100ms steps(2);
+}
+.brand:hover .brand-px-icon { transform: translateY(-2px); }
+.brand-px-icon .px-mini-svg { width: 22px; height: 22px; }
+
+.navigation { gap: 12px; }
+.navigation a {
+  height: auto;
+  min-height: 38px;
+  padding: 5px 14px;
+  border: 2px solid transparent;
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--muted);
+  transition: transform 80ms steps(2), background-color 100ms ease, color 100ms ease, border-color 100ms ease;
+}
+.navigation a:hover {
+  color: var(--accent);
+  background: #fff1f6;
+  border-color: #d9b5c5;
+}
+.navigation a.active {
+  color: var(--accent);
+  font-weight: 750;
+  background: #fde0eb;
+  border-color: var(--px-outline);
+  box-shadow: inset -2px -2px 0 0 #e7b5c8, inset 2px 2px 0 0 #fff, 2px 2px 0 0 rgba(110, 63, 83, .18);
+}
+.navigation a.active::after { display: none; }
+
+.header-tools { gap: 10px; }
+.search-link, .github-link {
+  min-height: 36px;
+  padding: 5px 12px;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+  background: var(--px-paper);
+  border: 2px solid var(--px-outline);
+  box-shadow: inset -2px -2px 0 0 #f2d5e0, inset 2px 2px 0 0 #fff, 2px 2px 0 0 rgba(110, 63, 83, .16);
+  transition: transform 80ms steps(2), background-color 100ms ease, color 100ms ease;
+}
+.search-link:hover, .github-link:hover {
+  background: #fde7ef;
+  color: var(--accent);
+}
+.search-link:active, .github-link:active {
+  transform: translate(1px, 1px);
+  box-shadow: inset 2px 2px 0 0 #dfb8c7;
+}
+.px-header-svg { width: 15px; height: 15px; }
+.github-link .icon { width: 16px; height: 16px; }
+
+@media (max-width: 760px) {
+  .header-tools { gap: 8px; }
+  .search-link, .github-link { min-width: 40px; min-height: 40px; padding: 0; }
+  .menu-toggle {
+    width: 40px;
+    height: 40px;
+    border-radius: 0;
+    border: 2px solid var(--px-outline);
+    background: var(--px-paper);
+    box-shadow: inset -2px -2px 0 0 #f2d5e0, inset 2px 2px 0 0 #fff, 2px 2px 0 0 rgba(110, 63, 83, .16);
+  }
+  .menu-toggle > span { height: 2px; }
+  .navigation {
+    top: 69px;
+    padding: 14px 20px;
+    border-bottom: 3px solid var(--px-outline);
+    box-shadow: 0 6px 0 0 rgba(110, 63, 83, .14);
+  }
+  .navigation.is-open { gap: 8px; }
+  .navigation a { min-height: 44px; padding: 8px 14px; border-radius: 0; }
+}
