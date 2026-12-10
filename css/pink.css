@@ -282,8 +282,8 @@ summary.notion-row::-webkit-details-marker { display: none; }
 .project-showcase { display: grid; gap: 24px; }
 .project-item { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 32px; align-items: center; padding: 28px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); transition: border-color 140ms ease-out; }
 .project-item:hover { border-color: #d4afbf; }
-.project-cover { display: block; overflow: hidden; border-radius: 10px; border: 1px solid var(--line); background: var(--soft); }
-.project-cover img { display: block; width: 100%; height: 220px; object-fit: cover; }
+.project-cover { display: block; overflow: hidden; border-radius: 10px; border: 0; background: transparent; }
+.project-cover img { display: block; width: 100%; height: auto; object-fit: contain; border-radius: 10px; }
 .project-body { min-width: 0; }
 .project-body h2 { font-size: 24px; font-weight: 650; margin: 0 0 12px; overflow-wrap: anywhere; }
 .project-body h2 a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 5px; }
@@ -357,7 +357,7 @@ summary.notion-row::-webkit-details-marker { display: none; }
   .module-back { margin-top: 20px; }
   .module-heading { padding: 8px 0 20px; }
   .project-item { grid-template-columns: 1fr; gap: 20px; padding: 20px; }
-  .project-cover img { height: 200px; }
+  .project-cover img { height: auto; }
   .project-body h2 { font-size: 21px; }
   .journal-row { grid-template-columns: 1fr; gap: 6px; padding: 20px 0; }
   .journal-row-body h2 { font-size: 19px; }
@@ -422,4 +422,347 @@ summary.notion-row::-webkit-details-marker { display: none; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+/* Gamified records hub & four module pages (restrained Pink Paper + Champagne Gold) */
+:root {
+  --gold: #c99c62;
+  --gold-line: #e7d4ba;
+  --gold-soft: #fcf5e9;
+}
+
+/* 1. Records Hub: tactile game-component preview tiles inside the 4 cards */
+.records-card { transition: border-color 160ms ease-out, box-shadow 160ms ease-out; }
+.records-card:hover { border-color: #d7b8c6; box-shadow: 0 6px 20px rgba(161, 61, 97, .05); }
+.hub-items { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 18px 0 4px; align-items: start; }
+.hub-tile { display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 0; text-align: center; color: var(--muted); font-size: 12px; line-height: 1.4; }
+.hub-tile:hover { color: var(--accent); }
+.hub-tile-label { width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hub-tile--empty { opacity: .48; pointer-events: none; }
+
+/* Hexagonal Enamel Medallion (Algorithms) */
+.hex-medallion {
+  width: 56px;
+  height: 56px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  clip-path: polygon(50% 0%, 94% 25%, 94% 75%, 50% 100%, 6% 75%, 6% 25%);
+  transition: transform 180ms ease-out, filter 180ms ease-out;
+}
+.hex-medallion .icon { width: 22px; height: 22px; }
+.hex-medallion--gold { background: linear-gradient(135deg, #f8e4c1, #d6a360); }
+.hex-medallion--rose { background: linear-gradient(135deg, #f5d3e1, #c46387); }
+.hex-medallion--lilac { background: linear-gradient(135deg, #e2d5f7, #8f6ec4); }
+.hex-medallion--mint { background: linear-gradient(135deg, #ccecd9, #5ea384); }
+.hex-medallion--berry { background: linear-gradient(135deg, #f5d0df, #a13d61); }
+.hub-tile:hover .hex-medallion, .badge-card:hover .hex-medallion {
+  transform: translateY(-3px) scale(1.04);
+  filter: drop-shadow(0 6px 12px rgba(161, 61, 97, .18));
+}
+
+/* Beveled RPG Equipment Slot (Tech Notes) */
+.gear-slot {
+  position: relative;
+  width: 58px;
+  height: 58px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  border: 1.5px solid var(--slot-border, #dfb97f);
+  background: radial-gradient(circle at 30% 25%, #fff 0%, var(--slot-bg, #fcf2df) 78%);
+  color: var(--slot-ink, #9b6c2c);
+  box-shadow: inset 0 2px 6px rgba(130, 88, 42, .09), inset 0 0 0 3px rgba(255, 255, 255, .85), 0 4px 10px rgba(161, 61, 97, .06);
+  transition: transform 180ms ease-out, box-shadow 180ms ease-out;
+}
+.gear-slot .icon { width: 22px; height: 22px; }
+.gear-slot::before, .gear-slot::after {
+  content: '';
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-color: var(--slot-corner, #c9964e);
+  border-style: solid;
+  pointer-events: none;
+}
+.gear-slot::before { top: 4px; left: 4px; border-width: 1.5px 0 0 1.5px; border-radius: 2px 0 0 0; }
+.gear-slot::after { bottom: 4px; right: 4px; border-width: 0 1.5px 1.5px 0; border-radius: 0 0 2px 0; }
+.gear-gem {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 10px;
+  height: 10px;
+  transform: rotate(45deg);
+  border-radius: 2px;
+  border: 1.5px solid #fff;
+  background: var(--slot-gem, #d49e54);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, .12);
+}
+.hub-tile:hover .gear-slot {
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: inset 0 2px 6px rgba(130, 88, 42, .12), inset 0 0 0 3px rgba(255, 255, 255, .95), 0 8px 16px rgba(190, 144, 82, .22);
+}
+.gear-tone--amber { --slot-bg: #fcf2df; --slot-border: #dfb97f; --slot-corner: #c9964e; --slot-gem: #d49e54; --slot-ink: #9b6c2c; }
+.gear-tone--lilac { --slot-bg: #f1e9fc; --slot-border: #cbb7ec; --slot-corner: #9c7ed1; --slot-gem: #8f6ec4; --slot-ink: #6d4b9c; }
+.gear-tone--sky   { --slot-bg: #e5f0fc; --slot-border: #b2d0ee; --slot-corner: #6da0d4; --slot-gem: #548cc7; --slot-ink: #2f6394; }
+.gear-tone--mint  { --slot-bg: #e5f4ec; --slot-border: #add9c3; --slot-corner: #68b08d; --slot-gem: #539f7b; --slot-ink: #2f6f55; }
+.gear-tone--rose  { --slot-bg: #fcebf2; --slot-border: #e6bdd0; --slot-corner: #c97b9c; --slot-gem: #b85c82; --slot-ink: #a13d61; }
+.gear-tone--sand  { --slot-bg: #f8efe9; --slot-border: #dfcabd; --slot-corner: #b58d75; --slot-gem: #a67b60; --slot-ink: #82563c; }
+
+/* Boss Defeat Crest Seal (Projects Hub) */
+.boss-crest {
+  position: relative;
+  width: 60px;
+  height: 66px;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px 12px 28px 28px;
+  border: 1.5px solid #d9b684;
+  background: linear-gradient(180deg, #fffdf9 0%, var(--crest-bg, #fae5ee) 100%);
+  color: var(--crest-ink, var(--accent));
+  box-shadow: inset 0 0 0 3px rgba(255, 255, 255, .85), 0 5px 12px rgba(161, 61, 97, .08);
+  transition: transform 180ms ease-out, box-shadow 180ms ease-out;
+}
+.boss-crest .icon { width: 22px; height: 22px; margin-top: -10px; }
+.boss-crest--alt { --crest-bg: #f3ecfc; --crest-ink: #6d4b9c; }
+.boss-crest--empty { border-style: dashed; border-color: #d9c5ce; --crest-bg: #f8f3f5; --crest-ink: #9c8290; box-shadow: none; }
+.boss-crest--empty .icon { margin-top: 0; width: 18px; height: 18px; }
+.crest-ribbon {
+  position: absolute;
+  bottom: 6px;
+  padding: 1px 7px;
+  border-radius: 4px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  line-height: 1.4;
+  color: #84571e;
+  background: linear-gradient(135deg, #fff6e3, #f3d9ac);
+  border: 1px solid #cfa366;
+  box-shadow: 0 2px 5px rgba(161, 114, 48, .18);
+}
+.hub-tile:hover .boss-crest {
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: inset 0 0 0 3px rgba(255, 255, 255, .95), 0 9px 18px rgba(177, 128, 57, .22);
+}
+
+/* Collectible Charms (Journal Hub) */
+.hub-polaroid {
+  position: relative;
+  width: 58px;
+  height: 60px;
+  padding: 5px 5px 12px;
+  background: #fff;
+  border: 1px solid #e6d3dc;
+  border-radius: 5px;
+  box-shadow: 0 4px 12px rgba(161, 61, 97, .09);
+  transform: rotate(-3deg);
+  transition: transform 180ms ease-out, box-shadow 180ms ease-out;
+}
+.hub-polaroid::before {
+  content: '';
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  transform: translateX(-50%) rotate(2deg);
+  width: 22px;
+  height: 7px;
+  border-radius: 2px;
+  background: rgba(235, 190, 209, .8);
+}
+.hub-polaroid-frame {
+  width: 100%;
+  height: 100%;
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #fadce9, #f4e5fb 55%, #fcebd4);
+  color: var(--accent);
+}
+.hub-polaroid-frame .icon { width: 18px; height: 18px; }
+.hub-tile:hover .hub-polaroid { transform: translateY(-3px) rotate(1deg) scale(1.04); box-shadow: 0 9px 18px rgba(161, 61, 97, .14); }
+
+.hub-charm {
+  width: 58px;
+  height: 58px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  border: 1.5px dashed #d7b8c6;
+  background: radial-gradient(circle at 35% 30%, #fff 0%, var(--charm-bg, #e7f2fc) 85%);
+  color: var(--charm-ink, #356c9e);
+  box-shadow: 0 4px 12px rgba(161, 61, 97, .07);
+  transition: transform 180ms ease-out, box-shadow 180ms ease-out;
+}
+.hub-charm .icon { width: 22px; height: 22px; }
+.hub-charm--lilac { --charm-bg: #f2ebfb; --charm-ink: #7451a6; }
+.hub-tile:hover .hub-charm { transform: translateY(-3px) rotate(-4deg) scale(1.05); box-shadow: 0 9px 18px rgba(161, 61, 97, .13); }
+
+.hub-letter {
+  width: 62px;
+  height: 48px;
+  margin-block: 5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  border: 1.5px solid #e3c9b4;
+  background: linear-gradient(180deg, #fffaf4 0%, #faece4 100%);
+  box-shadow: 0 4px 12px rgba(161, 61, 97, .08);
+  transform: rotate(2.5deg);
+  transition: transform 180ms ease-out, box-shadow 180ms ease-out;
+  overflow: hidden;
+}
+.hub-tile:hover .hub-letter { transform: translateY(-3px) rotate(-1deg) scale(1.04); box-shadow: 0 9px 18px rgba(161, 61, 97, .14); }
+
+/* 2. Algorithms Page: Enamel Badge Grid + Inline Drawer */
+.badge-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-bottom: 20px; }
+.badge-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 20px 14px;
+  text-align: center;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--text);
+  transition: border-color 160ms ease-out, box-shadow 160ms ease-out, transform 160ms ease-out;
+}
+.badge-card:hover { border-color: #d7b8c6; box-shadow: 0 6px 18px rgba(161, 61, 97, .06); }
+.badge-card.is-active { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(201, 156, 98, .2); }
+.badge-card-title { font-size: 15px; font-weight: 600; line-height: 1.45; overflow-wrap: anywhere; }
+.badge-card-meta { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.badge-card--summary .badge-card-meta { color: var(--accent); }
+.hex-medallion--sm { width: 42px; height: 42px; flex-shrink: 0; }
+.hex-medallion--sm .icon { width: 18px; height: 18px; }
+.badge-modal {
+  width: min(640px, calc(100vw - 32px));
+  max-height: min(76vh, 620px);
+  padding: 24px 28px;
+  border: 1px solid var(--gold-line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--text);
+  box-shadow: 0 24px 64px rgba(73, 50, 63, .2);
+}
+.badge-modal::backdrop { background: rgba(73, 50, 63, .38); backdrop-filter: blur(2px); }
+.badge-modal-title { display: flex; align-items: center; gap: 14px; }
+.badge-modal-close {
+  min-height: 36px;
+  padding: 4px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--accent);
+  font-size: 13px;
+}
+.badge-modal-close:hover { background: var(--soft); }
+.badge-drawer-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid var(--line); }
+.badge-drawer-head h3 { margin: 0; font-size: 18px; font-weight: 600; }
+.badge-drawer-count { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.badge-drawer-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 28px; }
+.badge-drawer-list a { display: inline-flex; align-items: center; min-height: 40px; font-size: 15px; color: var(--text); overflow-wrap: anywhere; }
+.badge-drawer-list a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+
+/* 3. Projects Page: Boss Cleared Progress Accent */
+.boss-cleared-bar { height: 4px; width: 100%; border-radius: 999px; background: linear-gradient(90deg, #d4a360, #a13d61); margin: 0 0 16px; opacity: .82; }
+
+/* 4. Tech Notes Page: Equipment Grid + Inline Notion Subtree Drawer */
+.equip-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 20px; }
+.equip-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  text-align: left;
+  border-radius: var(--radius);
+  border: 1px solid var(--slot-border, var(--line));
+  background: var(--slot-bg, var(--paper));
+  color: var(--text);
+  transition: transform 160ms ease-out, box-shadow 160ms ease-out, border-color 160ms ease-out;
+}
+.equip-card:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(161, 61, 97, .06); }
+.equip-card.is-active { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(201, 156, 98, .22); }
+.equip-icon-box {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, .92);
+  border: 1px solid rgba(255, 255, 255, .95);
+  color: var(--slot-ink, var(--accent));
+  box-shadow: 0 2px 6px rgba(161, 61, 97, .06);
+}
+.equip-icon-box .icon { width: 20px; height: 20px; }
+.equip-card-body { min-width: 0; flex: 1; }
+.equip-card-title { font-size: 15px; font-weight: 600; color: var(--text); overflow-wrap: anywhere; line-height: 1.4; }
+.equip-card-count { margin-top: 2px; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.equip-drawer { margin-bottom: 40px; padding: 20px 24px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); }
+.equip-drawer-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 14px; margin-bottom: 12px; border-bottom: 1px solid var(--line); }
+.equip-drawer-title { display: inline-flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 600; color: var(--text); }
+.equip-drawer-title:hover { color: var(--accent); }
+.equip-drawer-title .icon { width: 20px; height: 20px; color: var(--accent); }
+.equip-drawer-count { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* 5. Journal Page: Collectible Card Grid with Tilted Hover */
+.journal-collectibles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.collect-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 22px 22px 20px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: transform 180ms ease-out, border-color 180ms ease-out, box-shadow 180ms ease-out;
+}
+.collect-card:hover { transform: translateY(-4px) rotate(-1.2deg); border-color: var(--gold-line); box-shadow: 0 12px 26px rgba(161, 61, 97, .09); }
+.collect-card:nth-child(even):hover { transform: translateY(-4px) rotate(1.1deg); }
+.collect-washi {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 68px;
+  height: 10px;
+  border-radius: 0 0 4px 4px;
+  background: repeating-linear-gradient(-45deg, rgba(236, 204, 218, .6), rgba(236, 204, 218, .6) 6px, rgba(255, 245, 249, .88) 6px, rgba(255, 245, 249, .88) 12px);
+}
+.collect-card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.collect-card-head .icon { width: 16px; height: 16px; color: var(--gold); }
+.collect-card h2 { margin: 0; font-size: 19px; font-weight: 600; line-height: 1.45; overflow-wrap: anywhere; }
+.collect-card h2 a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+.collect-card > p { margin: 0; flex: 1; font-size: 14px; color: var(--muted); line-height: 1.8; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.collect-card-foot { padding-top: 12px; border-top: 1px solid #f3e6ec; }
+.collect-card-foot .post-tags { font-size: 12px; gap: 10px; }
+
+@media (max-width: 1020px) {
+  .badge-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .equip-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .journal-collectibles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .hub-items { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .badge-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .badge-drawer { padding: 16px; }
+  .badge-drawer-list { grid-template-columns: 1fr; }
+  .equip-grid { grid-template-columns: 1fr; gap: 12px; }
+  .equip-drawer { padding: 16px; }
+  .journal-collectibles { grid-template-columns: 1fr; gap: 16px; }
+  .collect-card:hover, .collect-card:nth-child(even):hover { transform: translateY(-2px); }
 }
