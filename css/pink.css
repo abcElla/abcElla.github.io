@@ -940,9 +940,18 @@ summary.notion-row::-webkit-details-marker { display: none; }
   box-shadow: 2px 2px 0 0 rgba(110, 63, 83, .14);
 }
 
-/* 7. About Me Page: 16-bit Sunlit Pixel Streetscape + Centered Personal Card */
+/* 7. About Me Page: Full-Bleed 16-bit Sunlit Pixel Streetscape + Centered Personal Card */
+.is-about-page .site-main {
+  width: 100%;
+  max-width: none;
+  display: flex;
+  flex-direction: column;
+}
 .about-pixel-page {
-  margin-bottom: 72px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
 }
 .px-star-gold { width: 15px; height: 15px; }
 .px-mini-svg { width: 22px; height: 22px; }
@@ -951,14 +960,19 @@ summary.notion-row::-webkit-details-marker { display: none; }
 .about-sunlit-stage {
   position: relative;
   overflow: hidden;
+  flex: 1;
   min-height: 540px;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 52px 32px;
-  border: 3px solid var(--px-outline);
-  box-shadow: inset 0 0 0 3px rgba(255, 255, 255, .4), 6px 6px 0 0 rgba(110, 63, 83, .22);
+  padding: 48px 32px;
   background: #fce7da;
+}
+.is-about-page .site-footer {
+  width: 100%;
+  padding: 24px clamp(20px, 4vw, 40px);
+  background: var(--px-paper);
+  border-top: 3px solid var(--px-outline);
 }
 .about-street-bg {
   position: absolute;
@@ -1082,8 +1096,10 @@ summary.notion-row::-webkit-details-marker { display: none; }
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 14%;
-  transform: scale(1.24);
+  object-position: 52% 20%;
+  transform: scale(1.16);
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
   display: block;
 }
 .nikki-level {
@@ -1205,10 +1221,14 @@ summary.notion-row::-webkit-details-marker { display: none; }
   background: radial-gradient(circle at 50% 44%, rgba(255, 255, 255, .88) 0%, rgba(253, 224, 237, .35) 68%, transparent 100%);
 }
 .nikki-portrait-img {
-  height: 148px;
-  width: auto;
-  object-fit: contain;
-  filter: drop-shadow(0 6px 0 rgba(110, 63, 83, .14));
+  width: 152px;
+  height: 152px;
+  object-fit: cover;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  border: 3px solid var(--px-outline);
+  background: #fff2f7;
+  box-shadow: inset 0 0 0 2px #fff, 4px 4px 0 0 rgba(110, 63, 83, .2);
   transition: transform 160ms steps(3);
 }
 .nikki-portrait-img:hover { transform: translateY(-4px); }
@@ -1223,7 +1243,7 @@ summary.notion-row::-webkit-details-marker { display: none; }
   .timeline-rail-year-label { padding-left: 0; margin-bottom: 0; }
   .px-timeline-month-head { padding: 10px 14px; }
   .px-timeline-list { padding: 4px 14px 8px; }
-  .about-sunlit-stage { min-height: 0; padding: 24px 14px; }
+  .about-sunlit-stage { min-height: 0; padding: 28px 16px; }
   .nikki-card.px-box { padding: 20px 16px; }
   .nikki-card-grid { grid-template-columns: 1fr; gap: 18px; }
   .nikki-identity { gap: 14px; }
@@ -1232,7 +1252,7 @@ summary.notion-row::-webkit-details-marker { display: none; }
   .nikki-badges-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .nikki-badge-chip { justify-content: center; padding: 7px 8px; }
   .nikki-right { padding: 8px 4px 2px; gap: 12px; }
-  .nikki-portrait-img { height: 118px; }
+  .nikki-portrait-img { width: 124px; height: 124px; }
   .brand { font-size: 21px; gap: 8px; }
   .brand-px-icon { width: 32px; height: 32px; }
   .brand-px-icon .px-mini-svg { width: 19px; height: 19px; }
