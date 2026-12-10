@@ -614,7 +614,74 @@ summary.notion-row::-webkit-details-marker { display: none; }
 }
 .badge-card-title { font-size: 15px; font-weight: 650; line-height: 1.45; overflow-wrap: anywhere; }
 .badge-card-meta { font-size: 12px; color: var(--muted); font-family: Consolas, 'SFMono-Regular', monospace; }
-.px-badge-card--summary .badge-card-meta { color: var(--accent); font-weight: 700; }
+.px-badge-card--summary .badge-card-meta,
+.px-badge-card--hybrid .badge-card-meta { color: var(--accent); font-weight: 700; }
+
+.px-modal-summary-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding: 12px 14px;
+  background: linear-gradient(90deg, #fff6dc 0%, #fde6ef 100%);
+  border: 2px solid var(--px-outline);
+  box-shadow: inset -2px -2px 0 0 #ebd1d8, inset 2px 2px 0 0 #fff, 3px 3px 0 0 rgba(110, 63, 83, .16);
+  color: var(--text);
+  transition: transform 100ms steps(2), border-color 100ms ease;
+}
+.px-modal-summary-banner:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.px-modal-summary-badge {
+  padding: 2px 8px;
+  background: var(--accent);
+  color: #fff;
+  border: 2px solid var(--px-outline);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.px-modal-summary-text {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.45;
+  min-width: 0;
+}
+.px-modal-summary-arrow {
+  margin-left: auto;
+  font-family: Consolas, 'SFMono-Regular', monospace;
+  font-weight: 800;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.px-related-problems {
+  margin-top: 40px;
+  padding: 20px 22px;
+}
+.px-related-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: 2px dashed #e8c6d4;
+}
+.px-related-head h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+.px-related-head span {
+  font-family: Consolas, 'SFMono-Regular', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+}
 
 .px-modal {
   width: min(600px, calc(100vw - 32px));

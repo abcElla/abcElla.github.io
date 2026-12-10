@@ -51,24 +51,6 @@
           
           <li class="sidebar-item">
             
-            <a class="sidebar-link" href="/algorithms/summary/f120a006d005/">回溯</a>
-            
-          </li>
-          
-          <li class="sidebar-item">
-            
-            <a class="sidebar-link" href="/algorithms/summary/139d57522339/">记忆化搜索</a>
-            
-          </li>
-          
-          <li class="sidebar-item">
-            
-            <a class="sidebar-link" href="/algorithms/summary/68dd1b0cf81c/">动态规划</a>
-            
-          </li>
-          
-          <li class="sidebar-item">
-            
             <a class="sidebar-link" href="/algorithms/summary/8b8120729224/">图的建立</a>
             
           </li>
@@ -106,6 +88,50 @@
           <li class="sidebar-item">
             
             <a class="sidebar-link" href="/algorithms/summary/f2bbece8b789/">最近公共祖先</a>
+            
+          </li>
+          
+          <li class="sidebar-item">
+            
+            <details class="sidebar-sub">
+              <summary class="sidebar-sub-head">
+                <a href="/algorithms/summary/f120a006d005/">回溯</a>
+              </summary>
+              <ul class="sidebar-list">
+                
+                <li class="sidebar-item"><a class="sidebar-link" href="/notion/41b3db4f4b7c80e3ab7ad1eda3f0c917/#%E7%94%B5%E8%AF%9D%E5%8F%B7%E7%A0%81%E7%9A%84%E5%AD%97%E6%AF%8D%E7%BB%84%E5%90%88">电话号码的字母组合</a></li>
+                
+                <li class="sidebar-item"><a class="sidebar-link" href="/notion/41b3db4f4b7c80e3ab7ad1eda3f0c917/#%E6%8B%AC%E5%8F%B7%E7%94%9F%E6%88%90">括号生成</a></li>
+                
+                <li class="sidebar-item"><a class="sidebar-link" href="/notion/41b3db4f4b7c80e3ab7ad1eda3f0c917/#%E5%8D%95%E8%AF%8D%E6%90%9C%E7%B4%A2">单词搜索</a></li>
+                
+                <li class="sidebar-item"><a class="sidebar-link" href="/notion/41b3db4f4b7c80e3ab7ad1eda3f0c917/#%E5%88%86%E5%89%B2%E5%9B%9E%E6%96%87%E4%B8%B2">分割回文串</a></li>
+                
+              </ul>
+            </details>
+            
+          </li>
+          
+          <li class="sidebar-item">
+            
+            <a class="sidebar-link" href="/algorithms/summary/139d57522339/">记忆化搜索</a>
+            
+          </li>
+          
+          <li class="sidebar-item">
+            
+            <details class="sidebar-sub">
+              <summary class="sidebar-sub-head">
+                <a href="/algorithms/summary/68dd1b0cf81c/">动态规划</a>
+              </summary>
+              <ul class="sidebar-list">
+                
+                <li class="sidebar-item"><a class="sidebar-link" href="/notion/41b3db4f4b7c80e3ab7ad1eda3f0c917/#%E7%88%AC%E6%A5%BC%E6%A2%AF">爬楼梯</a></li>
+                
+                <li class="sidebar-item"><a class="sidebar-link" href="/notion/41b3db4f4b7c80e3ab7ad1eda3f0c917/#%E6%9D%A8%E8%BE%89%E4%B8%89%E8%A7%92">杨辉三角</a></li>
+                
+              </ul>
+            </details>
             
           </li>
           
@@ -435,6 +461,7 @@
 <figure class="highlight py"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># matrix 存储邻接矩阵</span></span><br><span class="line"><span class="comment"># 初始化：自己到自己是0，不可达是inf</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 假设 matrix 已经初始化好，大小为 n x n (0-indexed)</span></span><br><span class="line"><span class="comment"># matrix[i][j] = w</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">floyd</span>(<span class="params">n, matrix</span>):</span><br><span class="line">    <span class="comment"># 核心：k 必须在最外层！</span></span><br><span class="line">    <span class="keyword">for</span> k <span class="keyword">in</span> <span class="built_in">range</span>(n):</span><br><span class="line">        <span class="keyword">for</span> i <span class="keyword">in</span> <span class="built_in">range</span>(n):</span><br><span class="line">            <span class="comment"># 剪枝：如果 i 到 k 都不通，就没必要试着通过 k 去 j 了</span></span><br><span class="line">            <span class="keyword">if</span> matrix[i][k] == <span class="built_in">float</span>(<span class="string">'inf'</span>):</span><br><span class="line">                <span class="keyword">continue</span></span><br><span class="line"></span><br><span class="line">            <span class="keyword">for</span> j <span class="keyword">in</span> <span class="built_in">range</span>(n):</span><br><span class="line">                <span class="comment"># 松弛操作</span></span><br><span class="line">                <span class="keyword">if</span> matrix[i][k] + matrix[k][j] &lt; matrix[i][j]:</span><br><span class="line">                    matrix[i][j] = matrix[i][k] + matrix[k][j]</span><br><span class="line"></span><br><span class="line">    <span class="keyword">return</span> matrix  <span class="comment"># 此时 matrix[i][j] 即为最终最短路</span></span><br></pre></td></tr></table></figure>
 
 </div>
+    
     <footer class="article-footer"><a href="/notion/3f93db4f4b7c8015b9e2d4503553f268/#%E6%9C%80%E7%9F%AD%E8%B7%AF">查看原始笔记</a></footer>
   </article>
   <aside class="article-toc" aria-label="文章目录"><h2>文章目录</h2><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#BFS-%E5%B9%BF%E5%BA%A6%E4%BC%98%E5%85%88%E6%90%9C%E7%B4%A2"><span class="toc-text">BFS (广度优先搜索)</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%8E%9F%E7%90%86-1"><span class="toc-text">原理</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E9%80%82%E7%94%A8%E5%9C%BA%E6%99%AF"><span class="toc-text">适用场景</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BB%A3%E7%A0%81%E6%A8%A1%E6%9D%BF-3"><span class="toc-text">代码模板</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Dijkstra-%E8%BF%AA%E6%9D%B0%E6%96%AF%E7%89%B9%E6%8B%89"><span class="toc-text">Dijkstra (迪杰斯特拉)</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%8E%9F%E7%90%86-2"><span class="toc-text">原理</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E9%80%82%E7%94%A8%E5%9C%BA%E6%99%AF-1"><span class="toc-text">适用场景</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BB%A3%E7%A0%81%E6%A8%A1%E6%9D%BF-4"><span class="toc-text">代码模板</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Floyd-%E5%BC%97%E6%B4%9B%E4%BC%8A%E5%BE%B7"><span class="toc-text">Floyd(弗洛伊德)</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%8E%9F%E7%90%86-3"><span class="toc-text">原理</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E9%80%82%E7%94%A8%E5%9C%BA%E6%99%AF-2"><span class="toc-text">适用场景</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BB%A3%E7%A0%81%E6%A8%A1%E6%9D%BF-5"><span class="toc-text">代码模板</span></a></li></ol></li></ol></aside>

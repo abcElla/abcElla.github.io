@@ -51,24 +51,6 @@
           
           <li class="sidebar-item">
             
-            <a class="sidebar-link" href="/algorithms/summary/f120a006d005/">回溯</a>
-            
-          </li>
-          
-          <li class="sidebar-item">
-            
-            <a class="sidebar-link" href="/algorithms/summary/139d57522339/">记忆化搜索</a>
-            
-          </li>
-          
-          <li class="sidebar-item">
-            
-            <a class="sidebar-link" href="/algorithms/summary/68dd1b0cf81c/">动态规划</a>
-            
-          </li>
-          
-          <li class="sidebar-item">
-            
             <a class="sidebar-link" href="/algorithms/summary/8b8120729224/">图的建立</a>
             
           </li>
@@ -106,6 +88,50 @@
           <li class="sidebar-item">
             
             <a class="sidebar-link" href="/algorithms/summary/f2bbece8b789/">最近公共祖先</a>
+            
+          </li>
+          
+          <li class="sidebar-item">
+            
+            <details class="sidebar-sub">
+              <summary class="sidebar-sub-head">
+                <a href="/algorithms/summary/f120a006d005/">回溯</a>
+              </summary>
+              <ul class="sidebar-list">
+                
+                <li class="sidebar-item"><a class="sidebar-link" href="/notion/41b3db4f4b7c80e3ab7ad1eda3f0c917/#%E7%94%B5%E8%AF%9D%E5%8F%B7%E7%A0%81%E7%9A%84%E5%AD%97%E6%AF%8D%E7%BB%84%E5%90%88">电话号码的字母组合</a></li>
+                
+                <li class="sidebar-item"><a class="sidebar-link" href="/notion/41b3db4f4b7c80e3ab7ad1eda3f0c917/#%E6%8B%AC%E5%8F%B7%E7%94%9F%E6%88%90">括号生成</a></li>
+                
+                <li class="sidebar-item"><a class="sidebar-link" href="/notion/41b3db4f4b7c80e3ab7ad1eda3f0c917/#%E5%8D%95%E8%AF%8D%E6%90%9C%E7%B4%A2">单词搜索</a></li>
+                
+                <li class="sidebar-item"><a class="sidebar-link" href="/notion/41b3db4f4b7c80e3ab7ad1eda3f0c917/#%E5%88%86%E5%89%B2%E5%9B%9E%E6%96%87%E4%B8%B2">分割回文串</a></li>
+                
+              </ul>
+            </details>
+            
+          </li>
+          
+          <li class="sidebar-item">
+            
+            <a class="sidebar-link" href="/algorithms/summary/139d57522339/">记忆化搜索</a>
+            
+          </li>
+          
+          <li class="sidebar-item">
+            
+            <details class="sidebar-sub">
+              <summary class="sidebar-sub-head">
+                <a href="/algorithms/summary/68dd1b0cf81c/">动态规划</a>
+              </summary>
+              <ul class="sidebar-list">
+                
+                <li class="sidebar-item"><a class="sidebar-link" href="/notion/41b3db4f4b7c80e3ab7ad1eda3f0c917/#%E7%88%AC%E6%A5%BC%E6%A2%AF">爬楼梯</a></li>
+                
+                <li class="sidebar-item"><a class="sidebar-link" href="/notion/41b3db4f4b7c80e3ab7ad1eda3f0c917/#%E6%9D%A8%E8%BE%89%E4%B8%89%E8%A7%92">杨辉三角</a></li>
+                
+              </ul>
+            </details>
             
           </li>
           
@@ -438,6 +464,7 @@
 <h3 id="代码模版-1"><a href="#代码模版-1" class="headerlink" title="代码模版"></a>代码模版</h3><figure class="highlight py"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">prim_mst</span>():</span><br><span class="line">    <span class="string">"""</span></span><br><span class="line"><span class="string">    输入格式同上</span></span><br><span class="line"><span class="string">    """</span></span><br><span class="line">    n, m = <span class="built_in">map</span>(<span class="built_in">int</span>, <span class="built_in">input</span>().split())</span><br><span class="line"></span><br><span class="line">    <span class="comment"># 邻接表建图</span></span><br><span class="line">    adj = [[] <span class="keyword">for</span> _ <span class="keyword">in</span> <span class="built_in">range</span>(n + <span class="number">1</span>)]</span><br><span class="line">    <span class="keyword">for</span> _ <span class="keyword">in</span> <span class="built_in">range</span>(m):</span><br><span class="line">        u, v, w = <span class="built_in">map</span>(<span class="built_in">int</span>, <span class="built_in">input</span>().split())</span><br><span class="line">        adj[u].append((v, w))</span><br><span class="line">        adj[v].append((u, w))  <span class="comment"># 无向图</span></span><br><span class="line"></span><br><span class="line">    <span class="comment"># 优先队列: (权重, 当前点)</span></span><br><span class="line">    <span class="comment"># 假设从点 1 开始，权重为 0</span></span><br><span class="line">    pq = [(<span class="number">0</span>, <span class="number">1</span>)]</span><br><span class="line"></span><br><span class="line">    visited = [<span class="literal">False</span>] * (n + <span class="number">1</span>)</span><br><span class="line">    mst_cost = <span class="number">0</span></span><br><span class="line">    nodes_count = <span class="number">0</span></span><br><span class="line">    </span><br><span class="line">    <span class="keyword">while</span> pq:</span><br><span class="line">        w, u = heapq.heappop(pq)</span><br><span class="line"></span><br><span class="line">        <span class="comment"># 懒惰删除：如果出队的点已经访问过，直接跳过</span></span><br><span class="line">        <span class="keyword">if</span> visited[u]:</span><br><span class="line">            <span class="keyword">continue</span></span><br><span class="line"></span><br><span class="line">        <span class="comment"># 标记访问，加入MST</span></span><br><span class="line">        visited[u] = <span class="literal">True</span></span><br><span class="line">        mst_cost += w</span><br><span class="line">        nodes_count += <span class="number">1</span></span><br><span class="line"></span><br><span class="line">        <span class="comment"># 扫描邻居</span></span><br><span class="line">        <span class="keyword">for</span> v, weight <span class="keyword">in</span> adj[u]:</span><br><span class="line">            <span class="keyword">if</span> <span class="keyword">not</span> visited[v]:</span><br><span class="line">                heapq.heappush(pq, (weight, v))</span><br><span class="line"></span><br><span class="line">        <span class="comment"># 优化：如果所有点都找到了，提前退出</span></span><br><span class="line">        <span class="keyword">if</span> nodes_count == n:</span><br><span class="line">            <span class="keyword">break</span></span><br><span class="line"></span><br><span class="line">    <span class="keyword">if</span> nodes_count == n:</span><br><span class="line">        <span class="built_in">print</span>(mst_cost)</span><br><span class="line">    <span class="keyword">else</span>:</span><br><span class="line">        <span class="built_in">print</span>(<span class="string">"impossible"</span>)</span><br></pre></td></tr></table></figure>
 
 </div>
+    
     <footer class="article-footer"><a href="/notion/3f93db4f4b7c8015b9e2d4503553f268/#%E6%9C%80%E5%B0%8F%E7%94%9F%E6%88%90%E6%A0%91">查看原始笔记</a></footer>
   </article>
   <aside class="article-toc" aria-label="文章目录"><h2>文章目录</h2><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BB%80%E4%B9%88%E6%98%AF%E6%9C%80%E5%B0%8F%E7%94%9F%E6%88%90%E6%A0%91%EF%BC%9F"><span class="toc-text">什么是最小生成树？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%AE%97%E6%B3%95%E9%80%BB%E8%BE%91"><span class="toc-text">算法逻辑</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Kruskal-%E7%AE%97%E6%B3%95"><span class="toc-text">Kruskal 算法</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E9%80%BB%E8%BE%91%E6%8E%A8%E6%BC%94"><span class="toc-text">逻辑推演</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BB%A3%E7%A0%81%E6%A8%A1%E7%89%88"><span class="toc-text">代码模版</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Prim-%E7%AE%97%E6%B3%95"><span class="toc-text">Prim 算法</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E9%80%BB%E8%BE%91%E6%8E%A8%E6%BC%94-1"><span class="toc-text">逻辑推演</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BB%A3%E7%A0%81%E6%A8%A1%E7%89%88-1"><span class="toc-text">代码模版</span></a></li></ol></li></ol></aside>
