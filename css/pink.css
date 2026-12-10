@@ -677,47 +677,7 @@ summary.notion-row::-webkit-details-marker { display: none; }
 /* 3. Projects Page: Boss Cleared Progress Accent */
 .boss-cleared-bar { height: 4px; width: 100%; border-radius: 999px; background: linear-gradient(90deg, #d4a360, #a13d61); margin: 0 0 16px; opacity: .82; }
 
-/* 4. Tech Notes Page: Equipment Grid + Inline Notion Subtree Drawer */
-.equip-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 20px; }
-.equip-card {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 16px 18px;
-  text-align: left;
-  border-radius: var(--radius);
-  border: 1px solid var(--slot-border, var(--line));
-  background: var(--slot-bg, var(--paper));
-  color: var(--text);
-  transition: transform 160ms ease-out, box-shadow 160ms ease-out, border-color 160ms ease-out;
-}
-.equip-card:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(161, 61, 97, .06); }
-.equip-card.is-active { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(201, 156, 98, .22); }
-.equip-icon-box {
-  width: 44px;
-  height: 44px;
-  flex-shrink: 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, .92);
-  border: 1px solid rgba(255, 255, 255, .95);
-  color: var(--slot-ink, var(--accent));
-  box-shadow: 0 2px 6px rgba(161, 61, 97, .06);
-}
-.equip-icon-box .icon { width: 20px; height: 20px; }
-.equip-card-body { min-width: 0; flex: 1; }
-.equip-card-title { font-size: 15px; font-weight: 600; color: var(--text); overflow-wrap: anywhere; line-height: 1.4; }
-.equip-card-count { margin-top: 2px; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
-.equip-drawer { margin-bottom: 40px; padding: 20px 24px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); }
-.equip-drawer-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 14px; margin-bottom: 12px; border-bottom: 1px solid var(--line); }
-.equip-drawer-title { display: inline-flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 600; color: var(--text); }
-.equip-drawer-title:hover { color: var(--accent); }
-.equip-drawer-title .icon { width: 20px; height: 20px; color: var(--accent); }
-.equip-drawer-count { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
-
-/* 5. Journal Page: Collectible Card Grid with Tilted Hover */
+/* 4. Journal Page: Collectible Card Grid with Tilted Hover */
 .journal-collectibles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 .collect-card {
   position: relative;
@@ -753,16 +713,12 @@ summary.notion-row::-webkit-details-marker { display: none; }
 
 @media (max-width: 1020px) {
   .badge-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .equip-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .journal-collectibles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 760px) {
   .hub-items { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
   .badge-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-  .badge-drawer { padding: 16px; }
   .badge-drawer-list { grid-template-columns: 1fr; }
-  .equip-grid { grid-template-columns: 1fr; gap: 12px; }
-  .equip-drawer { padding: 16px; }
   .journal-collectibles { grid-template-columns: 1fr; gap: 16px; }
   .collect-card:hover, .collect-card:nth-child(even):hover { transform: translateY(-2px); }
 }

@@ -36,29 +36,6 @@ if (railLinks.length) {
   sections.forEach(sec => observer.observe(sec));
   railLinks.forEach(link => link.addEventListener('click', () => activate(link.dataset.railTarget)));
 }
-function bindPanelGroup(triggerAttr, panelAttr, drawerSelector) {
-  const triggers = [...document.querySelectorAll(`[${triggerAttr}]`)];
-  const panels = [...document.querySelectorAll(`[${panelAttr}]`)];
-  if (!triggers.length || !panels.length) return;
-  const drawer = document.querySelector(drawerSelector);
-  triggers.forEach(trigger => {
-    trigger.addEventListener('click', () => {
-      const target = trigger.getAttribute(triggerAttr);
-      triggers.forEach(btn => {
-        const active = btn === trigger;
-        btn.classList.toggle('is-active', active);
-        btn.setAttribute('aria-expanded', String(active));
-      });
-      panels.forEach(panel => {
-        panel.hidden = panel.getAttribute(panelAttr) !== target;
-      });
-      if (drawer) {
-        const rect = drawer.getBoundingClientRect();
-        if (rect.top > window.innerHeight - 60) drawer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      }
-    });
-  });
-}
 const badgeModal = document.querySelector('[data-badge-modal]');
 if (badgeModal) {
   const badgeTriggers = [...document.querySelectorAll('[data-badge-trigger]')];
@@ -74,4 +51,3 @@ if (badgeModal) {
   badgeModal.querySelectorAll('[data-badge-close]').forEach(btn => btn.addEventListener('click', () => badgeModal.close()));
   badgeModal.addEventListener('click', event => { if (event.target === badgeModal) badgeModal.close(); });
 }
-bindPanelGroup('data-equip-trigger', 'data-equip-panel', '[data-equip-drawer]');
