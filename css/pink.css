@@ -940,7 +940,7 @@ summary.notion-row::-webkit-details-marker { display: none; }
   box-shadow: 2px 2px 0 0 rgba(110, 63, 83, .14);
 }
 
-/* 7. About Me Page: Minimal Nikki-Inspired Pink Pixel Personal Card */
+/* 7. About Me Page: 16-bit Sunlit Pixel Streetscape + Centered Personal Card */
 .about-pixel-page {
   margin-bottom: 72px;
 }
@@ -948,71 +948,111 @@ summary.notion-row::-webkit-details-marker { display: none; }
 .px-mini-svg { width: 22px; height: 22px; }
 .px-medal-svg--xs { width: 20px; height: 22px; }
 
-.nikki-card.px-box {
+.about-sunlit-stage {
   position: relative;
   overflow: hidden;
-  max-width: 960px;
-  padding: 34px 38px;
+  min-height: 540px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 52px 32px;
+  border: 3px solid var(--px-outline);
+  box-shadow: inset 0 0 0 3px rgba(255, 255, 255, .4), 6px 6px 0 0 rgba(110, 63, 83, .22);
+  background: #fce7da;
+}
+.about-street-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  z-index: 0;
+  pointer-events: none;
+}
+.about-sunbeam-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  opacity: .65;
+  mix-blend-mode: screen;
   background:
-    linear-gradient(122deg, rgba(255, 252, 253, .97) 0%, rgba(253, 237, 244, .92) 56%, rgba(247, 222, 235, .94) 100%),
-    linear-gradient(to right, rgba(210, 152, 178, .22) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(210, 152, 178, .22) 1px, transparent 1px);
-  background-size: 100% 100%, 24px 24px, 24px 24px;
+    linear-gradient(
+      132deg,
+      rgba(255, 236, 196, 0) 16%,
+      rgba(255, 234, 186, .34) 29%,
+      rgba(255, 246, 218, .50) 37%,
+      rgba(255, 234, 186, .16) 46%,
+      rgba(255, 236, 196, 0) 54%,
+      rgba(255, 238, 198, .28) 62%,
+      rgba(255, 248, 224, .40) 68%,
+      rgba(255, 236, 196, 0) 78%
+    ),
+    radial-gradient(circle at 82% 8%, rgba(255, 244, 210, .72) 0%, rgba(255, 224, 170, .24) 40%, rgba(255, 224, 170, 0) 72%);
 }
-.nikki-card.px-box:hover {
-  box-shadow: inset -3px -3px 0 0 var(--px-shade), inset 3px 3px 0 0 #fff, 6px 6px 0 0 rgba(184, 69, 110, .2);
+.about-dust-motes {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  opacity: .65;
 }
-.nikki-card-bg {
+.about-mote {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: #fff7d6;
+  border: 1px solid rgba(229, 173, 78, .65);
+  animation: aboutFloatMote 6s steps(6) infinite;
+}
+@keyframes aboutFloatMote {
+  0%, 100% { transform: translate(0, 0); opacity: .45; }
+  50% { transform: translate(-12px, 12px); opacity: 1; }
+}
+
+.nikki-card.px-box {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 740px;
+  overflow: hidden;
+  padding: 30px 34px;
+  background: rgba(255, 251, 253, .92);
+  backdrop-filter: blur(6px);
+  box-shadow:
+    inset -3px -3px 0 0 rgba(244, 214, 225, .9),
+    inset 3px 3px 0 0 rgba(255, 255, 255, .96),
+    7px 7px 0 0 rgba(110, 63, 83, .28);
+}
+.nikki-card.px-box::after {
+  content: '';
   position: absolute;
   inset: 0;
   pointer-events: none;
-  overflow: hidden;
-  z-index: 0;
+  opacity: .56;
+  background: linear-gradient(
+    132deg,
+    rgba(255, 242, 206, 0) 24%,
+    rgba(255, 245, 214, .42) 42%,
+    rgba(255, 252, 236, .62) 49%,
+    rgba(255, 242, 206, 0) 64%
+  );
 }
-.nikki-piano-deco {
-  position: absolute;
-  right: 14%;
-  bottom: -26px;
-  display: flex;
-  gap: 3px;
-  transform: rotate(-14deg);
-  opacity: .16;
+.nikki-card.px-box:hover {
+  box-shadow:
+    inset -3px -3px 0 0 rgba(244, 214, 225, .9),
+    inset 3px 3px 0 0 rgba(255, 255, 255, .96),
+    8px 8px 0 0 rgba(110, 63, 83, .32);
 }
-.nikki-piano-deco > span {
-  width: 18px;
-  height: 92px;
-  background: #fff;
-  border: 2px solid var(--px-outline);
-  position: relative;
-}
-.nikki-piano-deco > span:nth-child(1)::after,
-.nikki-piano-deco > span:nth-child(2)::after,
-.nikki-piano-deco > span:nth-child(4)::after,
-.nikki-piano-deco > span:nth-child(5)::after {
-  content: '';
-  position: absolute;
-  top: -2px;
-  right: -7px;
-  width: 11px;
-  height: 50px;
-  background: var(--px-outline);
-  z-index: 2;
-}
-.nikki-twinkle {
-  position: absolute;
-  color: var(--accent);
-  opacity: .35;
-}
-.nikki-twinkle .px-wm-svg { width: 18px; height: 18px; }
-.nikki-twinkle--1 { top: 20px; right: 240px; }
-.nikki-twinkle--2 { top: 30px; right: 34px; opacity: .68; }
 
 .nikki-card-grid {
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 216px;
-  gap: 32px;
+  grid-template-columns: minmax(0, 1fr) 190px;
+  gap: 28px;
   align-items: center;
 }
 .nikki-left {
@@ -1181,12 +1221,19 @@ summary.notion-row::-webkit-details-marker { display: none; }
   .timeline-rail-year-label { padding-left: 0; margin-bottom: 0; }
   .px-timeline-month-head { padding: 10px 14px; }
   .px-timeline-list { padding: 4px 14px 8px; }
-  .nikki-card.px-box { padding: 22px 18px; }
-  .nikki-card-grid { grid-template-columns: 1fr; gap: 20px; }
+  .about-sunlit-stage { min-height: 0; padding: 24px 14px; }
+  .nikki-card.px-box { padding: 20px 16px; }
+  .nikki-card-grid { grid-template-columns: 1fr; gap: 18px; }
   .nikki-identity { gap: 14px; }
-  .nikki-avatar-frame { width: 72px; height: 72px; }
-  .nikki-name { font-size: 26px; }
-  .nikki-portrait-img { height: 132px; }
+  .nikki-avatar-frame { width: 68px; height: 68px; }
+  .nikki-name { font-size: 25px; }
+  .nikki-badges-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .nikki-badge-chip { justify-content: center; padding: 7px 8px; }
+  .nikki-right { padding: 8px 4px 2px; gap: 12px; }
+  .nikki-portrait-img { height: 118px; }
+  .brand { font-size: 21px; gap: 8px; }
+  .brand-px-icon { width: 32px; height: 32px; }
+  .brand-px-icon .px-mini-svg { width: 19px; height: 19px; }
 }
 
 /* 8. Pixel Top Navigation Header */
