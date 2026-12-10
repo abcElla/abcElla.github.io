@@ -424,301 +424,302 @@ summary.notion-row::-webkit-details-marker { display: none; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
 
-/* Gamified records hub & four module pages (restrained Pink Paper + Champagne Gold) */
+/* Pink Pixel Game Style for records hub & four module pages */
 :root {
-  --gold: #c99c62;
-  --gold-line: #e7d4ba;
-  --gold-soft: #fcf5e9;
+  --px-outline: #6e3f53;
+  --px-paper: #fffcfd;
+  --px-shade: #f4d6e1;
+  --px-gold: #e5ad4e;
+  --px-gold-light: #fff1cc;
+  --px-gold-dark: #9c6a22;
 }
 
-/* 1. Records Hub: tactile game-component preview tiles inside the 4 cards */
-.records-card { transition: border-color 160ms ease-out, box-shadow 160ms ease-out; }
-.records-card:hover { border-color: #d7b8c6; box-shadow: 0 6px 20px rgba(161, 61, 97, .05); }
-.hub-items { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 18px 0 4px; align-items: start; }
-.hub-tile { display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 0; text-align: center; color: var(--muted); font-size: 12px; line-height: 1.4; }
+.px-icon { shape-rendering: crispEdges; image-rendering: pixelated; display: inline-block; flex-shrink: 0; }
+
+/* Pixel-stepped container & buttons */
+.px-box {
+  position: relative;
+  background: var(--px-paper);
+  border: 3px solid var(--px-outline);
+  border-radius: 0;
+  box-shadow: inset -3px -3px 0 0 var(--px-shade), inset 3px 3px 0 0 #fff, 4px 4px 0 0 rgba(110, 63, 83, .16);
+  transition: transform 120ms steps(2), box-shadow 120ms steps(2);
+}
+.px-box:hover {
+  border-color: var(--px-outline);
+  box-shadow: inset -3px -3px 0 0 #f0c7d6, inset 3px 3px 0 0 #fff, 5px 5px 0 0 rgba(184, 69, 110, .22);
+}
+.topic-icon--px {
+  border-radius: 0;
+  border: 2px solid var(--px-outline);
+  background: #fde0eb;
+  box-shadow: inset -2px -2px 0 0 #e5acc2, inset 2px 2px 0 0 #fff, 3px 3px 0 0 rgba(110, 63, 83, .16);
+}
+.px-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 8px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  border: 2px solid var(--px-outline);
+  border-radius: 0;
+  background: var(--px-paper);
+  color: var(--text);
+  box-shadow: inset -2px -2px 0 0 #ecd0db, inset 2px 2px 0 0 #fff, 2px 2px 0 0 rgba(110, 63, 83, .18);
+  transition: transform 80ms steps(2), background-color 100ms ease;
+}
+.px-btn:hover { background: var(--soft); color: var(--accent); }
+.px-btn:active { transform: translate(2px, 2px); box-shadow: inset 2px 2px 0 0 #dfb8c7; }
+.px-btn--primary {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: inset -2px -2px 0 0 #7c2b48, inset 2px 2px 0 0 #e889ad, 2px 2px 0 0 rgba(110, 63, 83, .22);
+}
+.px-btn--primary:hover { background: var(--accent-hover); color: #fff; }
+.px-btn--sm { min-height: 34px; padding: 4px 12px; font-size: 13px; }
+
+/* 1. Records Hub: 4 distinct game-component modules */
+.records-card.px-box .records-card-head { border-bottom: 2px dashed #e8c6d4; }
+.records-card.px-box .records-card-icon { border-radius: 0; border: 2px solid var(--px-outline); background: #fde7ef; }
+.records-card.px-box .records-card-count { font-family: Consolas, 'SFMono-Regular', monospace; font-weight: 700; font-size: 13px; }
+.records-card.px-box .records-card-foot { border-top: 2px dashed #f0d6e0; margin-top: auto; padding-top: 14px; }
+.hub-items { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 16px 0 6px; align-items: start; }
+.hub-items--tray { margin: 0; }
+.hub-tile { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; text-align: center; color: var(--muted); font-size: 12px; line-height: 1.4; }
 .hub-tile:hover { color: var(--accent); }
 .hub-tile-label { width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.hub-tile--empty { opacity: .48; pointer-events: none; }
+.hub-tile--empty { opacity: .55; pointer-events: none; }
 
-/* Hexagonal Enamel Medallion (Algorithms) */
-.hex-medallion {
-  width: 56px;
-  height: 56px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  color: #fff;
-  clip-path: polygon(50% 0%, 94% 25%, 94% 75%, 50% 100%, 6% 75%, 6% 25%);
-  transition: transform 180ms ease-out, filter 180ms ease-out;
-}
-.hex-medallion .icon { width: 22px; height: 22px; }
-.hex-medallion--gold { background: linear-gradient(135deg, #f8e4c1, #d6a360); }
-.hex-medallion--rose { background: linear-gradient(135deg, #f5d3e1, #c46387); }
-.hex-medallion--lilac { background: linear-gradient(135deg, #e2d5f7, #8f6ec4); }
-.hex-medallion--mint { background: linear-gradient(135deg, #ccecd9, #5ea384); }
-.hex-medallion--berry { background: linear-gradient(135deg, #f5d0df, #a13d61); }
-.hub-tile:hover .hex-medallion, .badge-card:hover .hex-medallion {
-  transform: translateY(-3px) scale(1.04);
-  filter: drop-shadow(0 6px 12px rgba(161, 61, 97, .18));
-}
+/* 1A. Algorithms: Pastel Rainbow Pixel Ribbon Medals */
+.px-medal-wrap { display: inline-flex; align-items: center; justify-content: center; transition: transform 120ms steps(2); }
+.px-medal-svg { width: 54px; height: 62px; }
+.px-medal-svg--sm { width: 42px; height: 48px; }
+.hub-tile:hover .px-medal-wrap, .px-badge-card:hover .px-medal-wrap { transform: translateY(-4px); }
 
-/* Beveled RPG Equipment Slot (Tech Notes) */
-.gear-slot {
+/* 1B. Tech Notes: Recessed RPG Equipment Tray with Tech Pixel Sprites */
+.px-equip-tray {
+  margin: 16px 0 6px;
+  padding: 12px 10px 10px;
+  background: #faeef3;
+  border: 2px solid var(--px-outline);
+  box-shadow: inset 3px 3px 0 0 #ebd1dc, inset -2px -2px 0 0 #fff;
+}
+.px-slot {
   position: relative;
-  width: 58px;
-  height: 58px;
+  width: 54px;
+  height: 54px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: 12px;
-  border: 1.5px solid var(--slot-border, #dfb97f);
-  background: radial-gradient(circle at 30% 25%, #fff 0%, var(--slot-bg, #fcf2df) 78%);
-  color: var(--slot-ink, #9b6c2c);
-  box-shadow: inset 0 2px 6px rgba(130, 88, 42, .09), inset 0 0 0 3px rgba(255, 255, 255, .85), 0 4px 10px rgba(161, 61, 97, .06);
-  transition: transform 180ms ease-out, box-shadow 180ms ease-out;
+  background: var(--slot-bg, #fff4e2);
+  border: 2px solid var(--px-outline);
+  box-shadow: inset 3px 3px 0 0 var(--slot-shade, #e6c79c), inset -2px -2px 0 0 #fff;
+  transition: transform 120ms steps(2);
 }
-.gear-slot .icon { width: 22px; height: 22px; }
-.gear-slot::before, .gear-slot::after {
+.px-tech-svg { width: 34px; height: 34px; }
+.hub-tile:hover .px-slot { transform: translateY(-3px); }
+
+/* 1C. Projects: Horizontal Pixel Boss Milestone Trail */
+.px-boss-track {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 14px 0 6px;
+  padding: 4px 2px 2px;
+  align-items: end;
+}
+.px-boss-track::before {
   content: '';
   position: absolute;
-  width: 6px;
-  height: 6px;
-  border-color: var(--slot-corner, #c9964e);
-  border-style: solid;
-  pointer-events: none;
+  left: 12%;
+  right: 12%;
+  top: 42px;
+  height: 4px;
+  background: repeating-linear-gradient(to right, #d6a8bc 0, #d6a8bc 6px, transparent 6px, transparent 12px);
+  z-index: 0;
 }
-.gear-slot::before { top: 4px; left: 4px; border-width: 1.5px 0 0 1.5px; border-radius: 2px 0 0 0; }
-.gear-slot::after { bottom: 4px; right: 4px; border-width: 0 1.5px 1.5px 0; border-radius: 0 0 2px 0; }
-.gear-gem {
-  position: absolute;
-  top: -4px;
-  right: -4px;
-  width: 10px;
-  height: 10px;
-  transform: rotate(45deg);
-  border-radius: 2px;
-  border: 1.5px solid #fff;
-  background: var(--slot-gem, #d49e54);
-  box-shadow: 0 2px 4px rgba(0, 0, 0, .12);
-}
-.hub-tile:hover .gear-slot {
-  transform: translateY(-3px) scale(1.04);
-  box-shadow: inset 0 2px 6px rgba(130, 88, 42, .12), inset 0 0 0 3px rgba(255, 255, 255, .95), 0 8px 16px rgba(190, 144, 82, .22);
-}
-.gear-tone--amber { --slot-bg: #fcf2df; --slot-border: #dfb97f; --slot-corner: #c9964e; --slot-gem: #d49e54; --slot-ink: #9b6c2c; }
-.gear-tone--lilac { --slot-bg: #f1e9fc; --slot-border: #cbb7ec; --slot-corner: #9c7ed1; --slot-gem: #8f6ec4; --slot-ink: #6d4b9c; }
-.gear-tone--sky   { --slot-bg: #e5f0fc; --slot-border: #b2d0ee; --slot-corner: #6da0d4; --slot-gem: #548cc7; --slot-ink: #2f6394; }
-.gear-tone--mint  { --slot-bg: #e5f4ec; --slot-border: #add9c3; --slot-corner: #68b08d; --slot-gem: #539f7b; --slot-ink: #2f6f55; }
-.gear-tone--rose  { --slot-bg: #fcebf2; --slot-border: #e6bdd0; --slot-corner: #c97b9c; --slot-gem: #b85c82; --slot-ink: #a13d61; }
-.gear-tone--sand  { --slot-bg: #f8efe9; --slot-border: #dfcabd; --slot-corner: #b58d75; --slot-gem: #a67b60; --slot-ink: #82563c; }
-
-/* Boss Defeat Crest Seal (Projects Hub) */
-.boss-crest {
-  position: relative;
-  width: 60px;
-  height: 66px;
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  border-radius: 12px 12px 28px 28px;
-  border: 1.5px solid #d9b684;
-  background: linear-gradient(180deg, #fffdf9 0%, var(--crest-bg, #fae5ee) 100%);
-  color: var(--crest-ink, var(--accent));
-  box-shadow: inset 0 0 0 3px rgba(255, 255, 255, .85), 0 5px 12px rgba(161, 61, 97, .08);
-  transition: transform 180ms ease-out, box-shadow 180ms ease-out;
-}
-.boss-crest .icon { width: 22px; height: 22px; margin-top: -10px; }
-.boss-crest--alt { --crest-bg: #f3ecfc; --crest-ink: #6d4b9c; }
-.boss-crest--empty { border-style: dashed; border-color: #d9c5ce; --crest-bg: #f8f3f5; --crest-ink: #9c8290; box-shadow: none; }
-.boss-crest--empty .icon { margin-top: 0; width: 18px; height: 18px; }
-.crest-ribbon {
-  position: absolute;
-  bottom: 6px;
-  padding: 1px 7px;
-  border-radius: 4px;
+.px-boss-node { position: relative; z-index: 1; gap: 5px; }
+.px-boss-sprite { display: inline-flex; align-items: flex-end; justify-content: center; transition: transform 120ms steps(2); }
+.px-boss-flag { width: 48px; height: 56px; }
+.px-boss-gate { width: 44px; height: 48px; }
+.hub-tile:hover .px-boss-sprite { transform: translateY(-4px); }
+.px-clear-pill {
+  padding: 1px 6px;
   font-size: 9px;
   font-weight: 800;
   letter-spacing: .08em;
   line-height: 1.4;
-  color: #84571e;
-  background: linear-gradient(135deg, #fff6e3, #f3d9ac);
-  border: 1px solid #cfa366;
-  box-shadow: 0 2px 5px rgba(161, 114, 48, .18);
+  font-family: Consolas, 'SFMono-Regular', monospace;
+  color: var(--px-gold-dark);
+  background: var(--px-gold-light);
+  border: 2px solid var(--px-outline);
+  box-shadow: 2px 2px 0 0 rgba(110, 63, 83, .16);
 }
-.hub-tile:hover .boss-crest {
-  transform: translateY(-3px) scale(1.04);
-  box-shadow: inset 0 0 0 3px rgba(255, 255, 255, .95), 0 9px 18px rgba(177, 128, 57, .22);
-}
+.px-boss-stage { font-size: 10px; font-family: Consolas, 'SFMono-Regular', monospace; color: #8e6d7d; }
 
-/* Collectible Charms (Journal Hub) */
-.hub-polaroid {
-  position: relative;
-  width: 58px;
-  height: 60px;
-  padding: 5px 5px 12px;
-  background: #fff;
-  border: 1px solid #e6d3dc;
-  border-radius: 5px;
-  box-shadow: 0 4px 12px rgba(161, 61, 97, .09);
-  transform: rotate(-3deg);
-  transition: transform 180ms ease-out, box-shadow 180ms ease-out;
+/* 1D. Journal: Boxless Pixel Collectibles on Pink Pixel Shelf */
+.px-shelf-wrap { margin: 14px 0 6px; padding: 4px 4px 0; }
+.px-shelf-items { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; align-items: end; padding: 0 4px 6px; }
+.px-shelf-tile { gap: 0; }
+.px-collect-sprite { display: inline-flex; flex-direction: column; align-items: center; transition: transform 120ms steps(2); }
+.px-shelf-svg { width: 40px; height: 44px; }
+.px-shelf-svg-wide { width: 44px; height: 40px; }
+.px-collect-shadow { width: 30px; height: 4px; background: rgba(110, 63, 83, .16); margin-top: 2px; }
+.px-shelf-tile:hover .px-collect-sprite { transform: translateY(-5px); }
+.px-shelf-plank {
+  height: 10px;
+  background: #f5cfe0;
+  border: 2px solid var(--px-outline);
+  box-shadow: inset 0 2px 0 0 #fff, inset 0 -2px 0 0 #deabc1, 0 3px 0 0 rgba(110, 63, 83, .12);
+  margin-bottom: 8px;
 }
-.hub-polaroid::before {
-  content: '';
-  position: absolute;
-  top: -5px;
-  left: 50%;
-  transform: translateX(-50%) rotate(2deg);
-  width: 22px;
-  height: 7px;
-  border-radius: 2px;
-  background: rgba(235, 190, 209, .8);
-}
-.hub-polaroid-frame {
-  width: 100%;
-  height: 100%;
-  border-radius: 3px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(135deg, #fadce9, #f4e5fb 55%, #fcebd4);
-  color: var(--accent);
-}
-.hub-polaroid-frame .icon { width: 18px; height: 18px; }
-.hub-tile:hover .hub-polaroid { transform: translateY(-3px) rotate(1deg) scale(1.04); box-shadow: 0 9px 18px rgba(161, 61, 97, .14); }
+.px-shelf-labels { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; text-align: center; }
+.px-shelf-label { display: block; font-size: 12px; color: var(--muted); }
+.px-shelf-label:hover { color: var(--accent); }
 
-.hub-charm {
-  width: 58px;
-  height: 58px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 999px;
-  border: 1.5px dashed #d7b8c6;
-  background: radial-gradient(circle at 35% 30%, #fff 0%, var(--charm-bg, #e7f2fc) 85%);
-  color: var(--charm-ink, #356c9e);
-  box-shadow: 0 4px 12px rgba(161, 61, 97, .07);
-  transition: transform 180ms ease-out, box-shadow 180ms ease-out;
+/* 2. Algorithms Page: Pixel Mat + Rainbow Ribbon Medal Grid + Pixel Modal */
+.px-badge-mat {
+  margin-bottom: 36px;
+  padding: 20px;
+  background-color: #fff8fa;
+  background-image: linear-gradient(to right, rgba(218, 168, 188, .28) 1px, transparent 1px), linear-gradient(to bottom, rgba(218, 168, 188, .28) 1px, transparent 1px);
+  background-size: 24px 24px;
+  border: 3px solid var(--px-outline);
+  box-shadow: inset 4px 4px 0 0 #f8dde7, inset -4px -4px 0 0 #fff;
 }
-.hub-charm .icon { width: 22px; height: 22px; }
-.hub-charm--lilac { --charm-bg: #f2ebfb; --charm-ink: #7451a6; }
-.hub-tile:hover .hub-charm { transform: translateY(-3px) rotate(-4deg) scale(1.05); box-shadow: 0 9px 18px rgba(161, 61, 97, .13); }
-
-.hub-letter {
-  width: 62px;
-  height: 48px;
-  margin-block: 5px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 6px;
-  border: 1.5px solid #e3c9b4;
-  background: linear-gradient(180deg, #fffaf4 0%, #faece4 100%);
-  box-shadow: 0 4px 12px rgba(161, 61, 97, .08);
-  transform: rotate(2.5deg);
-  transition: transform 180ms ease-out, box-shadow 180ms ease-out;
-  overflow: hidden;
-}
-.hub-tile:hover .hub-letter { transform: translateY(-3px) rotate(-1deg) scale(1.04); box-shadow: 0 9px 18px rgba(161, 61, 97, .14); }
-
-/* 2. Algorithms Page: Enamel Badge Grid + Inline Drawer */
-.badge-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-bottom: 20px; }
-.badge-card {
+.badge-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.px-badge-card {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  padding: 20px 14px;
+  gap: 8px;
+  padding: 18px 12px;
   text-align: center;
-  background: var(--paper);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
+  background: #fff;
+  border: 2px solid var(--px-outline);
+  border-radius: 0;
   color: var(--text);
-  transition: border-color 160ms ease-out, box-shadow 160ms ease-out, transform 160ms ease-out;
+  box-shadow: inset -2px -2px 0 0 #f4d8e2, inset 2px 2px 0 0 #fff, 3px 3px 0 0 rgba(110, 63, 83, .15);
+  transition: transform 120ms steps(2), border-color 120ms ease, box-shadow 120ms steps(2);
 }
-.badge-card:hover { border-color: #d7b8c6; box-shadow: 0 6px 18px rgba(161, 61, 97, .06); }
-.badge-card.is-active { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(201, 156, 98, .2); }
-.badge-card-title { font-size: 15px; font-weight: 600; line-height: 1.45; overflow-wrap: anywhere; }
-.badge-card-meta { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
-.badge-card--summary .badge-card-meta { color: var(--accent); }
-.hex-medallion--sm { width: 42px; height: 42px; flex-shrink: 0; }
-.hex-medallion--sm .icon { width: 18px; height: 18px; }
-.badge-modal {
-  width: min(640px, calc(100vw - 32px));
+.px-badge-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+  box-shadow: inset -2px -2px 0 0 #f4c6d7, inset 2px 2px 0 0 #fff, 4px 4px 0 0 rgba(184, 69, 110, .24);
+}
+.badge-card-title { font-size: 15px; font-weight: 650; line-height: 1.45; overflow-wrap: anywhere; }
+.badge-card-meta { font-size: 12px; color: var(--muted); font-family: Consolas, 'SFMono-Regular', monospace; }
+.px-badge-card--summary .badge-card-meta { color: var(--accent); font-weight: 700; }
+
+.px-modal {
+  width: min(600px, calc(100vw - 32px));
   max-height: min(76vh, 620px);
-  padding: 24px 28px;
-  border: 1px solid var(--gold-line);
-  border-radius: var(--radius);
-  background: var(--paper);
+  padding: 24px 26px;
+  background: var(--px-paper);
+  border: 3px solid var(--px-outline);
+  border-radius: 0;
   color: var(--text);
-  box-shadow: 0 24px 64px rgba(73, 50, 63, .2);
+  box-shadow: inset -3px -3px 0 0 var(--px-shade), inset 3px 3px 0 0 #fff, 8px 8px 0 0 rgba(110, 63, 83, .28);
 }
-.badge-modal::backdrop { background: rgba(73, 50, 63, .38); backdrop-filter: blur(2px); }
-.badge-modal-title { display: flex; align-items: center; gap: 14px; }
-.badge-modal-close {
-  min-height: 36px;
-  padding: 4px 14px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--paper);
-  color: var(--accent);
-  font-size: 13px;
-}
-.badge-modal-close:hover { background: var(--soft); }
-.badge-drawer-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid var(--line); }
-.badge-drawer-head h3 { margin: 0; font-size: 18px; font-weight: 600; }
-.badge-drawer-count { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.px-modal::backdrop { background: rgba(90, 52, 69, .42); }
+.badge-modal-title { display: flex; align-items: center; gap: 12px; }
+.badge-drawer-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 14px; margin-bottom: 14px; border-bottom: 2px dashed #e8c6d4; }
+.badge-drawer-head h3 { margin: 0; font-size: 18px; font-weight: 700; }
+.badge-drawer-count { font-size: 12px; color: var(--muted); font-family: Consolas, 'SFMono-Regular', monospace; }
 .badge-drawer-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 28px; }
 .badge-drawer-list a { display: inline-flex; align-items: center; min-height: 40px; font-size: 15px; color: var(--text); overflow-wrap: anywhere; }
 .badge-drawer-list a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
 
-/* 3. Projects Page: Boss Cleared Progress Accent */
-.boss-cleared-bar { height: 4px; width: 100%; border-radius: 999px; background: linear-gradient(90deg, #d4a360, #a13d61); margin: 0 0 16px; opacity: .82; }
+/* 3. Projects Page: Pixel RPG Card + Top-Right Check + Segmented HP Bar */
+.project-item.px-box { position: relative; }
+.project-item.px-box .project-body { padding-right: 28px; }
+.px-check-badge {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--px-gold-light);
+  border: 2px solid var(--px-outline);
+  color: var(--px-gold-dark);
+  box-shadow: inset -2px -2px 0 0 #e6bd6b, inset 2px 2px 0 0 #fff, 2px 2px 0 0 rgba(110, 63, 83, .18);
+}
+.px-check-svg { width: 16px; height: 16px; }
+.px-hp-bar {
+  height: 10px;
+  margin: 0 0 16px;
+  border: 2px solid var(--px-outline);
+  background: #fae6ee;
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 2px;
+  padding: 1px;
+}
+.px-hp-bar > span { background: linear-gradient(180deg, #f3a1be 0%, #c74d78 100%); }
 
-/* 4. Journal Page: Collectible Card Grid with Tilted Hover */
-.journal-collectibles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-.collect-card {
+/* 4. Tech Notes Page: Single Unified Directory in Pixel Window */
+.notion-directory.px-box { padding: 20px; border-radius: 0; }
+
+/* 5. Journal Page: Pink Pixel Collectible Memo Cards with Tilted Hover */
+.journal-collectibles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+.px-memo-card {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding: 22px 22px 20px;
-  background: var(--paper);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
+  background: var(--px-paper);
+  border: 3px solid var(--px-outline);
+  box-shadow: inset -3px -3px 0 0 #f4d8e2, inset 3px 3px 0 0 #fff, 4px 4px 0 0 rgba(110, 63, 83, .15);
   overflow: hidden;
-  transition: transform 180ms ease-out, border-color 180ms ease-out, box-shadow 180ms ease-out;
+  transition: transform 150ms ease-out, box-shadow 150ms ease-out;
 }
-.collect-card:hover { transform: translateY(-4px) rotate(-1.2deg); border-color: var(--gold-line); box-shadow: 0 12px 26px rgba(161, 61, 97, .09); }
-.collect-card:nth-child(even):hover { transform: translateY(-4px) rotate(1.1deg); }
-.collect-washi {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 68px;
-  height: 10px;
-  border-radius: 0 0 4px 4px;
-  background: repeating-linear-gradient(-45deg, rgba(236, 204, 218, .6), rgba(236, 204, 218, .6) 6px, rgba(255, 245, 249, .88) 6px, rgba(255, 245, 249, .88) 12px);
+.px-memo-card:hover {
+  transform: translateY(-4px) rotate(-1.3deg);
+  box-shadow: inset -3px -3px 0 0 #f0c9d8, inset 3px 3px 0 0 #fff, 6px 6px 0 0 rgba(184, 69, 110, .22);
 }
-.collect-card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
-.collect-card-head .icon { width: 16px; height: 16px; color: var(--gold); }
-.collect-card h2 { margin: 0; font-size: 19px; font-weight: 600; line-height: 1.45; overflow-wrap: anywhere; }
-.collect-card h2 a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
-.collect-card > p { margin: 0; flex: 1; font-size: 14px; color: var(--muted); line-height: 1.8; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-.collect-card-foot { padding-top: 12px; border-top: 1px solid #f3e6ec; }
-.collect-card-foot .post-tags { font-size: 12px; gap: 10px; }
+.px-memo-card:nth-child(even):hover { transform: translateY(-4px) rotate(1.2deg); }
+.px-memo-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 14px;
+  border-bottom: 2px solid var(--px-outline);
+  font-size: 12px;
+  font-weight: 700;
+  font-family: Consolas, 'SFMono-Regular', monospace;
+}
+.px-memo-bar--rose  { background: #fbd4e3; color: #7c2f4d; }
+.px-memo-bar--sky   { background: #d4ecfb; color: #2d5a78; }
+.px-memo-bar--gold  { background: #fcebc4; color: #7d581f; }
+.px-memo-bar--lilac { background: #e5d8fb; color: #563e7d; }
+.px-bookmark-svg { width: 14px; height: 14px; }
+.px-memo-body { position: relative; flex: 1; display: flex; flex-direction: column; gap: 12px; padding: 20px; }
+.px-watermark { position: absolute; right: 12px; bottom: 38px; width: 54px; height: 54px; color: var(--accent); opacity: .075; pointer-events: none; }
+.px-wm-svg { width: 100%; height: 100%; }
+.px-memo-body h2 { position: relative; z-index: 1; margin: 0; font-size: 19px; font-weight: 650; line-height: 1.45; overflow-wrap: anywhere; }
+.px-memo-body h2 a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+.px-memo-body > p { position: relative; z-index: 1; margin: 0; flex: 1; font-size: 14px; color: var(--muted); line-height: 1.8; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.px-memo-foot { position: relative; z-index: 1; padding-top: 12px; border-top: 2px dashed #f0d6e0; }
+.px-memo-foot .post-tags { font-size: 12px; gap: 10px; }
 
 @media (max-width: 1020px) {
   .badge-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .journal-collectibles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 760px) {
-  .hub-items { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .hub-items, .px-boss-track, .px-shelf-items, .px-shelf-labels { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .px-boss-track::before { display: none; }
+  .px-badge-mat { padding: 14px; }
   .badge-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .badge-drawer-list { grid-template-columns: 1fr; }
+  .project-item.px-box .project-body { padding-right: 0; }
   .journal-collectibles { grid-template-columns: 1fr; gap: 16px; }
-  .collect-card:hover, .collect-card:nth-child(even):hover { transform: translateY(-2px); }
+  .px-memo-card:hover, .px-memo-card:nth-child(even):hover { transform: translateY(-2px); }
 }
