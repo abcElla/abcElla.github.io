@@ -1167,15 +1167,17 @@ summary.notion-row::-webkit-details-marker { display: none; }
 }
 .nikki-badges-head span:first-child { color: var(--accent); }
 .nikki-badges-row {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
+  max-width: 340px;
 }
 .nikki-badge-chip {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 7px;
-  padding: 6px 12px;
+  padding: 7px 12px;
   background: rgba(255, 252, 253, .92);
   border: 2px solid var(--px-outline);
   box-shadow: inset -2px -2px 0 0 #f2d5e0, inset 2px 2px 0 0 #fff, 2px 2px 0 0 rgba(110, 63, 83, .14);
