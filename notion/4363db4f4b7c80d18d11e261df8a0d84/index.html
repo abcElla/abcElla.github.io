@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff8fa">
+  <meta name="description" content="在前面的章节中，我们讲解了智能体的基础知识，并体验了主流框架带来的开发便利。从本章开始，我们将进入一个更具挑战也更有价值的阶段：从零开始，逐步构建一个智能体框架——HelloAgents。">
+  <title>第七章 构建你的智能体框架 · Ella的闯关记录</title>
+  <link rel="icon" href="/images/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/ella-ui.css">
+  <link rel="stylesheet" href="/assets/katex/katex.min.css">
+  <link rel="stylesheet" href="/css/pink.css">
+  
+  
+  
+  <script defer src="/assets/ella-ui.js"></script>
+  <script defer src="/js/main.js"></script>
+  <script defer src="/assets/knowledge.js"></script>
+  
+<meta name="generator" content="Hexo 8.1.2"></head>
+<body class="is-reading-page">
+  <a class="skip-link" href="#main">跳转到内容</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/" aria-label="Ella的闯关记录，首页"><span class="brand-px-icon" aria-hidden="true"><svg class="px-icon px-mini-svg" viewBox="0 0 18 18" aria-hidden="true"><rect x="2" y="5" width="14" height="9" fill="#fde0eb" stroke="#6e3f53" stroke-width="1.4"/><rect x="5" y="7" width="2" height="5" fill="#6e3f53"/><rect x="3.5" y="8.5" width="5" height="2" fill="#6e3f53"/><rect x="11" y="8" width="2" height="2" fill="#d64d78"/><rect x="13" y="10" width="2" height="2" fill="#a13d61"/></svg></span><span>Ella<span class="brand-period">.</span></span></a>
+      <button class="menu-toggle" type="button" aria-label="展开导航" aria-expanded="false" aria-controls="navigation"><span></span><span></span><span></span></button>
+      <nav class="navigation" id="navigation" aria-label="主导航">
+        
+        <a href="/">首页</a>
+        <a href="/records/" class="active" aria-current="page">闯关记录</a>
+        <a href="/timeline/">学习动态</a>
+        <a href="/about/">关于我</a>
+      </nav>
+      <div class="header-tools"><a class="search-link" href="/search/" aria-label="搜索笔记和项目"><svg class="px-icon px-header-svg" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="4" y="2" width="5" height="2"/><rect x="2" y="4" width="2" height="5"/><rect x="9" y="4" width="2" height="5"/><rect x="4" y="9" width="5" height="2"/><rect x="10" y="10" width="2" height="2"/><rect x="12" y="12" width="2" height="2"/></svg><span>搜索</span></a><a class="github-link" href="https://github.com/abcElla" target="_blank" rel="noopener noreferrer" aria-label="Ella 的 GitHub"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4 1-4-2-6-2m12 5v-4a3.5 3.5 0 0 0-1-3c3-.3 6-1.5 6-6a5 5 0 0 0-1.4-3.5A4.5 4.5 0 0 0 18.5 2S17.3 1.7 15 3.4a12 12 0 0 0-6 0C6.7 1.7 5.5 2 5.5 2a4.5 4.5 0 0 0-.1 3.5A5 5 0 0 0 4 9c0 4.5 3 5.7 6 6a3.5 3.5 0 0 0-1 3v4"/></svg><span>GitHub</span></a></div>
+    </div>
+  </header>
+  <main id="main" class="site-main">
+<div class="records-shell records-shell--article">
+  
+<aside class="records-sidebar" aria-label="技术笔记目录">
+  <details class="records-sidebar-box" open>
+    <summary class="records-sidebar-toggle">技术笔记目录</summary>
+    <nav class="records-sidebar-nav" aria-label="技术笔记导航">
+      <a class="sidebar-back" href="/records/">← 返回闯关记录</a>
+      <a class="sidebar-module-title" href="/notes/">
+        <span>技术笔记</span>
+        <span class="sidebar-count">14</span>
+      </a>
+      <ul class="sidebar-list sidebar-list--root">
+        
+          
+          
+<li class="sidebar-item">
+  
+  <a class="sidebar-link" href="/notion/3f03db4f4b7c80a3869df105b0deb324/">Redis</a>
+  
+</li>
+
+          
+          
+<li class="sidebar-item">
+  
+  <details class="sidebar-sub" open>
+    <summary class="sidebar-sub-head">
+      <a href="/notion/3fa3db4f4b7c80c9a9c5dce5b58ea226/">Agent</a>
+    </summary>
+    <ul class="sidebar-list">
+      
+      
+<li class="sidebar-item">
+  
+  <details class="sidebar-sub">
+    <summary class="sidebar-sub-head">
+      <a href="/notion/4223db4f4b7c80d68398c164fe17e079/">Agent开发理解</a>
+    </summary>
+    <ul class="sidebar-list">
+      
+      
+<li class="sidebar-item">
+  
+  <a class="sidebar-link" href="/notion/4243db4f4b7c80769993e896c6b6e6de/">Agent概念合集</a>
+  
+</li>
+
+      
+      
+<li class="sidebar-item">
+  
+  <a class="sidebar-link" href="/notion/4253db4f4b7c80058588d17c05429c84/">大模型应用开发</a>
+  
+</li>
+
+      
+      
+<li class="sidebar-item">
+  
+  <a class="sidebar-link" href="/notion/4263db4f4b7c8023a75be551a7dd317e/">意图识别</a>
+  
+</li>
+
+      
+    </ul>
+  </details>
+  
+</li>
+
+      
+      
+<li class="sidebar-item">
+  
+  <a class="sidebar-link" href="/notion/4263db4f4b7c803bbbfbf1fd18b842a2/">Agent Harness架构讲解</a>
+  
+</li>
+
+      
+      
+<li class="sidebar-item">
+  
+  <details class="sidebar-sub" open>
+    <summary class="sidebar-sub-head">
+      <a href="/notion/4283db4f4b7c80a4bc88cb09a43a9208/">Hello-Agent</a>
+    </summary>
+    <ul class="sidebar-list">
+      
+      
+<li class="sidebar-item">
+  
+  <a class="sidebar-link" href="/notion/4283db4f4b7c80f88c7cd3d4ac3b9ee1/">第四章 智能体经典范式构建</a>
+  
+</li>
+
+      
+      
+<li class="sidebar-item">
+  
+  <a class="sidebar-link" href="/notion/4313db4f4b7c803ebcade394a267dea4/">第六章 框架开发实践</a>
+  
+</li>
+
+      
+      
+<li class="sidebar-item">
+  
+  <a class="sidebar-link is-active" href="/notion/4363db4f4b7c80d18d11e261df8a0d84/" aria-current="page">第七章 构建你的智能体框架</a>
+  
+</li>
+
+      
+    </ul>
+  </details>
+  
+</li>
+
+      
+    </ul>
+  </details>
+  
+</li>
+
+          
+          
+<li class="sidebar-item">
+  
+  <a class="sidebar-link" href="/notion/4093db4f4b7c8015b811d7595ee1492f/">Java</a>
+  
+</li>
+
+          
+          
+<li class="sidebar-item">
+  
+  <a class="sidebar-link" href="/notion/41c3db4f4b7c80bd9982eb8e0fc62552/">计算机基础</a>
+  
+</li>
+
+          
+          
+        
+      </ul>
+    </nav>
+  </details>
+</aside>
+
+
+  <div class="records-main">
+
+<nav class="notion-breadcrumbs" aria-label="笔记位置">
+  <ol>
+    <li><a href="/notes/">技术笔记</a></li>
+    <li><a href="/notion/3f03db4f4b7c809aa284ed7db5e4dd8c/">八股学习</a></li><li><a href="/notion/3fa3db4f4b7c80c9a9c5dce5b58ea226/">Agent</a></li><li><a href="/notion/4283db4f4b7c80a4bc88cb09a43a9208/">Hello-Agent</a></li>
+    <li aria-current="page"><span>第七章 构建你的智能体框架</span></li>
+  </ol>
+</nav>
+
+<div class="article-layout">
+  <article class="article">
+    <header class="article-header">
+      <a class="back-link" href="/notes/">返回技术笔记</a>
+      <div class="post-meta">
+        <span>技术笔记</span>
+        <span class="meta-separator">/</span>
+        <time datetime="2026-12-14T12:59:00.000Z">2026.12.14</time>
+      </div>
+      <h1>第七章 构建你的智能体框架</h1>
+      <div class="tag-list"><a href="/search/?tag=AI%20Agent"># AI Agent</a><a href="/search/?tag=Hello-Agent"># Hello-Agent</a><a href="/search/?tag=%E5%A4%A7%E6%A8%A1%E5%9E%8B"># 大模型</a></div>
+      <p class="article-source">来源：Notion · 最近更新 <time datetime="2026-12-14T13:56:00.000Z">2026.12.14</time></p>
+      
+    </header>
+    <details class="reading-outline"><summary>本篇目录</summary><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E6%A1%86%E6%9E%B6%E6%95%B4%E4%BD%93%E6%9E%B6%E6%9E%84%E8%AE%BE%E8%AE%A1"><span class="toc-text">框架整体架构设计</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%BA%E4%BD%95%E9%9C%80%E8%A6%81%E8%87%AA%E5%BB%BA%E6%99%BA%E8%83%BD%E4%BD%93"><span class="toc-text">为何需要自建智能体</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#HelloAgents%E6%A1%86%E6%9E%B6%E7%9A%84%E8%AE%BE%E8%AE%A1%E7%90%86%E5%BF%B5"><span class="toc-text">HelloAgents框架的设计理念</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%9C%AC%E7%AB%A0%E5%AD%A6%E4%B9%A0%E7%9B%AE%E6%A0%87"><span class="toc-text">本章学习目标</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#HelloAgentsLLM%E6%89%A9%E5%B1%95"><span class="toc-text">HelloAgentsLLM扩展</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%8A%A0%E8%BD%BD-env-%E6%96%87%E4%BB%B6%E4%B8%AD%E7%9A%84%E7%8E%AF%E5%A2%83%E5%8F%98%E9%87%8F"><span class="toc-text">加载 .env 文件中的环境变量</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E2%80%94-%E5%AE%A2%E6%88%B7%E7%AB%AF%E4%BD%BF%E7%94%A8%E7%A4%BA%E4%BE%8B-%E2%80%94"><span class="toc-text">— 客户端使用示例 —</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%94%AF%E6%8C%81%E5%A4%9A%E6%8F%90%E4%BE%9B%E5%95%86"><span class="toc-text">支持多提供商</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%88%9B%E5%BB%BA%E8%87%AA%E5%AE%9A%E4%B9%89LLM%E7%B1%BB%E5%B9%B6%E7%BB%A7%E6%89%BF"><span class="toc-text">创建自定义LLM类并继承</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E9%87%8D%E5%86%99-init-%E6%96%B9%E6%B3%95%E4%BB%A5%E6%94%AF%E6%8C%81%E6%96%B0%E4%BE%9B%E5%BA%94%E5%95%86"><span class="toc-text">重写__init__方法以支持新供应商</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BD%BF%E7%94%A8%E8%87%AA%E5%AE%9A%E4%B9%89%E7%9A%84MyLLM%E7%B1%BB"><span class="toc-text">使用自定义的MyLLM类</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%9C%AC%E5%9C%B0%E6%A8%A1%E5%9E%8B%E8%B0%83%E7%94%A8"><span class="toc-text">本地模型调用</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#VLLM"><span class="toc-text">VLLM</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Ollama"><span class="toc-text">Ollama</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%8E%A5%E5%85%A5HelloAgentsLLM"><span class="toc-text">接入HelloAgentsLLM</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%87%AA%E5%8A%A8%E6%A3%80%E6%B5%8B%E6%9C%BA%E5%88%B6"><span class="toc-text">自动检测机制</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E6%A1%86%E6%9E%B6%E6%8E%A5%E5%8F%A3%E5%AE%9E%E7%8E%B0"><span class="toc-text">框架接口实现</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#Agent%E8%8C%83%E5%BC%8F%E7%9A%84%E6%A1%86%E6%9E%B6%E5%8C%96%E5%AE%9E%E7%8E%B0"><span class="toc-text">Agent范式的框架化实现</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%B7%A5%E5%85%B7%E7%B3%BB%E7%BB%9F"><span class="toc-text">工具系统</span></a></li></ol></details>
+    <div class="prose"><p>在前面的章节中，我们讲解了智能体的基础知识，并体验了主流框架带来的开发便利。从本章开始，我们将进入一个更具挑战也更有价值的阶段：<b>从零开始，逐步构建一个智能体框架——HelloAgents</b>。</p>
+<p>为确保学习过程的连贯性与可复现性，HelloAgents 将以版本迭代的方式推进开发。每一章都会在前一章的基础上增加新的功能模块，并将智能体相关的知识点进行串讲与实现。最终，我们将利用这个自建框架，来高效地实现本书后续章节中的高级应用案例。</p>
+<h1 id="框架整体架构设计"><a href="#框架整体架构设计" class="headerlink" title="框架整体架构设计"></a>框架整体架构设计</h1><h2 id="为何需要自建智能体"><a href="#为何需要自建智能体" class="headerlink" title="为何需要自建智能体"></a>为何需要自建智能体</h2><p>既然已经有了 LangGraph、AutoGen等成熟框架，为什么还要自己写一个框架？</p>
+<p>现成框架有各种坑、自己动手能练出真内功、真到落地和学习时也绕不开深度定制。</p>
+<p><b>1. 现成框架没想象中那么省心（外部痛点）</b></p>
+<ul>
+<li><b>套壳太厚，上手累</b>：很多框架为了追求大而全，抽象了一堆概念和配置（比如 LangChain），本来很简单的事反而绕一大圈。</li>
+<li><b>动不动就改版，维护累</b>：行业卷得太快，框架接口天天变，今天跑得顺的代码，升个版本可能就报红。</li>
+<li><b>像个黑盒，出事干着急</b>：底层逻辑包得太严实，看不懂内部怎么转的，想改改不动；遇到 Bug 只能去翻文档或蹲社区回复，社区慢半拍就卡死进度。</li>
+<li><b>依赖太重，容易打架</b>：装一个大框架会顺带拖进来一大堆第三方库，不仅体积臃肿，合进自己已有项目时还特别容易版本冲突。</li>
+</ul>
+<p><b>2. 自己造一遍轮子，才能从“调包侠”变成“构建者”（个人成长）</b></p>
+<ul>
+<li><b>真正吃透原理</b>：亲手把思考链路、工具调用、不同范式写一遍，才知道各种设计模式到底好在哪、坑在哪。</li>
+<li><b>拿到 100% 控制权</b>：每一行代码都是自己的，想怎么调优就怎么改，不用看第三方框架的脸色。</li>
+<li><b>练就软件工程硬实力</b>：从零搭框架的过程，逼着你去练模块化拆分、接口抽象、异常处理这些通用基本功，长远看非常值钱。</li>
+</ul>
+<p><b>3. 不管是业务落地还是学习，通用方案都很难“一刀切”（实际刚需）</b></p>
+<ul>
+<li><b>垂直行业要求挑剔</b>：比如医疗、金融、教育这些领域，都需要定制化的提示词、专用工具和安全规范，现成框架往往得大动干戈地二次开发。</li>
+<li><b>生产环境抠性能</b>：真要上线跑，响应延迟、内存占用、高并发都得精细微调，通用框架的“标准套餐”往往不够用。</li>
+<li><b>学习需要“透明玻璃房”</b>：对初学者而言，最怕看不见摸不着的黑盒，自建一个透明、可观测的小框架，每一步怎么运转都清清楚楚，学得才扎实。</li>
+</ul>
+<h2 id="HelloAgents框架的设计理念"><a href="#HelloAgents框架的设计理念" class="headerlink" title="HelloAgents框架的设计理念"></a>HelloAgents框架的设计理念</h2><p>不做花里胡哨的概念堆砌，用极简、标准、循序渐进的方式，把复杂的框架降维成“智能体 + 工具”的直观模型。</p>
+<p>很多成熟框架一上来就甩给你 Chain、Memory、Retriever 等十几个概念，新手很容易劝退；HelloAgents 为了兼顾“功能完整”和“新手友好”，定下了四条核心设计理念：</p>
+<p><b>1. 极简轻量，代码好读好排错</b></p>
+<ul>
+<li>核心代码按章节清晰拆分，保证有基础的开发者能在合理时间内把底层逻辑全看懂。</li>
+<li>依赖极度克制，除了 OpenAI 官方 SDK 和几个必要基础库，不引入任何重型包；遇到问题直接翻框架本身的代码就能定位，不用在复杂的依赖网里兜圈子。</li>
+</ul>
+<p><b>2. 直接拥抱行业标准，不另起炉灶</b></p>
+<ul>
+<li>既然 OpenAI 的 API 已经是全行业都在兼容的通用标准，框架干脆直接架在这套标准之上，不自己重新发明一套抽象接口。</li>
+<li>这样做非常务实：既省去了学习新概念模型的成本，以后你切换到其他框架或把代码合进别的项目时，底层调用逻辑也是完全相通的。</li>
+</ul>
+<p><b>3. 像升级打怪一样循序渐进</b></p>
+<ul>
+<li>每一章迭代出来的代码，都会存成一个可以通过 <code>pip</code> 下载的历史版本，你可以按自己的节奏一步步往上加功能，不会出现概念跳跃或理解断层。</li>
+<li>第七章本身就是承上启下的枢纽：既收束完善了前六章的知识，又为后面所有高阶专题打好了底座。</li>
+</ul>
+<p><b>4. 核心架构一刀切简化：“万物皆为工具”</b></p>
+<ul>
+<li>这是 HelloAgents 最精妙的设计——<b>除了核心的 </b><b><code>Agent</code></b><b> 类，其余一切皆为 </b><b><code>Tools</code></b>。</li>
+<li>在别的框架里需要单独学半天的 Memory（记忆）、RAG（检索）、RL（强化学习）、MCP（通信协议）等模块，在这里全部统一抽象成一种“工具”。砍掉多余的抽象层，让所有操作都回归到最直观的一条主线：<b>智能体调用工具</b>。</li>
+</ul>
+<h2 id="本章学习目标"><a href="#本章学习目标" class="headerlink" title="本章学习目标"></a>本章学习目标</h2><p>核心学习内容</p>
+<figure class="highlight txt"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br></pre></td><td class="code"><pre><span class="line">hello-agents/</span><br><span class="line">├── hello_agents/</span><br><span class="line">│   │</span><br><span class="line">│   ├── core/                     # 核心框架层</span><br><span class="line">│   │   ├── agent.py              # Agent基类</span><br><span class="line">│   │   ├── llm.py                # HelloAgentsLLM统一接口</span><br><span class="line">│   │   ├── message.py            # 消息系统</span><br><span class="line">│   │   ├── config.py             # 配置管理</span><br><span class="line">│   │   └── exceptions.py         # 异常体系</span><br><span class="line">│   │</span><br><span class="line">│   ├── agents/                   # Agent实现层</span><br><span class="line">│   │   ├── simple_agent.py       # SimpleAgent实现</span><br><span class="line">│   │   ├── react_agent.py        # ReActAgent实现</span><br><span class="line">│   │   ├── reflection_agent.py   # ReflectionAgent实现</span><br><span class="line">│   │   └── plan_solve_agent.py   # PlanAndSolveAgent实现</span><br><span class="line">│   │</span><br><span class="line">│   ├── tools/                    # 工具系统层</span><br><span class="line">│   │   ├── base.py               # 工具基类</span><br><span class="line">│   │   ├── registry.py           # 工具注册机制</span><br><span class="line">│   │   ├── chain.py              # 工具链管理系统</span><br><span class="line">│   │   ├── async_executor.py     # 异步工具执行器</span><br><span class="line">│   │   └── builtin/              # 内置工具集</span><br><span class="line">│   │       ├── calculator.py     # 计算工具</span><br><span class="line">│   │       └── search.py         # 搜索工具</span><br><span class="line">└──</span><br></pre></td></tr></table></figure>
+
+<h1 id="HelloAgentsLLM扩展"><a href="#HelloAgentsLLM扩展" class="headerlink" title="HelloAgentsLLM扩展"></a>HelloAgentsLLM扩展</h1><blockquote class="notion-callout"><span>💡</span><p><b>安装依赖库：</b>安装 <code>openai</code> 库用于与大语言模型交互，以及 <code>python-dotenv</code> 库用于安全地管理我们的 API 密钥。</p>
+<pre><code class="language-bash">pip install openai python-dotenv
+</code></pre>
+<p><b>配置API密钥：</b></p>
+<p>为了让我们的代码更通用，我们将模型服务的相关信息（模型ID、API密钥、服务地址）统一配置在环境变量中。</p>
+<ol>
+<li>在你的项目根目录下，创建一个名为 <code>.env</code> 的文件。</li>
+<li>在该文件中，添加以下内容。可以根据自己的需要，将其指向 OpenAI 官方服务，或任何兼容 OpenAI 接口的本地/第三方服务。</li>
+</ol>
+<pre><code class="language-bash"># .env file
+LLM_API_KEY=&quot;YOUR-API-KEY&quot;
+LLM_MODEL_ID=&quot;YOUR-MODEL&quot;
+LLM_BASE_URL=&quot;YOUR-URL&quot;
+</code></pre>
+<p><b>封装基础LLM调用函数：</b>为了让代码结构更清晰、更易于复用，我们来定义一个专属的LLM客户端类。这个类将封装所有与模型服务交互的细节，让我们的主逻辑可以更专注于智能体的构建。</p>
+<pre><code class="language-bash">import os
+from openai import OpenAI
+from dotenv import load_dotenv
+from typing import List, Dict
+
+<h1 id="加载-env-文件中的环境变量"><a href="#加载-env-文件中的环境变量" class="headerlink" title="加载 .env 文件中的环境变量"></a>加载 .env 文件中的环境变量</h1><p>load_dotenv()</p>
+<p>class HelloAgentsLLM:<br>    &quot;&quot;&quot;<br>    为本书 &quot;Hello Agents&quot; 定制的LLM客户端。<br>    它用于调用任何兼容OpenAI接口的服务，并默认使用流式响应。<br>    &quot;&quot;&quot;<br>    def <strong>init</strong>(self, model: str &#x3D; None, apiKey: str &#x3D; None, baseUrl: str &#x3D; None, timeout: int &#x3D; None):<br>        &quot;&quot;&quot;<br>        初始化客户端。优先使用传入参数，如果未提供，则从环境变量加载。<br>        &quot;&quot;&quot;<br>        self.model &#x3D; model or os.getenv(&quot;LLM_MODEL_ID&quot;)<br>        apiKey &#x3D; apiKey or os.getenv(&quot;LLM_API_KEY&quot;)<br>        baseUrl &#x3D; baseUrl or os.getenv(&quot;LLM_BASE_URL&quot;)<br>        timeout &#x3D; timeout or int(os.getenv(&quot;LLM_TIMEOUT&quot;, 60))</p>
+<pre><code>    if not all([self.model, apiKey, baseUrl]):
+        raise ValueError(&amp;quot;模型ID、API密钥和服务地址必须被提供或在.env文件中定义。&amp;quot;)
+
+    self.client = OpenAI(api_key=apiKey, base_url=baseUrl, timeout=timeout)
+
+def think(self, messages: List[Dict[str, str]], temperature: float = 0) -&amp;gt; str:
+    &amp;quot;&amp;quot;&amp;quot;
+    调用大语言模型进行思考，并返回其响应。
+    &amp;quot;&amp;quot;&amp;quot;
+    print(f&amp;quot;🧠 正在调用 {self.model} 模型...&amp;quot;)
+    try:
+        response = self.client.chat.completions.create(
+            model=self.model,
+            messages=messages,
+            temperature=temperature,
+            stream=True,
+        )
+        
+        # 处理流式响应
+        print(&amp;quot;✅ 大语言模型响应成功:&amp;quot;)
+        collected_content = []
+        for chunk in response:
+            if not chunk.choices:
+                continue
+            content = chunk.choices[0].delta.content or &amp;quot;&amp;quot;
+            print(content, end=&amp;quot;&amp;quot;, flush=True)
+            collected_content.append(content)
+        print()  # 在流式输出结束后换行
+        return &amp;quot;&amp;quot;.join(collected_content)
+
+    except Exception as e:
+        print(f&amp;quot;❌ 调用LLM API时发生错误: {e}&amp;quot;)
+        return None
+</code></pre>
+<h1 id="—-客户端使用示例-—"><a href="#—-客户端使用示例-—" class="headerlink" title="— 客户端使用示例 —"></a>— 客户端使用示例 —</h1><p>if <strong>name</strong> &#x3D;&#x3D; &#39;<strong>main</strong>&#39;:<br>    try:<br>        llmClient &#x3D; HelloAgentsLLM()</p>
+<pre><code>    exampleMessages = [
+        {&amp;quot;role&amp;quot;: &amp;quot;system&amp;quot;, &amp;quot;content&amp;quot;: &amp;quot;You are a helpful assistant that writes Python code.&amp;quot;},
+        {&amp;quot;role&amp;quot;: &amp;quot;user&amp;quot;, &amp;quot;content&amp;quot;: &amp;quot;写一个快速排序算法&amp;quot;}
+    ]
+    
+    print(&amp;quot;--- 调用LLM ---&amp;quot;)
+    responseText = llmClient.think(exampleMessages)
+    if responseText:
+        print(&amp;quot;\n\n--- 完整模型响应 ---&amp;quot;)
+        print(responseText)
+
+except ValueError as e:
+    print(e)
+</code></pre>
+<p>&gt;&gt;&gt;<br>— 调用LLM —<br>🧠 正在调用 xxxxxx 模型…<br>✅ 大语言模型响应成功:<br>快速排序是一种非常高效的排序算法…<br></code></pre></p>
+</blockquote>
+
+<p>本节内容将在第 4.1.3 节创建的 <code>HelloAgentsLLM</code> 基础上进行迭代升级。我们将把第四章那个只能“手动填参数”的基础版 <code>HelloAgentsLLM</code>，升级成一个“插上就能用的自动挡万能适配器”。本次升级主要围绕以下三个目标展开：</p>
+<ol>
+<li><b>多提供商支持</b>：实现对 OpenAI、ModelScope、智谱 AI 等多种主流 LLM 服务商的无缝切换，避免框架与特定供应商绑定。</li>
+<li><b>本地模型集成</b>：引入 VLLM 和 Ollama 这两种高性能本地部署方案，作为对第 3.2.3 节中 Hugging Face Transformers 方案的生产级补充，满足数据隐私和成本控制的需求。</li>
+<li><b>自动检测机制</b>：建立一套自动识别机制，使框架能根据环境信息智能推断所使用的 LLM 服务类型，简化用户的配置过程。</li>
+</ol>
+<h2 id="支持多提供商"><a href="#支持多提供商" class="headerlink" title="支持多提供商"></a>支持多提供商</h2><p>我们之前定义的 <code>HelloAgentsLLM</code> 类，已经能够通过 <code>api_key</code> 和 <code>base_url</code> 这两个核心参数，连接任何兼容 OpenAI 接口的服务。但在实际应用中，不同的服务商在环境变量命名、默认 API 地址和推荐模型等方面都存在差异。如果每次切换服务商都需要用户手动查询并修改代码，会极大影响开发效率。为了解决这一问题，我们引入 <code>provider</code>。其改进思路是：让 <code>HelloAgentsLLM</code> 在内部处理不同服务商的配置细节，从而为用户提供一个统一、简洁的调用体验。</p>
+<p>下面，我们将演示如何通过继承 <code>HelloAgentsLLM</code>，来增加对 ModelScope 平台的支持。</p>
+<h3 id="创建自定义LLM类并继承"><a href="#创建自定义LLM类并继承" class="headerlink" title="创建自定义LLM类并继承"></a><b>创建自定义LLM类并继承</b></h3><p>假设我们的项目目录中有一个 <code>my_llm.py</code> 文件。我们首先从 <code>hello_agents</code> 库中导入 <code>HelloAgentsLLM</code> 基类，然后创建一个名为 <code>MyLLM</code> 的新类继承它。</p>
+<figure class="highlight py"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># my_llm.py</span></span><br><span class="line"><span class="keyword">import</span> os</span><br><span class="line"><span class="keyword">from</span> typing <span class="keyword">import</span> <span class="type">Optional</span></span><br><span class="line"><span class="keyword">from</span> openai <span class="keyword">import</span> OpenAI</span><br><span class="line"><span class="keyword">from</span> hello_agents <span class="keyword">import</span> HelloAgentsLLM</span><br><span class="line"></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">MyLLM</span>(<span class="title class_ inherited__">HelloAgentsLLM</span>):</span><br><span class="line">    <span class="string">&quot;&quot;&quot;</span></span><br><span class="line"><span class="string">    一个自定义的LLM客户端，通过继承增加了对ModelScope的支持。</span></span><br><span class="line"><span class="string">    &quot;&quot;&quot;</span></span><br><span class="line">    <span class="keyword">pass</span> <span class="comment"># 暂时留空</span></span><br></pre></td></tr></table></figure>
+
+<h3 id="重写-init-方法以支持新供应商"><a href="#重写-init-方法以支持新供应商" class="headerlink" title="重写__init__方法以支持新供应商"></a><b>重写__init__方法以支持新供应商</b></h3><p>接下来，我们在 <code>MyLLM</code> 类中重写 <code><strong>init</strong></code> 方法。我们的目标是：当用户传入 <code>provider=&quot;modelscope&quot;</code> 时，执行我们自定义的逻辑；否则，就调用父类 <code>HelloAgentsLLM</code> 的原始逻辑，使其能够继续支持 OpenAI 等其他内置的供应商。</p>
+<figure class="highlight py"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">class</span> <span class="title class_">MyLLM</span>(<span class="title class_ inherited__">HelloAgentsLLM</span>):</span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">__init__</span>(<span class="params"></span></span><br><span class="line"><span class="params">        self,</span></span><br><span class="line"><span class="params">        model: <span class="type">Optional</span>[<span class="built_in">str</span>] = <span class="literal">None</span>,</span></span><br><span class="line"><span class="params">        api_key: <span class="type">Optional</span>[<span class="built_in">str</span>] = <span class="literal">None</span>,</span></span><br><span class="line"><span class="params">        base_url: <span class="type">Optional</span>[<span class="built_in">str</span>] = <span class="literal">None</span>,</span></span><br><span class="line"><span class="params">        provider: <span class="type">Optional</span>[<span class="built_in">str</span>] = <span class="string">&quot;auto&quot;</span>,</span></span><br><span class="line"><span class="params">        **kwargs</span></span><br><span class="line"><span class="params">    </span>):</span><br><span class="line">        <span class="comment"># 检查provider是否为我们想处理的&#x27;modelscope&#x27;</span></span><br><span class="line">        <span class="keyword">if</span> provider == <span class="string">&quot;modelscope&quot;</span>:</span><br><span class="line">            <span class="built_in">print</span>(<span class="string">&quot;正在使用自定义的 ModelScope Provider&quot;</span>)</span><br><span class="line">            <span class="variable language_">self</span>.provider = <span class="string">&quot;modelscope&quot;</span></span><br><span class="line">            </span><br><span class="line">            <span class="comment"># 解析 ModelScope 的凭证</span></span><br><span class="line">            <span class="variable language_">self</span>.api_key = api_key <span class="keyword">or</span> os.getenv(<span class="string">&quot;MODELSCOPE_API_KEY&quot;</span>)</span><br><span class="line">            <span class="variable language_">self</span>.base_url = base_url <span class="keyword">or</span> <span class="string">&quot;https://api-inference.modelscope.cn/v1/&quot;</span></span><br><span class="line">            </span><br><span class="line">            <span class="comment"># 验证凭证是否存在</span></span><br><span class="line">            <span class="keyword">if</span> <span class="keyword">not</span> <span class="variable language_">self</span>.api_key:</span><br><span class="line">                <span class="keyword">raise</span> ValueError(<span class="string">&quot;ModelScope API key not found. Please set MODELSCOPE_API_KEY environment variable.&quot;</span>)</span><br><span class="line"></span><br><span class="line">            <span class="comment"># 设置默认模型和其他参数</span></span><br><span class="line">            <span class="variable language_">self</span>.model = model <span class="keyword">or</span> os.getenv(<span class="string">&quot;LLM_MODEL_ID&quot;</span>) <span class="keyword">or</span> <span class="string">&quot;Qwen/Qwen2.5-VL-72B-Instruct&quot;</span></span><br><span class="line">            <span class="variable language_">self</span>.temperature = kwargs.get(<span class="string">&#x27;temperature&#x27;</span>, <span class="number">0.7</span>)</span><br><span class="line">            <span class="variable language_">self</span>.max_tokens = kwargs.get(<span class="string">&#x27;max_tokens&#x27;</span>)</span><br><span class="line">            <span class="variable language_">self</span>.timeout = kwargs.get(<span class="string">&#x27;timeout&#x27;</span>, <span class="number">60</span>)</span><br><span class="line">            </span><br><span class="line">            <span class="comment"># 使用获取的参数创建OpenAI客户端实例</span></span><br><span class="line">            <span class="variable language_">self</span>._client = OpenAI(api_key=<span class="variable language_">self</span>.api_key, base_url=<span class="variable language_">self</span>.base_url, timeout=<span class="variable language_">self</span>.timeout)</span><br><span class="line"></span><br><span class="line">        <span class="keyword">else</span>:</span><br><span class="line">            <span class="comment"># 如果不是 modelscope, 则完全使用父类的原始逻辑来处理</span></span><br><span class="line">            <span class="built_in">super</span>().__init__(model=model, api_key=api_key, base_url=base_url, provider=provider, **kwargs)</span><br></pre></td></tr></table></figure>
+
+<p>这段代码展示了“重写”的思想：我们拦截了 <code>provider=&quot;modelscope&quot;</code> 的情况并进行了特殊处理，对于其他所有情况，则通过 <code>super().<strong>init</strong>(...)</code> 交还给父类，保留了原有框架的全部功能。</p>
+<h3 id="使用自定义的MyLLM类"><a href="#使用自定义的MyLLM类" class="headerlink" title="使用自定义的MyLLM类"></a><b>使用自定义的MyLLM类</b></h3><p>现在，我们可以在项目的业务逻辑中，像使用原生 <code>HelloAgentsLLM</code> 一样使用我们自己的 <code>MyLLM</code> 类。</p>
+<p>首先，在 <code>.env</code> 文件中配置 ModelScope 的 API 密钥：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># .env file</span></span><br><span class="line">MODELSCOPE_API_KEY=<span class="string">&quot;your-modelscope-api-key&quot;</span></span><br></pre></td></tr></table></figure>
+
+<p>然后，在主程序中导入并使用 <code>MyLLM</code>：</p>
+<figure class="highlight py"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># my_main.py</span></span><br><span class="line"><span class="keyword">from</span> dotenv <span class="keyword">import</span> load_dotenv</span><br><span class="line"><span class="keyword">from</span> my_llm <span class="keyword">import</span> MyLLM <span class="comment"># 注意:这里导入我们自己的类</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 加载环境变量</span></span><br><span class="line">load_dotenv()</span><br><span class="line"></span><br><span class="line"><span class="comment"># 实例化我们重写的客户端，并指定provider</span></span><br><span class="line">llm = MyLLM(provider=<span class="string">&quot;modelscope&quot;</span>) </span><br><span class="line"></span><br><span class="line"><span class="comment"># 准备消息</span></span><br><span class="line">messages = [&#123;<span class="string">&quot;role&quot;</span>: <span class="string">&quot;user&quot;</span>, <span class="string">&quot;content&quot;</span>: <span class="string">&quot;你好，请介绍一下你自己。&quot;</span>&#125;]</span><br><span class="line"></span><br><span class="line"><span class="comment"># 发起调用，think等方法都已从父类继承，无需重写</span></span><br><span class="line">response_stream = llm.think(messages)</span><br><span class="line"></span><br><span class="line"><span class="comment"># 打印响应</span></span><br><span class="line"><span class="built_in">print</span>(<span class="string">&quot;ModelScope Response:&quot;</span>)</span><br><span class="line"><span class="keyword">for</span> chunk <span class="keyword">in</span> response_stream:</span><br><span class="line">    <span class="comment"># chunk在my_llm库中已经打印过一遍，这里只需要pass即可</span></span><br><span class="line">    <span class="comment"># print(chunk, end=&quot;&quot;, flush=True)</span></span><br><span class="line">    <span class="keyword">pass</span></span><br></pre></td></tr></table></figure>
+
+<p>通过以上步骤，我们就在不修改 <code>hello-agents</code> 库源码的前提下，成功为其扩展了新的功能。这种方法不仅保证了代码的整洁和可维护性，也使得未来升级 <code>hello-agents</code> 库时，我们的定制化功能不会丢失。</p>
+<h2 id="本地模型调用"><a href="#本地模型调用" class="headerlink" title="本地模型调用"></a>本地模型调用</h2><p>为了在本地实现高性能、生产级的模型推理服务，社区涌现出了 VLLM 和 Ollama 等优秀工具。它们通过连续批处理、PagedAttention 等技术，显著提升了模型的吞吐量和运行效率，并将模型封装为兼容 OpenAI 标准的 API 服务。这意味着，我们可以将它们无缝地集成到 <code>HelloAgentsLLM</code> 中。</p>
+<h3 id="VLLM"><a href="#VLLM" class="headerlink" title="VLLM"></a>VLLM</h3><p>VLLM 是一个为 LLM 推理设计的高性能 Python 库。它通过 PagedAttention 等先进技术，可以实现比标准 Transformers 实现高出数倍的吞吐量。下面是在本地部署一个 VLLM 服务的完整步骤：</p>
+<p>首先，需要根据你的硬件环境（特别是 CUDA 版本）安装 VLLM。</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">pip install vllm</span><br></pre></td></tr></table></figure>
+
+<p>安装完成后，使用以下命令即可启动一个兼容 OpenAI 的 API 服务。VLLM 会自动从 Hugging Face Hub 下载指定的模型权重（如果本地不存在）。我们依然以 Qwen1.5-0.5B-Chat 模型为例：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 启动 VLLM 服务，并加载 Qwen1.5-0.5B-Chat 模型</span></span><br><span class="line">python -m vllm.entrypoints.openai.api_server \</span><br><span class="line">    --model Qwen/Qwen1.5-0.5B-Chat \</span><br><span class="line">    --host 0.0.0.0 \</span><br><span class="line">    --port 8000</span><br></pre></td></tr></table></figure>
+
+<p>服务启动后，便会在 <code><a target="_blank" rel="noopener" href="http://localhost:8000/v1">http://localhost:8000/v1</a></code> 地址上提供与 OpenAI 兼容的 API。</p>
+<h3 id="Ollama"><a href="#Ollama" class="headerlink" title="Ollama"></a>Ollama</h3><p>Ollama 进一步简化了本地模型的管理和部署，它将模型下载、配置和服务启动等步骤封装到了一条命令中，非常适合快速上手。</p>
+<p>安装后，打开终端，执行以下命令即可下载并运行一个模型（以 Llama 3 为例）。Ollama 会自动处理模型的下载、服务封装和硬件加速配置。</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 首次运行会自动下载模型，之后会直接启动服务</span></span><br><span class="line">ollama run llama3</span><br></pre></td></tr></table></figure>
+
+<p>当你在终端看到模型的交互提示时，即表示服务已经成功在后台启动。Ollama 默认会在 <code><a target="_blank" rel="noopener" href="http://localhost:11434/v1">http://localhost:11434/v1</a></code> 地址上暴露 OpenAI 兼容的 API 接口。</p>
+<h3 id="接入HelloAgentsLLM"><a href="#接入HelloAgentsLLM" class="headerlink" title="接入HelloAgentsLLM"></a>接入HelloAgentsLLM</h3><p>由于 VLLM 和 Ollama 都遵循了行业标准 API，将它们接入 <code>HelloAgentsLLM</code> 的过程非常简单。我们只需在实例化客户端时，将它们视为一个新的 <code>provider</code> 即可。</p>
+<p>例如，连接本地运行的 <b>VLLM</b> 服务：</p>
+<figure class="highlight py"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line">llm_client = HelloAgentsLLM(</span><br><span class="line">    provider=<span class="string">&quot;vllm&quot;</span>,</span><br><span class="line">    model=<span class="string">&quot;Qwen/Qwen1.5-0.5B-Chat&quot;</span>, <span class="comment"># 需与服务启动时指定的模型一致</span></span><br><span class="line">    base_url=<span class="string">&quot;http://localhost:8000/v1&quot;</span>,</span><br><span class="line">    api_key=<span class="string">&quot;vllm&quot;</span> <span class="comment"># 本地服务通常不需要真实API Key，可填任意非空字符串</span></span><br><span class="line">)</span><br><span class="line"></span><br><span class="line"><span class="comment"># 或者，通过设置环境变量并让客户端自动检测，实现代码的零修改：</span></span><br><span class="line"><span class="comment"># 在 .env 文件中设置</span></span><br><span class="line">LLM_BASE_URL=<span class="string">&quot;http://localhost:8000/v1&quot;</span></span><br><span class="line">LLM_API_KEY=<span class="string">&quot;vllm&quot;</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># Python 代码中直接实例化即可</span></span><br><span class="line">llm_client = HelloAgentsLLM() <span class="comment"># 将自动检测为 vllm</span></span><br></pre></td></tr></table></figure>
+
+<p>同理，连接本地的 <b>Ollama</b> 服务也一样简单：</p>
+<figure class="highlight py"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">llm_client = HelloAgentsLLM(</span><br><span class="line">    provider=<span class="string">&quot;ollama&quot;</span>,</span><br><span class="line">    model=<span class="string">&quot;llama3&quot;</span>, <span class="comment"># 需与 `ollama run` 指定的模型一致</span></span><br><span class="line">    base_url=<span class="string">&quot;http://localhost:11434/v1&quot;</span>,</span><br><span class="line">    api_key=<span class="string">&quot;ollama&quot;</span> <span class="comment"># 本地服务同样不需要真实 Key</span></span><br><span class="line">)</span><br></pre></td></tr></table></figure>
+
+<p>通过这种统一的设计，我们的智能体核心代码无需任何修改，就可以在云端 API 和本地模型之间自由切换。这为后续应用的开发、部署、成本控制以及保护数据隐私提供了极大的灵活性。</p>
+<h2 id="自动检测机制"><a href="#自动检测机制" class="headerlink" title="自动检测机制"></a>自动检测机制</h2><h1 id="框架接口实现"><a href="#框架接口实现" class="headerlink" title="框架接口实现"></a>框架接口实现</h1><h1 id="Agent范式的框架化实现"><a href="#Agent范式的框架化实现" class="headerlink" title="Agent范式的框架化实现"></a>Agent范式的框架化实现</h1><h1 id="工具系统"><a href="#工具系统" class="headerlink" title="工具系统"></a>工具系统</h1></div>
+    <footer class="article-footer"><a href="/archives/">继续阅读</a></footer>
+  </article>
+  <aside class="article-toc" aria-label="文章目录"><h2>文章目录</h2><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E6%A1%86%E6%9E%B6%E6%95%B4%E4%BD%93%E6%9E%B6%E6%9E%84%E8%AE%BE%E8%AE%A1"><span class="toc-text">框架整体架构设计</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%BA%E4%BD%95%E9%9C%80%E8%A6%81%E8%87%AA%E5%BB%BA%E6%99%BA%E8%83%BD%E4%BD%93"><span class="toc-text">为何需要自建智能体</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#HelloAgents%E6%A1%86%E6%9E%B6%E7%9A%84%E8%AE%BE%E8%AE%A1%E7%90%86%E5%BF%B5"><span class="toc-text">HelloAgents框架的设计理念</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%9C%AC%E7%AB%A0%E5%AD%A6%E4%B9%A0%E7%9B%AE%E6%A0%87"><span class="toc-text">本章学习目标</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#HelloAgentsLLM%E6%89%A9%E5%B1%95"><span class="toc-text">HelloAgentsLLM扩展</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%8A%A0%E8%BD%BD-env-%E6%96%87%E4%BB%B6%E4%B8%AD%E7%9A%84%E7%8E%AF%E5%A2%83%E5%8F%98%E9%87%8F"><span class="toc-text">加载 .env 文件中的环境变量</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E2%80%94-%E5%AE%A2%E6%88%B7%E7%AB%AF%E4%BD%BF%E7%94%A8%E7%A4%BA%E4%BE%8B-%E2%80%94"><span class="toc-text">— 客户端使用示例 —</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%94%AF%E6%8C%81%E5%A4%9A%E6%8F%90%E4%BE%9B%E5%95%86"><span class="toc-text">支持多提供商</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%88%9B%E5%BB%BA%E8%87%AA%E5%AE%9A%E4%B9%89LLM%E7%B1%BB%E5%B9%B6%E7%BB%A7%E6%89%BF"><span class="toc-text">创建自定义LLM类并继承</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E9%87%8D%E5%86%99-init-%E6%96%B9%E6%B3%95%E4%BB%A5%E6%94%AF%E6%8C%81%E6%96%B0%E4%BE%9B%E5%BA%94%E5%95%86"><span class="toc-text">重写__init__方法以支持新供应商</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BD%BF%E7%94%A8%E8%87%AA%E5%AE%9A%E4%B9%89%E7%9A%84MyLLM%E7%B1%BB"><span class="toc-text">使用自定义的MyLLM类</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%9C%AC%E5%9C%B0%E6%A8%A1%E5%9E%8B%E8%B0%83%E7%94%A8"><span class="toc-text">本地模型调用</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#VLLM"><span class="toc-text">VLLM</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Ollama"><span class="toc-text">Ollama</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%8E%A5%E5%85%A5HelloAgentsLLM"><span class="toc-text">接入HelloAgentsLLM</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%87%AA%E5%8A%A8%E6%A3%80%E6%B5%8B%E6%9C%BA%E5%88%B6"><span class="toc-text">自动检测机制</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E6%A1%86%E6%9E%B6%E6%8E%A5%E5%8F%A3%E5%AE%9E%E7%8E%B0"><span class="toc-text">框架接口实现</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#Agent%E8%8C%83%E5%BC%8F%E7%9A%84%E6%A1%86%E6%9E%B6%E5%8C%96%E5%AE%9E%E7%8E%B0"><span class="toc-text">Agent范式的框架化实现</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E5%B7%A5%E5%85%B7%E7%B3%BB%E7%BB%9F"><span class="toc-text">工具系统</span></a></li></ol></aside>
+</div>
+  </div>
+</div>
+</main>
+  <footer class="site-footer"><div><a class="footer-brand" href="/">Ella的闯关记录</a></div><div><a href="/timeline/">学习动态</a><a href="/archives/">文章归档</a><span>© 2026 Ella</span></div></footer>
+</body>
+</html>
