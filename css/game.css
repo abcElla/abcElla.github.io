@@ -48,10 +48,11 @@
 .game-overlay { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
 .game-intro { position: absolute; left: clamp(32px, 8vw, 152px); top: clamp(96px, 16%, 168px); max-width: 560px; pointer-events: auto; }
 .game-intro h1 {
-  font-size: clamp(40px, 4.2vw, 70px);
+  font-size: clamp(32px, 3.8vw, 62px);
   line-height: 1.24;
   font-weight: 800;
-  letter-spacing: -.03em;
+  letter-spacing: -.02em;
+  white-space: nowrap;
   margin-bottom: 18px;
   color: #6b354c;
   text-shadow: 3px 3px 0 #f6d5e2, 5px 5px 0 rgba(110, 63, 83, .12);
