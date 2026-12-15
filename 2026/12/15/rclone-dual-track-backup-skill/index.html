@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff8fa">
+  <meta name="description" content="为解决服务器硬盘空间不足、避免服务器宕机导致代码与实验数据丢失，封装了一套基于 rclone + Google Drive 的双轨增量实时监控与定时备份 Agent Skill。">
+  <title>Rclone 双轨增量云端自动备份 Skill：服务器防丢与空间释放实践 · Ella的闯关记录</title>
+  <link rel="icon" href="/images/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/ella-ui.css">
+  
+  <link rel="stylesheet" href="/css/pink.css">
+  
+  
+  
+  <script defer src="/assets/ella-ui.js"></script>
+  <script defer src="/js/main.js"></script>
+  <script defer src="/assets/knowledge.js"></script>
+  <script defer src="/assets/mermaid/mermaid.min.js"></script><script defer src="/assets/mermaid-init.js"></script>
+<meta name="generator" content="Hexo 8.1.2"></head>
+<body class="is-reading-page">
+  <a class="skip-link" href="#main">跳转到内容</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/" aria-label="Ella的闯关记录，首页"><span class="brand-px-icon" aria-hidden="true"><svg class="px-icon px-mini-svg" viewBox="0 0 18 18" aria-hidden="true"><rect x="2" y="5" width="14" height="9" fill="#fde0eb" stroke="#6e3f53" stroke-width="1.4"/><rect x="5" y="7" width="2" height="5" fill="#6e3f53"/><rect x="3.5" y="8.5" width="5" height="2" fill="#6e3f53"/><rect x="11" y="8" width="2" height="2" fill="#d64d78"/><rect x="13" y="10" width="2" height="2" fill="#a13d61"/></svg></span><span>Ella<span class="brand-period">.</span></span></a>
+      <button class="menu-toggle" type="button" aria-label="展开导航" aria-expanded="false" aria-controls="navigation"><span></span><span></span><span></span></button>
+      <nav class="navigation" id="navigation" aria-label="主导航">
+        
+        <a href="/">首页</a>
+        <a href="/records/" class="active" aria-current="page">闯关记录</a>
+        <a href="/timeline/">学习动态</a>
+        <a href="/about/">关于我</a>
+      </nav>
+      <div class="header-tools"><a class="search-link" href="/search/" aria-label="搜索笔记和项目"><svg class="px-icon px-header-svg" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="4" y="2" width="5" height="2"/><rect x="2" y="4" width="2" height="5"/><rect x="9" y="4" width="2" height="5"/><rect x="4" y="9" width="5" height="2"/><rect x="10" y="10" width="2" height="2"/><rect x="12" y="12" width="2" height="2"/></svg><span>搜索</span></a><a class="github-link" href="https://github.com/abcElla" target="_blank" rel="noopener noreferrer" aria-label="Ella 的 GitHub"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4 1-4-2-6-2m12 5v-4a3.5 3.5 0 0 0-1-3c3-.3 6-1.5 6-6a5 5 0 0 0-1.4-3.5A4.5 4.5 0 0 0 18.5 2S17.3 1.7 15 3.4a12 12 0 0 0-6 0C6.7 1.7 5.5 2 5.5 2a4.5 4.5 0 0 0-.1 3.5A5 5 0 0 0 4 9c0 4.5 3 5.7 6 6a3.5 3.5 0 0 0-1 3v4"/></svg><span>GitHub</span></a></div>
+    </div>
+  </header>
+  <main id="main" class="site-main">
+<div class="records-shell records-shell--article">
+  
+<aside class="records-sidebar" aria-label="随记目录">
+  <details class="records-sidebar-box" open>
+    <summary class="records-sidebar-toggle">随记目录</summary>
+    <nav class="records-sidebar-nav" aria-label="随记导航">
+      <a class="sidebar-back" href="/records/">← 返回闯关记录</a>
+      <a class="sidebar-module-title" href="/journal/">
+        <span>随记</span>
+        <span class="sidebar-count">3</span>
+      </a>
+      <ul class="sidebar-list sidebar-list--root">
+        
+          
+          
+          <li class="sidebar-item"><a class="sidebar-link is-active" href="/2026/12/15/rclone-dual-track-backup-skill/" aria-current="page">Rclone 双轨增量云端自动备份 Skill：服务器防丢与空间释放实践</a></li>
+          
+          <li class="sidebar-item"><a class="sidebar-link" href="/notes/3863a60a-5bb1-4f9a-a691-75273ca2eb4d/">研迹核心算法机制总结</a></li>
+          
+          <li class="sidebar-item"><a class="sidebar-link" href="/2026/11/25/personal-blog/">Hexo + GitHub Pages：个人博客搭建与实践</a></li>
+          
+        
+      </ul>
+    </nav>
+  </details>
+</aside>
+
+
+  <div class="records-main">
+
+<div class="article-layout">
+  <article class="article">
+    <header class="article-header">
+      <a class="back-link" href="/journal/">返回随记</a>
+      <div class="post-meta">
+        <span>随记</span>
+        <span class="meta-separator">/</span>
+        <time datetime="2026-12-15T06:55:00.000Z">2026.12.15</time>
+      </div>
+      <h1>Rclone 双轨增量云端自动备份 Skill：服务器防丢与空间释放实践</h1>
+      <div class="tag-list"><a href="/search/?tag=Rclone"># Rclone</a><a href="/search/?tag=Google%20Drive"># Google Drive</a><a href="/search/?tag=Agent%20Skill"># Agent Skill</a><a href="/search/?tag=%E6%9C%8D%E5%8A%A1%E5%99%A8%E8%BF%90%E7%BB%B4"># 服务器运维</a><a href="/search/?tag=%E5%B7%A5%E5%85%B7%E5%88%86%E4%BA%AB"># 工具分享</a><a href="/search/?tag=AI%20Agent"># AI Agent</a></div>
+      
+      
+      <div class="project-actions">
+        <span data-ui-button="primary"><a class="button button-primary" href="https://github.com/abcElla/rclone-dual-track-backup-skill" target="_blank" rel="noopener noreferrer">源码仓库</a></span>
+        
+      </div>
+      
+    </header>
+    <details class="reading-outline"><summary>本篇目录</summary><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%81%B5%E6%84%9F%E6%9D%A5%E6%BA%90"><span class="toc-text">灵感来源</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E8%A6%81%E5%81%9A%E3%80%8C%E5%8F%8C%E8%BD%A8%E3%80%8D%E5%A4%87%E4%BB%BD%EF%BC%9F"><span class="toc-text">为什么要做「双轨」备份？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%9E%B6%E6%9E%84%E6%A6%82%E8%A7%88"><span class="toc-text">架构概览</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%A0%B8%E5%BF%83%E7%89%B9%E6%80%A7"><span class="toc-text">核心特性</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%A1%B9%E7%9B%AE%E7%BB%93%E6%9E%84"><span class="toc-text">项目结构</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%BF%AB%E9%80%9F%E4%BD%BF%E7%94%A8"><span class="toc-text">快速使用</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%96%B9%E5%BC%8F%E4%B8%80%EF%BC%9A%E4%BD%9C%E4%B8%BA-Agent-Skill-%E5%AE%89%E8%A3%85%EF%BC%88%E6%8E%A8%E8%8D%90%EF%BC%89"><span class="toc-text">方式一：作为 Agent Skill 安装（推荐）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%96%B9%E5%BC%8F%E4%BA%8C%EF%BC%9A%E6%89%8B%E5%8A%A8%E7%8B%AC%E7%AB%8B%E9%83%A8%E7%BD%B2"><span class="toc-text">方式二：手动独立部署</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BD%BF%E7%94%A8%E4%B8%AD%E7%9A%84%E4%B8%A4%E7%82%B9%E6%B3%A8%E6%84%8F"><span class="toc-text">使用中的两点注意</span></a></li></ol></details>
+    <div class="prose"><h2 id="灵感来源"><a href="#灵感来源" class="headerlink" title="灵感来源"></a>灵感来源</h2><p>平时在远程 Linux &#x2F; GPU 服务器上写代码、跑实验时，一直有两个很现实的焦虑：一是服务器硬盘空间紧张，训练权重和实验产物很快就会把磁盘塞满，不清理跑不动新实验，清理了又怕以后还要复用；二是担心服务器突然崩掉或环境异常，导致本地的代码、脚本和阶段性成果一起消失。</p>
+<p>于是就想到用 <strong>rclone + Google Drive</strong> 做一套自动化的实时监控与云端增量备份方案，并顺手封装成了一个标准的 <strong>Agent Skill</strong>（<a target="_blank" rel="noopener" href="https://github.com/abcElla/rclone-dual-track-backup-skill">rclone-dual-track-backup-skill</a>），既可以直接交给 AI 编程助手一键配置，也能作为独立脚本部署到任意 Linux 服务器上。</p>
+<span id="more"></span>
+
+<h2 id="为什么要做「双轨」备份？"><a href="#为什么要做「双轨」备份？" class="headerlink" title="为什么要做「双轨」备份？"></a>为什么要做「双轨」备份？</h2><p>在服务器上直接用一条 <code>rclone</code> 命令定时同步，实际用下来很快会遇到 4 个典型痛点：</p>
+<ol>
+<li><strong>训练大文件边写边传报错</strong>：训练过程中每个 epoch 都会覆盖写入几 GB 的权重文件（如 <code>latest.pt</code>），如果实时上传很容易触发 <code>md5 hashes differ</code> 并反复重试。</li>
+<li><strong>SSH 隧道代理间歇在线</strong>：很多服务器只在本地 SSH 登录时才转发代理端口，断开后普通 <code>cron</code> 任务要么报错刷屏，要么漏传改动。</li>
+<li><strong>代码改一行却要全盘扫几万文件</strong>：每次跑全量 <code>rclone copy</code> 对比整个目录耗时数分钟，达不到「保存即上云」的体验。</li>
+<li><strong>虚拟环境与缓存白占云盘空间</strong>：<code>.venv</code>、<code>__pycache__</code>、<code>.pytest_cache</code>、<code>.cache</code> 动辄占数 GB，完全没有备份价值。</li>
+</ol>
+<p>因此把备份拆成了「代码实时监控」和「大文件定时同步」两条轨道，各司其职。</p>
+<h2 id="架构概览"><a href="#架构概览" class="headerlink" title="架构概览"></a>架构概览</h2><figure class="mermaid-diagram" data-mermaid-diagram><pre class="mermaid">flowchart LR
+    A[&quot;本地文件改动&quot;] --&gt; B&#123;&quot;文件类型&quot;&#125;
+    B --&gt;|&quot;代码 / 文档 / 脚本&quot;| C[&quot;轨道 1: autosync_daemon.py&lt;br/&gt;5s 轻量轮询 + 15s 防抖&lt;br/&gt;rclone copy --files-from --no-traverse&quot;]
+    B --&gt;|&quot;训练权重 / 数据集 / 大文件&quot;| D[&quot;轨道 2: cron_sync.sh&lt;br/&gt;每 30 分钟 + --min-age 10m&lt;br/&gt;flock 锁 + nice 19 / ionice 3&quot;]
+    E[&quot;SSH 代理 离线 -&gt; 在线&quot;] --&gt; C
+    E --&gt;|&quot;重连自动补传 (10m 冷却)&quot;| D
+    C --&gt; F[&quot;任意 rclone 网盘&lt;br/&gt;(Google Drive / OneDrive / S3 ...)&quot;]
+    D --&gt; F</pre></figure>
+
+<h2 id="核心特性"><a href="#核心特性" class="headerlink" title="核心特性"></a>核心特性</h2><ul>
+<li><strong>极低资源占用</strong>：轨道 1 是纯 Python 3 零依赖守护进程，常驻内存约 <strong>15–25 MB</strong>、CPU <strong>&lt; 0.1%</strong>，完全不占用 GPU。</li>
+<li><strong>零干扰训练</strong>：轨道 2 使用 <code>nice -n 19 ionice -c 3</code> 最低优先级、<code>flock</code> 防重入锁以及 <code>--min-age 10m</code>，自动跳过正在写入的权重文件。</li>
+<li><strong>SSH 间歇代理友好</strong>：本地毫秒级 TCP 端口探测；未开代理时静默暂存代码改动，一旦重新连上 SSH 代理立即补传队列并触发一次大文件增量同步。</li>
+<li><strong>删本地不删云端</strong>：默认全部采用 <code>rclone copy</code>（只增改、不删除），服务器硬盘空间不足时，确认同步完成后就可以放心清理本地旧实验，云端备份依然保留。</li>
+<li><strong>支持任意 rclone 网盘</strong>：虽然我主要配合 Google Drive 使用，但也兼容 OneDrive、Dropbox、S3、阿里云 OSS 等所有 rclone 支持的远端存储。</li>
+</ul>
+<h2 id="项目结构"><a href="#项目结构" class="headerlink" title="项目结构"></a>项目结构</h2><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line">rclone-dual-track-backup-skill/</span><br><span class="line">├── README.md</span><br><span class="line">├── LICENSE</span><br><span class="line">├── .gitignore</span><br><span class="line">└── skills/</span><br><span class="line">    └── rclone-dual-track-backup/</span><br><span class="line">        ├── SKILL.md                      # Agent Skill 主指令</span><br><span class="line">        ├── scripts/</span><br><span class="line">        │   ├── sync_to_remote.sh         # 核心增量同步脚本（可单独手动调用）</span><br><span class="line">        │   ├── cron_sync.sh              # 轨道 2：定时 &amp; 重连触发入口</span><br><span class="line">        │   └── autosync_daemon.py        # 轨道 1：轻量代码实时守护进程</span><br><span class="line">        ├── examples/</span><br><span class="line">        │   └── backup.env.example        # 统一配置模板</span><br><span class="line">        └── references/</span><br><span class="line">            └── troubleshooting.md        # 无浏览器 SSH OAuth、MD5 排错、云端缓存清理</span><br></pre></td></tr></table></figure>
+
+<h2 id="快速使用"><a href="#快速使用" class="headerlink" title="快速使用"></a>快速使用</h2><h3 id="方式一：作为-Agent-Skill-安装（推荐）"><a href="#方式一：作为-Agent-Skill-安装（推荐）" class="headerlink" title="方式一：作为 Agent Skill 安装（推荐）"></a>方式一：作为 Agent Skill 安装（推荐）</h3><p>兼容 Antigravity、Claude Code、Codex 等 AI 编程助手，把仓库里的 <code>skills/rclone-dual-track-backup</code> 复制到对应的 Skill 目录即可：</p>
+<ul>
+<li><strong>Antigravity（项目级）</strong>：<code>&lt;your-repo&gt;/.agents/skills/rclone-dual-track-backup/</code></li>
+<li><strong>Antigravity（全局）</strong>：<code>~/.gemini/config/skills/rclone-dual-track-backup/</code></li>
+<li><strong>Claude Code &#x2F; Codex 等</strong>：复制到对应工具的 <code>skills/</code> 目录</li>
+</ul>
+<p>安装后直接对 AI 助手说：</p>
+<blockquote>
+<p>「帮我用 rclone-dual-track-backup 给当前服务器配置双轨自动备份到 Google Drive」</p>
+</blockquote>
+<p>AI 会引导确认网盘路径、代理模式、排除目录和静默期，并自动完成部署、<code>--dry-run</code> 演练以及实时同步验证。</p>
+<h3 id="方式二：手动独立部署"><a href="#方式二：手动独立部署" class="headerlink" title="方式二：手动独立部署"></a>方式二：手动独立部署</h3><ol>
+<li>复制脚本与配置模板到工作目录：</li>
+</ol>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">cp</span> skills/rclone-dual-track-backup/scripts/* /path/to/your/workspace/</span><br><span class="line"><span class="built_in">cp</span> skills/rclone-dual-track-backup/examples/backup.env.example /path/to/your/workspace/backup.env</span><br><span class="line"><span class="built_in">chmod</span> +x /path/to/your/workspace/&#123;sync_to_remote.sh,cron_sync.sh,autosync_daemon.py&#125;</span><br></pre></td></tr></table></figure>
+
+<ol start="2">
+<li>编辑 <code>backup.env</code>，填写 <code>SRC_ROOT</code>、<code>REMOTE_ROOT</code>、代理配置、<code>WATCH_DIRS</code> 与 <code>EXCLUDES_CSV</code>。</li>
+<li>先演练确认同步范围与排除规则：</li>
+</ol>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">cd</span> /path/to/your/workspace</span><br><span class="line">./sync_to_remote.sh -n</span><br></pre></td></tr></table></figure>
+
+<ol start="4">
+<li>配置用户级 <code>crontab</code>（<code>crontab -e</code>）：</li>
+</ol>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">*/30 * * * * /path/to/your/workspace/cron_sync.sh --reason cron &gt;/dev/null 2&gt;&amp;1</span><br><span class="line">@reboot /usr/bin/python3 /path/to/your/workspace/autosync_daemon.py --ensure-running &gt;/dev/null 2&gt;&amp;1</span><br><span class="line">*/5 * * * * /usr/bin/python3 /path/to/your/workspace/autosync_daemon.py --ensure-running &gt;/dev/null 2&gt;&amp;1</span><br></pre></td></tr></table></figure>
+
+<ol start="5">
+<li>启动实时监控守护进程并查看日志：</li>
+</ol>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">python3 /path/to/your/workspace/autosync_daemon.py --ensure-running</span><br><span class="line"><span class="built_in">tail</span> -f /tmp/gdrive_watch.log</span><br><span class="line"><span class="built_in">tail</span> -f /tmp/gdrive_cron.log</span><br></pre></td></tr></table></figure>
+
+<h2 id="使用中的两点注意"><a href="#使用中的两点注意" class="headerlink" title="使用中的两点注意"></a>使用中的两点注意</h2><ul>
+<li><strong>保护本地配置</strong>：不要把包含个人路径或代理端口的 <code>backup.env</code> 提交到公开仓库（项目 <code>.gitignore</code> 已默认忽略）。</li>
+<li><strong>先核对再删本地大文件</strong>：为了释放服务器硬盘空间删除本地旧实验前，建议先查看 <code>/tmp/gdrive_cron.log</code> 确认最近一次同步已完成，或手动跑一次 <code>./sync_to_remote.sh &lt;subdir&gt;</code> 补传后再清理。</li>
+</ul>
+</div>
+    <footer class="article-footer"><a href="/archives/">继续阅读</a></footer>
+  </article>
+  <aside class="article-toc" aria-label="文章目录"><h2>文章目录</h2><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%81%B5%E6%84%9F%E6%9D%A5%E6%BA%90"><span class="toc-text">灵感来源</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E8%A6%81%E5%81%9A%E3%80%8C%E5%8F%8C%E8%BD%A8%E3%80%8D%E5%A4%87%E4%BB%BD%EF%BC%9F"><span class="toc-text">为什么要做「双轨」备份？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%9E%B6%E6%9E%84%E6%A6%82%E8%A7%88"><span class="toc-text">架构概览</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%A0%B8%E5%BF%83%E7%89%B9%E6%80%A7"><span class="toc-text">核心特性</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%A1%B9%E7%9B%AE%E7%BB%93%E6%9E%84"><span class="toc-text">项目结构</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%BF%AB%E9%80%9F%E4%BD%BF%E7%94%A8"><span class="toc-text">快速使用</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%96%B9%E5%BC%8F%E4%B8%80%EF%BC%9A%E4%BD%9C%E4%B8%BA-Agent-Skill-%E5%AE%89%E8%A3%85%EF%BC%88%E6%8E%A8%E8%8D%90%EF%BC%89"><span class="toc-text">方式一：作为 Agent Skill 安装（推荐）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%96%B9%E5%BC%8F%E4%BA%8C%EF%BC%9A%E6%89%8B%E5%8A%A8%E7%8B%AC%E7%AB%8B%E9%83%A8%E7%BD%B2"><span class="toc-text">方式二：手动独立部署</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BD%BF%E7%94%A8%E4%B8%AD%E7%9A%84%E4%B8%A4%E7%82%B9%E6%B3%A8%E6%84%8F"><span class="toc-text">使用中的两点注意</span></a></li></ol></aside>
+</div>
+  </div>
+</div>
+</main>
+  <footer class="site-footer"><div><a class="footer-brand" href="/">Ella的闯关记录</a></div><div><a href="/timeline/">学习动态</a><a href="/archives/">文章归档</a><span>© 2026 Ella</span></div></footer>
+</body>
+</html>
