@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff8fa">
+  <meta name="description" content="在前面的章节中，我们构建了HelloAgents框架的基础架构，实现了多种智能体范式和工具系统。不过，我们的框架还缺少一个关键能力：记忆。如果智能体无法记住之前的交互内容，也无法从历史经验中学习，那么在连续对话或复杂任务中，其表现将受到极大…">
+  <title>第八章 记忆与检索 · Ella的闯关记录</title>
+  <link rel="icon" href="/images/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/ella-ui.css">
+  <link rel="stylesheet" href="/assets/katex/katex.min.css">
+  <link rel="stylesheet" href="/css/pink.css">
+  
+  
+  
+  <script defer src="/assets/ella-ui.js"></script>
+  <script defer src="/js/main.js"></script>
+  <script defer src="/assets/knowledge.js"></script>
+  
+<meta name="generator" content="Hexo 8.1.2"></head>
+<body class="is-reading-page">
+  <a class="skip-link" href="#main">跳转到内容</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/" aria-label="Ella的闯关记录，首页"><span class="brand-px-icon" aria-hidden="true"><svg class="px-icon px-mini-svg" viewBox="0 0 18 18" aria-hidden="true"><rect x="2" y="5" width="14" height="9" fill="#fde0eb" stroke="#6e3f53" stroke-width="1.4"/><rect x="5" y="7" width="2" height="5" fill="#6e3f53"/><rect x="3.5" y="8.5" width="5" height="2" fill="#6e3f53"/><rect x="11" y="8" width="2" height="2" fill="#d64d78"/><rect x="13" y="10" width="2" height="2" fill="#a13d61"/></svg></span><span>Ella<span class="brand-period">.</span></span></a>
+      <button class="menu-toggle" type="button" aria-label="展开导航" aria-expanded="false" aria-controls="navigation"><span></span><span></span><span></span></button>
+      <nav class="navigation" id="navigation" aria-label="主导航">
+        
+        <a href="/">首页</a>
+        <a href="/records/" class="active" aria-current="page">闯关记录</a>
+        <a href="/timeline/">学习动态</a>
+        <a href="/about/">关于我</a>
+      </nav>
+      <div class="header-tools"><a class="search-link" href="/search/" aria-label="搜索笔记和项目"><svg class="px-icon px-header-svg" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="4" y="2" width="5" height="2"/><rect x="2" y="4" width="2" height="5"/><rect x="9" y="4" width="2" height="5"/><rect x="4" y="9" width="5" height="2"/><rect x="10" y="10" width="2" height="2"/><rect x="12" y="12" width="2" height="2"/></svg><span>搜索</span></a><a class="github-link" href="https://github.com/abcElla" target="_blank" rel="noopener noreferrer" aria-label="Ella 的 GitHub"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4 1-4-2-6-2m12 5v-4a3.5 3.5 0 0 0-1-3c3-.3 6-1.5 6-6a5 5 0 0 0-1.4-3.5A4.5 4.5 0 0 0 18.5 2S17.3 1.7 15 3.4a12 12 0 0 0-6 0C6.7 1.7 5.5 2 5.5 2a4.5 4.5 0 0 0-.1 3.5A5 5 0 0 0 4 9c0 4.5 3 5.7 6 6a3.5 3.5 0 0 0-1 3v4"/></svg><span>GitHub</span></a></div>
+    </div>
+  </header>
+  <main id="main" class="site-main">
+<div class="records-shell records-shell--article">
+  
+<aside class="records-sidebar" aria-label="技术笔记目录">
+  <details class="records-sidebar-box" open>
+    <summary class="records-sidebar-toggle">技术笔记目录</summary>
+    <nav class="records-sidebar-nav" aria-label="技术笔记导航">
+      <a class="sidebar-back" href="/records/">← 返回闯关记录</a>
+      <a class="sidebar-module-title" href="/notes/">
+        <span>技术笔记</span>
+        <span class="sidebar-count">15</span>
+      </a>
+      <ul class="sidebar-list sidebar-list--root">
+        
+          
+          
+<li class="sidebar-item">
+  
+  <a class="sidebar-link" href="/notion/3f03db4f4b7c80a3869df105b0deb324/">Redis</a>
+  
+</li>
+
+          
+          
+<li class="sidebar-item">
+  
+  <details class="sidebar-sub" open>
+    <summary class="sidebar-sub-head">
+      <a href="/notion/3fa3db4f4b7c80c9a9c5dce5b58ea226/">Agent</a>
+    </summary>
+    <ul class="sidebar-list">
+      
+      
+<li class="sidebar-item">
+  
+  <details class="sidebar-sub">
+    <summary class="sidebar-sub-head">
+      <a href="/notion/4223db4f4b7c80d68398c164fe17e079/">Agent开发理解</a>
+    </summary>
+    <ul class="sidebar-list">
+      
+      
+<li class="sidebar-item">
+  
+  <a class="sidebar-link" href="/notion/4243db4f4b7c80769993e896c6b6e6de/">Agent概念合集</a>
+  
+</li>
+
+      
+      
+<li class="sidebar-item">
+  
+  <a class="sidebar-link" href="/notion/4253db4f4b7c80058588d17c05429c84/">大模型应用开发</a>
+  
+</li>
+
+      
+      
+<li class="sidebar-item">
+  
+  <a class="sidebar-link" href="/notion/4263db4f4b7c8023a75be551a7dd317e/">意图识别</a>
+  
+</li>
+
+      
+    </ul>
+  </details>
+  
+</li>
+
+      
+      
+<li class="sidebar-item">
+  
+  <a class="sidebar-link" href="/notion/4263db4f4b7c803bbbfbf1fd18b842a2/">Agent Harness架构讲解</a>
+  
+</li>
+
+      
+      
+<li class="sidebar-item">
+  
+  <details class="sidebar-sub" open>
+    <summary class="sidebar-sub-head">
+      <a href="/notion/4283db4f4b7c80a4bc88cb09a43a9208/">Hello-Agent</a>
+    </summary>
+    <ul class="sidebar-list">
+      
+      
+<li class="sidebar-item">
+  
+  <a class="sidebar-link" href="/notion/4283db4f4b7c80f88c7cd3d4ac3b9ee1/">第四章 智能体经典范式构建</a>
+  
+</li>
+
+      
+      
+<li class="sidebar-item">
+  
+  <a class="sidebar-link" href="/notion/4313db4f4b7c803ebcade394a267dea4/">第六章 框架开发实践</a>
+  
+</li>
+
+      
+      
+<li class="sidebar-item">
+  
+  <a class="sidebar-link" href="/notion/4363db4f4b7c80d18d11e261df8a0d84/">第七章 构建你的智能体框架</a>
+  
+</li>
+
+      
+      
+<li class="sidebar-item">
+  
+  <a class="sidebar-link is-active" href="/notion/4383db4f4b7c8070a525c645a7b277ad/" aria-current="page">第八章 记忆与检索</a>
+  
+</li>
+
+      
+    </ul>
+  </details>
+  
+</li>
+
+      
+    </ul>
+  </details>
+  
+</li>
+
+          
+          
+<li class="sidebar-item">
+  
+  <a class="sidebar-link" href="/notion/4093db4f4b7c8015b811d7595ee1492f/">Java</a>
+  
+</li>
+
+          
+          
+<li class="sidebar-item">
+  
+  <a class="sidebar-link" href="/notion/41c3db4f4b7c80bd9982eb8e0fc62552/">计算机基础</a>
+  
+</li>
+
+          
+          
+        
+      </ul>
+    </nav>
+  </details>
+</aside>
+
+
+  <div class="records-main">
+
+<nav class="notion-breadcrumbs" aria-label="笔记位置">
+  <ol>
+    <li><a href="/notes/">技术笔记</a></li>
+    <li><a href="/notion/3f03db4f4b7c809aa284ed7db5e4dd8c/">八股学习</a></li><li><a href="/notion/3fa3db4f4b7c80c9a9c5dce5b58ea226/">Agent</a></li><li><a href="/notion/4283db4f4b7c80a4bc88cb09a43a9208/">Hello-Agent</a></li>
+    <li aria-current="page"><span>第八章 记忆与检索</span></li>
+  </ol>
+</nav>
+
+<div class="article-layout">
+  <article class="article">
+    <header class="article-header">
+      <a class="back-link" href="/notes/">返回技术笔记</a>
+      <div class="post-meta">
+        <span>技术笔记</span>
+        <span class="meta-separator">/</span>
+        <time datetime="2026-12-16T11:53:00.000Z">2026.12.16</time>
+      </div>
+      <h1>第八章 记忆与检索</h1>
+      <div class="tag-list"><a href="/search/?tag=AI%20Agent"># AI Agent</a><a href="/search/?tag=Hello-Agent"># Hello-Agent</a><a href="/search/?tag=RAG"># RAG</a></div>
+      <p class="article-source">来源：Notion · 最近更新 <time datetime="2026-12-16T13:30:00.000Z">2026.12.16</time></p>
+      
+    </header>
+    <details class="reading-outline"><summary>本篇目录</summary><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%BB%8E%E8%AE%A4%E7%9F%A5%E7%A7%91%E5%AD%A6%E5%88%B0%E6%99%BA%E8%83%BD%E4%BD%93%E8%AE%B0%E5%BF%86"><span class="toc-text">从认知科学到智能体记忆</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%BA%E7%B1%BB%E8%AE%B0%E5%BF%86%E7%9A%84%E5%90%AF%E5%8F%91"><span class="toc-text">人类记忆的启发</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%BA%E4%BD%95%E6%99%BA%E8%83%BD%E4%BD%93%E9%9C%80%E8%A6%81%E8%AE%B0%E5%BF%86%E4%B8%8ERAG"><span class="toc-text">为何智能体需要记忆与RAG</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%AE%B0%E5%BF%86%E4%B8%8ERAG%E7%B3%BB%E7%BB%9F%E6%9E%B6%E6%9E%84%E8%AE%BE%E8%AE%A1"><span class="toc-text">记忆与RAG系统架构设计</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%9C%AC%E7%AB%A0%E5%AD%A6%E4%B9%A0%E7%9B%AE%E6%A0%87%E4%B8%8E%E5%BF%AB%E9%80%9F%E4%BD%93%E9%AA%8C"><span class="toc-text">本章学习目标与快速体验</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E8%AE%B0%E5%BF%86%E7%B3%BB%E7%BB%9F%EF%BC%9A%E8%AE%A9%E6%99%BA%E8%83%BD%E4%BD%93%E6%8B%A5%E6%9C%89%E8%AE%B0%E5%BF%86"><span class="toc-text">记忆系统：让智能体拥有记忆</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%AE%B0%E5%BF%86%E7%B3%BB%E7%BB%9F%E7%9A%84%E5%B7%A5%E4%BD%9C%E6%B5%81%E7%A8%8B"><span class="toc-text">记忆系统的工作流程</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%BF%AB%E9%80%9F%E4%BD%93%E9%AA%8C%EF%BC%9A30%E7%A7%92%E4%B8%8A%E6%89%8B%E8%AE%B0%E5%BF%86%E7%B3%BB%E7%BB%9F"><span class="toc-text">快速体验：30秒上手记忆系统</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#MemoryTool%E8%AF%A6%E8%A7%A3"><span class="toc-text">MemoryTool详解</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#MemoryManager%E8%AF%A6%E8%A7%A3"><span class="toc-text">MemoryManager详解</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B%E7%A7%8D%E8%AE%B0%E5%BF%86%E7%B1%BB%E5%9E%8B"><span class="toc-text">四种记忆类型</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#RAG%E7%B3%BB%E7%BB%9F%EF%BC%9A%E7%9F%A5%E8%AF%86%E6%A3%80%E7%B4%A2%E5%A2%9E%E5%BC%BA"><span class="toc-text">RAG系统：知识检索增强</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E6%9E%84%E5%BB%BA%E6%99%BA%E8%83%BD%E6%96%87%E6%A1%A3%E9%97%AE%E7%AD%94%E5%8A%A9%E6%89%8B"><span class="toc-text">构建智能文档问答助手</span></a></li></ol></details>
+    <div class="prose"><p>在前面的章节中，我们构建了HelloAgents框架的基础架构，实现了多种智能体范式和工具系统。不过，我们的框架还缺少一个关键能力：<b>记忆</b>。如果智能体无法记住之前的交互内容，也无法从历史经验中学习，那么在连续对话或复杂任务中，其表现将受到极大限制。</p>
+<p>本章将在第七章构建的框架基础上，为HelloAgents增加两个核心能力：<b>记忆系统（Memory System）</b>和<b>检索增强生成（Retrieval-Augmented Generation, RAG）</b>。我们将采用”框架扩展 + 知识科普”的方式，在构建过程中深入理解Memory和RAG的理论基础，最终实现一个具有完整记忆和知识检索能力的智能体系统。</p>
+<h1 id="从认知科学到智能体记忆"><a href="#从认知科学到智能体记忆" class="headerlink" title="从认知科学到智能体记忆"></a>从认知科学到智能体记忆</h1><p>如何借鉴人类大脑的运作方式，给这个大脑配上“笔记本”<b>（记忆系统）和</b>“参考书库”（RAG系统）。</p>
+<h2 id="人类记忆的启发"><a href="#人类记忆的启发" class="headerlink" title="人类记忆的启发"></a>人类记忆的启发</h2><p>在构建智能体的记忆系统之前，让我们先从认知科学的角度理解人类是如何处理和存储信息的。人类记忆是一个多层级的认知系统，它不仅能存储信息，还能根据重要性、时间和上下文对信息进行分类和整理。</p>
+<p><img src="/notion-assets/b47037fb9d24385a4e7dc5f6.png" alt="笔记插图"></p>
+<p>根据认知心理学的研究，人类记忆可以分为以下几个层次：</p>
+<ol>
+<li><b>感觉记忆（Sensory Memory）— 闪存&#x2F;取景器</b>：持续时间极短（0.5-3秒），容量巨大，负责暂时保存感官接收到的所有信息</li>
+<li><b>工作记忆（Working Memory）— 书桌桌面</b>：持续时间短（15-30秒），容量有限（7±2个项目），负责当前任务的信息处理</li>
+<li><b>长期记忆（Long-term Memory）— 巨型图书馆</b>：持续时间长（可达终生），容量几乎无限，进一步分为：<ul>
+<li><b>程序性记忆</b>：技能和习惯（如骑自行车）</li>
+<li><b>陈述性记忆</b>：可以用语言表达的知识，又分为：<ul>
+<li><b>语义记忆</b>：一般知识和概念（如”巴黎是法国首都”）</li>
+<li><b>情景记忆</b>：个人经历和事件（如”昨天的会议内容”）</li>
+</ul>
+</li>
+</ul>
+</li>
+</ol>
+<h2 id="为何智能体需要记忆与RAG"><a href="#为何智能体需要记忆与RAG" class="headerlink" title="为何智能体需要记忆与RAG"></a>为何智能体需要记忆与RAG</h2><p>原生的大模型虽然博学，但有两个致命短板，导致它很难直接胜任长期陪伴的智能体角色：</p>
+<ol>
+<li><p><b>局限一：无状态导致的“金鱼记忆”（需要记忆系统）</b><br />大模型每次被调用都是一次全新的独立计算，聊完就忘。这导致它：</p>
+<ol>
+<li><b>上下文丢失</b>：在长对话中，早期的重要信息可能会因为上下文窗口限制而丢失</li>
+<li><b>个性化缺失</b>：Agent无法记住用户的偏好、习惯或特定需求</li>
+<li><b>学习能力受限</b>：无法从过往的成功或失败经验中学习改进</li>
+<li><b>一致性问题</b>：在多轮对话中可能出现前后矛盾的回答</li>
+</ol>
+<ul>
+<li><i>注：</i> 第七章的 <code>SimpleAgent</code> 虽然用 <code>_history</code> 记了当前对话，但那就像<b>贴在显示器上的便利贴</b>——程序一重启，便利贴就撕掉了，无法跨会话保存，更谈不上长期检索和整理。</li>
+</ul>
+</li>
+<li><p><b>局限二：内置知识静态有限，像个“闭卷考生”（需要 RAG）</b><br />大模型的知识全靠训练数据，一旦训练结束，它的世界就静止了。遇到<b>最新资讯、垂直领域的专业知识</b>时，它要么答不上来，要么开始一本正经地胡说八道（幻觉）。</p>
+<ol>
+<li><b>知识时效性</b>：大模型的训练数据有时间截止点，无法获取最新信息</li>
+<li><b>专业领域知识</b>：通用模型在特定领域的深度知识可能不足</li>
+<li><b>事实准确性</b>：通过检索验证，减少模型的幻觉问题</li>
+<li><b>可解释性</b>：提供信息来源，增强回答的可信度</li>
+</ol>
+<ul>
+<li><b>解法：</b> <b>RAG（检索增强生成）</b> 相当于允许考生“开卷考试”——回答前先去外部知识库翻书找依据，再结合查到的资料作答，既准确又有据可查。</li>
+</ul>
+</li>
+</ol>
+<h2 id="记忆与RAG系统架构设计"><a href="#记忆与RAG系统架构设计" class="headerlink" title="记忆与RAG系统架构设计"></a>记忆与RAG系统架构设计</h2><p>HelloAgents 没有把记忆和 RAG 揉成一团，而是把它们做成了两个独立的插件工具：<b><code>memory_tool</code></b><b>（管聊天经历）</b> 和 <b><code>rag_tool</code></b><b>（管外部查资料）</b>，两者还能联动（查到的重要资料可以自动存进记忆里）。</p>
+<p><img src="/notion-assets/39d21aef0014dadd2298f682.png" alt="笔记插图"></p>
+<p>记忆系统采用了四层架构设计：</p>
+<figure class="highlight txt"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><span class="line">HelloAgents记忆系统</span><br><span class="line">├── 基础设施层 (Infrastructure Layer)</span><br><span class="line">│   ├── MemoryManager - 记忆管理器（统一调度和协调）</span><br><span class="line">│   ├── MemoryItem - 记忆数据结构（标准化记忆项）</span><br><span class="line">│   ├── MemoryConfig - 配置管理（系统参数设置）</span><br><span class="line">│   └── BaseMemory - 记忆基类（通用接口定义）</span><br><span class="line">├── 记忆类型层 (Memory Types Layer)</span><br><span class="line">│   ├── WorkingMemory - 工作记忆（临时信息，TTL管理）</span><br><span class="line">│   ├── EpisodicMemory - 情景记忆（具体事件，时间序列）</span><br><span class="line">│   ├── SemanticMemory - 语义记忆（抽象知识，图谱关系）</span><br><span class="line">│   └── PerceptualMemory - 感知记忆（多模态数据）</span><br><span class="line">├── 存储后端层 (Storage Backend Layer)</span><br><span class="line">│   ├── QdrantVectorStore - 向量存储（高性能语义检索）</span><br><span class="line">│   ├── Neo4jGraphStore - 图存储（知识图谱管理）</span><br><span class="line">│   └── SQLiteDocumentStore - 文档存储（结构化持久化）</span><br><span class="line">└── 嵌入服务层 (Embedding Service Layer)</span><br><span class="line">    ├── DashScopeEmbedding - 通义千问嵌入（云端API）</span><br><span class="line">    ├── LocalTransformerEmbedding - 本地嵌入（离线部署）</span><br><span class="line">    └── TFIDFEmbedding - TFIDF嵌入（轻量级兜底）</span><br></pre></td></tr></table></figure>
+
+<p><b>（四层架构，像一家井然有序的档案馆）：</b></p>
+<ol>
+<li><b>基础设施层（总控室）：</b> 由 <code>MemoryManager</code> 统筹调度，规定好每条记忆长什么样（<code>MemoryItem</code>）以及系统怎么配（<code>MemoryConfig</code>）。</li>
+<li><b>记忆类型层（分类窗口）：</b> 完美复刻人类大脑——<b>工作记忆</b>（临时草稿，超时自动删）、<b>情景记忆</b>（按时间记录具体事件）、<b>语义记忆</b>（抽离出的知识与图谱关系）、<b>感知记忆</b>（处理图片、音频等多模态信息）。</li>
+<li><b>存储后端层（三大专业仓库）：</b> 不同的记忆存不同的库——Qdrant（向量库）负责语义模糊搜索，Neo4j（图数据库）负责理清复杂的人物&#x2F;概念关系网，SQLite（文档库）负责老老实实记流水账。</li>
+<li><b>嵌入服务层（翻译官）：</b> 把文字翻译成机器能算相似度的向量，支持云端（通义千问）、本地离线模型，甚至轻量级的 TF-IDF 兜底。</li>
+</ol>
+<p>RAG系统专注于外部知识的获取和利用：</p>
+<figure class="highlight txt"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line">HelloAgents RAG系统</span><br><span class="line">├── 文档处理层 (Document Processing Layer)</span><br><span class="line">│   ├── DocumentProcessor - 文档处理器（多格式解析）</span><br><span class="line">│   ├── Document - 文档对象（元数据管理）</span><br><span class="line">│   └── Pipeline - RAG管道（端到端处理）</span><br><span class="line">├── 嵌入表示层 (Embedding Layer)</span><br><span class="line">│   └── 统一嵌入接口 - 复用记忆系统的嵌入服务</span><br><span class="line">├── 向量存储层 (Vector Storage Layer)</span><br><span class="line">│   └── QdrantVectorStore - 向量数据库（命名空间隔离）</span><br><span class="line">└── 智能问答层 (Intelligent Q&amp;A Layer)</span><br><span class="line">    ├── 多策略检索 - 向量检索 + MQE + HyDE</span><br><span class="line">    ├── 上下文构建 - 智能片段合并与截断</span><br><span class="line">    └── LLM增强生成 - 基于上下文的准确问答</span><br></pre></td></tr></table></figure>
+
+<p><b>（四层流水线，像一套自动化图书检索机）：</b></p>
+<ol>
+<li><b>文档处理层：</b> 把各种格式的外部文档拆解、清洗。</li>
+<li><b>嵌入表示层：</b> 直接复用记忆系统的“翻译官”。</li>
+<li><b>向量存储层：</b> 同样用 Qdrant，但划出了独立的“书架”（命名空间隔离），不和私人记忆混在一起。</li>
+<li><b>智能问答层：</b> 用多种高级检索策略（向量检索 + MQE + HyDE）精准捞出片段，拼好上下文交给 LLM 生成准确回答。</li>
+</ol>
+<h2 id="本章学习目标与快速体验"><a href="#本章学习目标与快速体验" class="headerlink" title="本章学习目标与快速体验"></a>本章学习目标与快速体验</h2><p>核心学习内容：</p>
+<figure class="highlight txt"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br></pre></td><td class="code"><pre><span class="line">hello-agents/</span><br><span class="line">├── hello_agents/</span><br><span class="line">│   ├── memory/                   # 记忆系统模块</span><br><span class="line">│   │   ├── base.py               # 基础数据结构（MemoryItem, MemoryConfig, BaseMemory）</span><br><span class="line">│   │   ├── manager.py            # 记忆管理器（统一协调调度）</span><br><span class="line">│   │   ├── embedding.py          # 统一嵌入服务（DashScope/Local/TFIDF）</span><br><span class="line">│   │   ├── types/                # 记忆类型实现</span><br><span class="line">│   │   │   ├── working.py        # 工作记忆（TTL管理，纯内存）</span><br><span class="line">│   │   │   ├── episodic.py       # 情景记忆（事件序列，SQLite+Qdrant）</span><br><span class="line">│   │   │   ├── semantic.py       # 语义记忆（知识图谱，Qdrant+Neo4j）</span><br><span class="line">│   │   │   └── perceptual.py     # 感知记忆（多模态，SQLite+Qdrant）</span><br><span class="line">│   │   ├── storage/              # 存储后端实现</span><br><span class="line">│   │   │   ├── qdrant_store.py   # Qdrant向量存储（高性能向量检索）</span><br><span class="line">│   │   │   ├── neo4j_store.py    # Neo4j图存储（知识图谱管理）</span><br><span class="line">│   │   │   └── document_store.py # SQLite文档存储（结构化持久化）</span><br><span class="line">│   │   └── rag/                  # RAG系统</span><br><span class="line">│   │       ├── pipeline.py       # RAG管道（端到端处理）</span><br><span class="line">│   │       └── document.py       # 文档处理器（多格式解析）</span><br><span class="line">│   └── tools/builtin/            # 扩展内置工具</span><br><span class="line">│       ├── memory_tool.py        # 记忆工具（Agent记忆能力）</span><br><span class="line">│       └── rag_tool.py           # RAG工具（智能问答能力）</span><br><span class="line">└──</span><br></pre></td></tr></table></figure>
+
+<p>除此之外，还需要在<code>.env</code>配置图数据库，向量数据库，LLM以及Embedding方案的API。在教程中向量数据库采用Qdrant，图数据库采用Neo4J，Embedding首选百炼平台，若没有API可切换为本地部署模型方案。</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># ================================</span></span><br><span class="line"><span class="comment"># Qdrant 向量数据库配置 - 获取API密钥：https://cloud.qdrant.io/</span></span><br><span class="line"><span class="comment"># ================================</span></span><br><span class="line"><span class="comment"># 使用Qdrant云服务 (推荐)</span></span><br><span class="line">QDRANT_URL=https://your-cluster.qdrant.tech:6333</span><br><span class="line">QDRANT_API_KEY=your_qdrant_api_key_here</span><br><span class="line"></span><br><span class="line"><span class="comment"># 或使用本地Qdrant (需要Docker)</span></span><br><span class="line"><span class="comment"># QDRANT_URL=http://localhost:6333</span></span><br><span class="line"><span class="comment"># QDRANT_API_KEY=</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># Qdrant集合配置</span></span><br><span class="line">QDRANT_COLLECTION=hello_agents_vectors</span><br><span class="line">QDRANT_VECTOR_SIZE=384</span><br><span class="line">QDRANT_DISTANCE=cosine</span><br><span class="line">QDRANT_TIMEOUT=30</span><br><span class="line"></span><br><span class="line"><span class="comment"># ================================</span></span><br><span class="line"><span class="comment"># Neo4j 图数据库配置 - 获取API密钥：https://neo4j.com/cloud/aura/</span></span><br><span class="line"><span class="comment"># ================================</span></span><br><span class="line"><span class="comment"># 使用Neo4j Aura云服务 (推荐)</span></span><br><span class="line">NEO4J_URI=neo4j+s://your-instance.databases.neo4j.io</span><br><span class="line">NEO4J_USERNAME=neo4j</span><br><span class="line">NEO4J_PASSWORD=your_neo4j_password_here</span><br><span class="line"></span><br><span class="line"><span class="comment"># 或使用本地Neo4j (需要Docker)</span></span><br><span class="line"><span class="comment"># NEO4J_URI=bolt://localhost:7687</span></span><br><span class="line"><span class="comment"># NEO4J_USERNAME=neo4j</span></span><br><span class="line"><span class="comment"># NEO4J_PASSWORD=hello-agents-password</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># Neo4j连接配置</span></span><br><span class="line">NEO4J_DATABASE=neo4j</span><br><span class="line">NEO4J_MAX_CONNECTION_LIFETIME=3600</span><br><span class="line">NEO4J_MAX_CONNECTION_POOL_SIZE=50</span><br><span class="line">NEO4J_CONNECTION_TIMEOUT=60</span><br><span class="line"></span><br><span class="line"><span class="comment"># ==========================</span></span><br><span class="line"><span class="comment"># 嵌入（Embedding）配置示例 - 可从阿里云控制台获取：https://dashscope.aliyun.com/</span></span><br><span class="line"><span class="comment"># ==========================</span></span><br><span class="line"><span class="comment"># - 若为空，dashscope 默认 text-embedding-v3；local 默认 sentence-transformers/all-MiniLM-L6-v2</span></span><br><span class="line">EMBED_MODEL_TYPE=dashscope</span><br><span class="line">EMBED_MODEL_NAME=</span><br><span class="line">EMBED_API_KEY=</span><br><span class="line">EMBED_BASE_URL=</span><br></pre></td></tr></table></figure>
+
+<h1 id="记忆系统：让智能体拥有记忆"><a href="#记忆系统：让智能体拥有记忆" class="headerlink" title="记忆系统：让智能体拥有记忆"></a>记忆系统：让智能体拥有记忆</h1><h2 id="记忆系统的工作流程"><a href="#记忆系统的工作流程" class="headerlink" title="记忆系统的工作流程"></a>记忆系统的工作流程</h2><p>人类记住一件事，会经历 <b>编码（转格式）→ 存储（放进去）→ 检索（找出来）→ 整合（短期变长期）→ 遗忘（清垃圾）</b> 五个阶段。</p>
+<ol>
+<li><b>编码（Encoding）</b>：将感知到的信息转换为可存储的形式</li>
+<li><b>存储（Storage）</b>：将编码后的信息保存在记忆系统中</li>
+<li><b>检索（Retrieval）</b>：根据需要从记忆中提取相关信息</li>
+<li><b>整合（Consolidation）</b>：将短期记忆转化为长期记忆</li>
+<li><b>遗忘（Forgetting）</b>：删除不重要或过时的信息</li>
+</ol>
+<p>HelloAgents 把这五个阶段直接搬进了代码，并按信息的性质分了四个“专属房间”：</p>
+<ul>
+<li><b>工作记忆（Working）：</b> 它扮演着智能体“短期记忆”的角色，主要用于存储当前对话的上下文信息。为确保高速访问和响应，其容量被有意限制（例如，默认50条），并且生命周期与单个会话绑定，会话结束后便会自动清理。</li>
+<li><b>情景记忆（Episodic）：</b> 它负责长期存储具体的交互事件和智能体的学习经历。与工作记忆不同，情景记忆包含了丰富的上下文信息，并支持按时间序列或主题进行回顾式检索，是智能体“复盘”和学习过往经验的基础。</li>
+<li><b>语义记忆（Semantic）：</b> 它存储的是更为抽象的知识、概念和规则。例如，通过对话了解到的用户偏好、需要长期遵守的指令或领域知识点，都适合存放在这里。这部分记忆具有高度的持久性和重要性，是智能体形成“知识体系”和进行关联推理的核心。</li>
+<li><b>感知记忆（Perceptual）：</b> 该模块专门处理图像、音频等多模态信息，并支持跨模态检索。其生命周期会根据信息的重要性和可用存储空间进行动态管理。</li>
+</ul>
+<p><img src="/notion-assets/86b1c033c94480d533c63e1d.png" alt="笔记插图"></p>
+<p><img src="/notion-assets/9a2ec8517a2b9565e49c5af1.png" alt="笔记插图"></p>
+<h2 id="快速体验：30秒上手记忆系统"><a href="#快速体验：30秒上手记忆系统" class="headerlink" title="快速体验：30秒上手记忆系统"></a>快速体验：30秒上手记忆系统</h2><p>在深入实现细节之前，让我们先快速体验一下记忆系统的基本功能：</p>
+<h2 id="MemoryTool详解"><a href="#MemoryTool详解" class="headerlink" title="MemoryTool详解"></a>MemoryTool详解</h2><h2 id="MemoryManager详解"><a href="#MemoryManager详解" class="headerlink" title="MemoryManager详解"></a>MemoryManager详解</h2><h2 id="四种记忆类型"><a href="#四种记忆类型" class="headerlink" title="四种记忆类型"></a>四种记忆类型</h2><h1 id="RAG系统：知识检索增强"><a href="#RAG系统：知识检索增强" class="headerlink" title="RAG系统：知识检索增强"></a>RAG系统：知识检索增强</h1><h1 id="构建智能文档问答助手"><a href="#构建智能文档问答助手" class="headerlink" title="构建智能文档问答助手"></a>构建智能文档问答助手</h1></div>
+    <footer class="article-footer"><a href="/archives/">继续阅读</a></footer>
+  </article>
+  <aside class="article-toc" aria-label="文章目录"><h2>文章目录</h2><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%BB%8E%E8%AE%A4%E7%9F%A5%E7%A7%91%E5%AD%A6%E5%88%B0%E6%99%BA%E8%83%BD%E4%BD%93%E8%AE%B0%E5%BF%86"><span class="toc-text">从认知科学到智能体记忆</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%BA%E7%B1%BB%E8%AE%B0%E5%BF%86%E7%9A%84%E5%90%AF%E5%8F%91"><span class="toc-text">人类记忆的启发</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%BA%E4%BD%95%E6%99%BA%E8%83%BD%E4%BD%93%E9%9C%80%E8%A6%81%E8%AE%B0%E5%BF%86%E4%B8%8ERAG"><span class="toc-text">为何智能体需要记忆与RAG</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%AE%B0%E5%BF%86%E4%B8%8ERAG%E7%B3%BB%E7%BB%9F%E6%9E%B6%E6%9E%84%E8%AE%BE%E8%AE%A1"><span class="toc-text">记忆与RAG系统架构设计</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%9C%AC%E7%AB%A0%E5%AD%A6%E4%B9%A0%E7%9B%AE%E6%A0%87%E4%B8%8E%E5%BF%AB%E9%80%9F%E4%BD%93%E9%AA%8C"><span class="toc-text">本章学习目标与快速体验</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E8%AE%B0%E5%BF%86%E7%B3%BB%E7%BB%9F%EF%BC%9A%E8%AE%A9%E6%99%BA%E8%83%BD%E4%BD%93%E6%8B%A5%E6%9C%89%E8%AE%B0%E5%BF%86"><span class="toc-text">记忆系统：让智能体拥有记忆</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%AE%B0%E5%BF%86%E7%B3%BB%E7%BB%9F%E7%9A%84%E5%B7%A5%E4%BD%9C%E6%B5%81%E7%A8%8B"><span class="toc-text">记忆系统的工作流程</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%BF%AB%E9%80%9F%E4%BD%93%E9%AA%8C%EF%BC%9A30%E7%A7%92%E4%B8%8A%E6%89%8B%E8%AE%B0%E5%BF%86%E7%B3%BB%E7%BB%9F"><span class="toc-text">快速体验：30秒上手记忆系统</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#MemoryTool%E8%AF%A6%E8%A7%A3"><span class="toc-text">MemoryTool详解</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#MemoryManager%E8%AF%A6%E8%A7%A3"><span class="toc-text">MemoryManager详解</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B%E7%A7%8D%E8%AE%B0%E5%BF%86%E7%B1%BB%E5%9E%8B"><span class="toc-text">四种记忆类型</span></a></li></ol></li><li class="toc-item toc-level-1"><a class="toc-link" href="#RAG%E7%B3%BB%E7%BB%9F%EF%BC%9A%E7%9F%A5%E8%AF%86%E6%A3%80%E7%B4%A2%E5%A2%9E%E5%BC%BA"><span class="toc-text">RAG系统：知识检索增强</span></a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#%E6%9E%84%E5%BB%BA%E6%99%BA%E8%83%BD%E6%96%87%E6%A1%A3%E9%97%AE%E7%AD%94%E5%8A%A9%E6%89%8B"><span class="toc-text">构建智能文档问答助手</span></a></li></ol></aside>
+</div>
+  </div>
+</div>
+</main>
+  <footer class="site-footer"><div><a class="footer-brand" href="/">Ella的闯关记录</a></div><div><a href="/timeline/">学习动态</a><a href="/archives/">文章归档</a><span>© 2026 Ella</span></div></footer>
+</body>
+</html>
