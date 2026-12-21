@@ -68,17 +68,34 @@ if (projectFilters.length && projectItems.length) {
     });
   });
 }
+async function copyText(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch { /* fallback below */ }
+  }
+  const input = document.createElement('textarea');
+  input.value = text;
+  input.setAttribute('readonly', '');
+  input.style.position = 'fixed';
+  input.style.opacity = '0';
+  document.body.append(input);
+  input.select();
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch { ok = false; }
+  input.remove();
+  return ok;
+}
 document.querySelectorAll('[data-copy-email]').forEach(btn => {
-  btn.addEventListener('click', async () => {
+  btn.addEventListener('click', async event => {
+    event.preventDefault();
     const email = btn.getAttribute('data-copy-email');
     if (!email) return;
-    const prev = btn.textContent;
-    try {
-      await navigator.clipboard.writeText(email);
-      btn.textContent = '已复制邮箱';
-    } catch {
-      btn.textContent = email;
+    const ok = await copyText(email);
+    if (window.ellaMessage) {
+      if (ok) window.ellaMessage.success({ message: '已复制邮箱：' + email, duration: 2000 });
+      else window.ellaMessage.warning({ message: '复制失败，请手动复制：' + email, duration: 2500 });
     }
-    setTimeout(() => { btn.textContent = prev; }, 1800);
   });
 });
