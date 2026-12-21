@@ -1522,6 +1522,22 @@ summary.notion-row::-webkit-details-marker { display: none; }
 .nikki-email-copy { padding: 0; border: 0; background: transparent; color: var(--accent); font: inherit; cursor: pointer; text-align: left; }
 .nikki-email-copy:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
 .nikki-email-copy:active { transform: none; color: var(--accent); }
+.el-message.ella-px-message {
+  background: #fff5f9;
+  border: 2px solid var(--px-outline, #6e3f53);
+  border-radius: 0;
+  padding: 10px 18px;
+  box-shadow: inset -2px -2px 0 0 #f4d6e1, inset 2px 2px 0 0 #ffffff, 4px 4px 0 0 rgba(110, 63, 83, .22);
+}
+.el-message.ella-px-message .el-message__icon {
+  color: var(--accent, #a13d61);
+  font-size: 16px;
+}
+.el-message.ella-px-message .el-message__content {
+  color: #5b2d42;
+  font-weight: 600;
+  font-size: 14px;
+}
 @media (max-width: 760px) {
   .project-item { grid-template-columns: minmax(0, 1fr); }
 }

@@ -94,8 +94,8 @@ document.querySelectorAll('[data-copy-email]').forEach(btn => {
     if (!email) return;
     const ok = await copyText(email);
     if (window.ellaMessage) {
-      if (ok) window.ellaMessage.success({ message: '已复制邮箱：' + email, duration: 2000 });
-      else window.ellaMessage.warning({ message: '复制失败，请手动复制：' + email, duration: 2500 });
+      if (ok) window.ellaMessage.success({ message: '已复制邮箱：' + email, duration: 2000, customClass: 'ella-px-message' });
+      else window.ellaMessage.warning({ message: '复制失败，请手动复制：' + email, duration: 2500, customClass: 'ella-px-message' });
     }
   });
 });
