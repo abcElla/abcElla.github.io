@@ -1,10 +1,23 @@
+
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fff8fa">
-  <meta name="description" content="算法刷题、技术学习与项目实践，记录每一次从理解到实现的过程。">
+  <meta name="description" content="Ella 的技术学习手记与项目实践：记录 AI Agent、全栈开发、效率工具与数据结构算法的思考与实现。">
+  <link rel="canonical" href="https://abcElla.github.io/journal/">
+  <link rel="alternate" type="application/atom+xml" title="Ella的闯关记录" href="/atom.xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ella的闯关记录">
+  <meta property="og:title" content="随记 · Ella的闯关记录">
+  <meta property="og:description" content="Ella 的技术学习手记与项目实践：记录 AI Agent、全栈开发、效率工具与数据结构算法的思考与实现。">
+  <meta property="og:url" content="https://abcElla.github.io/journal/">
+  <meta property="og:image" content="https://abcElla.github.io/images/ella-avatar-px.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="随记 · Ella的闯关记录">
+  <meta name="twitter:description" content="Ella 的技术学习手记与项目实践：记录 AI Agent、全栈开发、效率工具与数据结构算法的思考与实现。">
+  <meta name="twitter:image" content="https://abcElla.github.io/images/ella-avatar-px.png">
   <title>随记 · Ella的闯关记录</title>
   <link rel="icon" href="/images/favicon.svg?v=2" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/ella-ui.css">
@@ -27,6 +40,7 @@
       <nav class="navigation" id="navigation" aria-label="主导航">
         
         <a href="/">首页</a>
+        <a href="/projects/">项目实践</a>
         <a href="/records/" class="active" aria-current="page">闯关记录</a>
         <a href="/timeline/">学习动态</a>
         <a href="/about/">关于我</a>
@@ -47,28 +61,11 @@
       
       <article class="px-memo-card">
         <div class="px-memo-bar px-memo-bar--rose">
-          <time datetime="2026-12-15T06:55:00.000Z">2026.12.15</time>
-          <svg class="px-icon px-bookmark-svg" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="3" y="2" width="10" height="10"/><rect x="3" y="12" width="3" height="2"/><rect x="10" y="12" width="3" height="2"/></svg>
-        </div>
-        <div class="px-memo-body">
-          <span class="px-watermark" aria-hidden="true"><svg class="px-icon px-wm-svg" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="7" y="1" width="2" height="4"/><rect x="7" y="11" width="2" height="4"/><rect x="1" y="7" width="4" height="2"/><rect x="11" y="7" width="4" height="2"/><rect x="5" y="5" width="6" height="6"/></svg></span>
-          <h2><a href="/2026/12/15/rclone-dual-track-backup-skill/">Rclone 双轨增量云端自动备份 Skill：服务器防丢与空间释放实践</a></h2>
-          <p>为解决服务器硬盘空间不足、避免服务器宕机导致代码与实验数据丢失，封装了一套基于 rclone + Google Drive 的双轨增量实时监控与定时备份 Agent Skill。</p>
-          
-          <div class="px-memo-foot">
-            <div class="post-tags"><a href="/search/?tag=Rclone"># Rclone</a><a href="/search/?tag=Google%20Drive"># Google Drive</a><a href="/search/?tag=Agent%20Skill"># Agent Skill</a><a href="/search/?tag=%E6%9C%8D%E5%8A%A1%E5%99%A8%E8%BF%90%E7%BB%B4"># 服务器运维</a></div>
-          </div>
-          
-        </div>
-      </article>
-      
-      <article class="px-memo-card">
-        <div class="px-memo-bar px-memo-bar--sky">
           <time datetime="2026-12-07T13:23:41.217Z">2026.12.07</time>
           <svg class="px-icon px-bookmark-svg" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="3" y="2" width="10" height="10"/><rect x="3" y="12" width="3" height="2"/><rect x="10" y="12" width="3" height="2"/></svg>
         </div>
         <div class="px-memo-body">
-          <span class="px-watermark" aria-hidden="true"><svg class="px-icon px-wm-svg" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="7" y="2" width="2" height="2"/><rect x="6" y="4" width="4" height="2"/><rect x="4" y="6" width="8" height="5"/><rect x="5" y="11" width="6" height="2"/><rect x="6" y="13" width="4" height="1"/></svg></span>
+          <span class="px-watermark" aria-hidden="true"><svg class="px-icon px-wm-svg" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="7" y="1" width="2" height="4"/><rect x="7" y="11" width="2" height="4"/><rect x="1" y="7" width="4" height="2"/><rect x="11" y="7" width="4" height="2"/><rect x="5" y="5" width="6" height="6"/></svg></span>
           <h2><a href="/notes/3863a60a-5bb1-4f9a-a691-75273ca2eb4d/">研迹核心算法机制总结</a></h2>
           <p>「研迹」智能科研培养与管理平台——核心算法机制总结本文档基于《研迹技术报告》与决赛答辩演示逻辑，系统梳理了平台在智能体推理、经验记忆演化、可信归因检索及人机协同规划中融合的 6 项核心算法机制，并通过…</p>
           
@@ -76,12 +73,12 @@
       </article>
       
       <article class="px-memo-card">
-        <div class="px-memo-bar px-memo-bar--gold">
+        <div class="px-memo-bar px-memo-bar--sky">
           <time datetime="2026-11-25T04:00:00.000Z">2026.11.25</time>
           <svg class="px-icon px-bookmark-svg" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="3" y="2" width="10" height="10"/><rect x="3" y="12" width="3" height="2"/><rect x="10" y="12" width="3" height="2"/></svg>
         </div>
         <div class="px-memo-body">
-          <span class="px-watermark" aria-hidden="true"><svg class="px-icon px-wm-svg" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="7" y="2" width="2" height="3"/><rect x="2" y="5" width="12" height="2"/><rect x="4" y="7" width="8" height="2"/><rect x="5" y="9" width="6" height="2"/><rect x="3" y="11" width="3" height="2"/><rect x="10" y="11" width="3" height="2"/></svg></span>
+          <span class="px-watermark" aria-hidden="true"><svg class="px-icon px-wm-svg" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="7" y="2" width="2" height="2"/><rect x="6" y="4" width="4" height="2"/><rect x="4" y="6" width="8" height="5"/><rect x="5" y="11" width="6" height="2"/><rect x="6" y="13" width="4" height="1"/></svg></span>
           <h2><a href="/2026/11/25/personal-blog/">Hexo + GitHub Pages：个人博客搭建与实践</a></h2>
           <p>从环境准备、本地预览到 GitHub Pages 发布，记录个人博客的搭建流程，以及 Notion 同步、算法专题和 Loopy 游戏首页的实现。</p>
           
@@ -99,6 +96,6 @@
   
 </div>
 </main>
-  <footer class="site-footer"><div><a class="footer-brand" href="/">Ella的闯关记录</a></div><div><a href="/timeline/">学习动态</a><a href="/archives/">文章归档</a><span>© 2026 Ella</span></div></footer>
+  <footer class="site-footer"><div><a class="footer-brand" href="/">Ella的闯关记录</a></div><div><a href="/projects/">项目实践</a><a href="/timeline/">学习动态</a><a href="/archives/">文章归档</a><a href="/atom.xml">RSS</a><a href="mailto:19375564788@qq.com">邮箱</a><span>© 2026 Ella</span></div></footer>
 </body>
 </html>

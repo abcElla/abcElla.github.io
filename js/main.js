@@ -51,3 +51,34 @@ if (badgeModal) {
   badgeModal.querySelectorAll('[data-badge-close]').forEach(btn => btn.addEventListener('click', () => badgeModal.close()));
   badgeModal.addEventListener('click', event => { if (event.target === badgeModal) badgeModal.close(); });
 }
+const projectFilters = [...document.querySelectorAll('[data-project-filter]')];
+const projectItems = [...document.querySelectorAll('[data-project-showcase] [data-project-kind]')];
+if (projectFilters.length && projectItems.length) {
+  projectFilters.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.getAttribute('data-project-filter');
+      projectFilters.forEach(other => {
+        const active = other === btn;
+        other.classList.toggle('is-active', active);
+        other.setAttribute('aria-pressed', String(active));
+      });
+      projectItems.forEach(card => {
+        card.hidden = target !== 'all' && card.getAttribute('data-project-kind') !== target;
+      });
+    });
+  });
+}
+document.querySelectorAll('[data-copy-email]').forEach(btn => {
+  btn.addEventListener('click', async () => {
+    const email = btn.getAttribute('data-copy-email');
+    if (!email) return;
+    const prev = btn.textContent;
+    try {
+      await navigator.clipboard.writeText(email);
+      btn.textContent = '已复制邮箱';
+    } catch {
+      btn.textContent = email;
+    }
+    setTimeout(() => { btn.textContent = prev; }, 1800);
+  });
+});

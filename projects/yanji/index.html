@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -5,6 +6,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fff8fa">
   <meta name="description" content="基于 Flutter、Spring Boot 与 Spring AI 的科研协同应用，整合阶段任务、周报、论文资料和 AI 科研辅助。">
+  <link rel="canonical" href="https://abcElla.github.io/projects/yanji/">
+  <link rel="alternate" type="application/atom+xml" title="Ella的闯关记录" href="/atom.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Ella的闯关记录">
+  <meta property="og:title" content="研迹：师生科研协同与 AI 辅助平台 · Ella的闯关记录">
+  <meta property="og:description" content="基于 Flutter、Spring Boot 与 Spring AI 的科研协同应用，整合阶段任务、周报、论文资料和 AI 科研辅助。">
+  <meta property="og:url" content="https://abcElla.github.io/projects/yanji/">
+  <meta property="og:image" content="https://abcElla.github.io/images/projects/yanji-student.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="研迹：师生科研协同与 AI 辅助平台 · Ella的闯关记录">
+  <meta name="twitter:description" content="基于 Flutter、Spring Boot 与 Spring AI 的科研协同应用，整合阶段任务、周报、论文资料和 AI 科研辅助。">
+  <meta name="twitter:image" content="https://abcElla.github.io/images/projects/yanji-student.png">
   <title>研迹：师生科研协同与 AI 辅助平台 · Ella的闯关记录</title>
   <link rel="icon" href="/images/favicon.svg?v=2" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/ella-ui.css">
@@ -16,7 +29,7 @@
   <script defer src="/assets/ella-ui.js"></script>
   <script defer src="/js/main.js"></script>
   <script defer src="/assets/knowledge.js"></script>
-  
+  <script defer src="/assets/mermaid/mermaid.min.js"></script><script defer src="/assets/mermaid-init.js"></script>
 <meta name="generator" content="Hexo 8.1.2"></head>
 <body class="is-reading-page">
   <a class="skip-link" href="#main">跳转到内容</a>
@@ -27,7 +40,8 @@
       <nav class="navigation" id="navigation" aria-label="主导航">
         
         <a href="/">首页</a>
-        <a href="/records/" class="active" aria-current="page">闯关记录</a>
+        <a href="/projects/" class="active" aria-current="page">项目实践</a>
+        <a href="/records/">闯关记录</a>
         <a href="/timeline/">学习动态</a>
         <a href="/about/">关于我</a>
       </nav>
@@ -44,11 +58,13 @@
       <a class="sidebar-back" href="/records/">← 返回闯关记录</a>
       <a class="sidebar-module-title" href="/projects/">
         <span>项目实践</span>
-        <span class="sidebar-count">1</span>
+        <span class="sidebar-count">2</span>
       </a>
       <ul class="sidebar-list sidebar-list--root">
         
           
+          
+          <li class="sidebar-item"><a class="sidebar-link" href="/2026/12/15/rclone-dual-track-backup-skill/">Rclone 双轨增量云端自动备份 Skill：服务器防丢与空间释放实践</a></li>
           
           <li class="sidebar-item"><a class="sidebar-link is-active" href="/projects/yanji/" aria-current="page">研迹：师生科研协同与 AI 辅助平台</a></li>
           
@@ -79,7 +95,41 @@
         
       </div>
       
+      
+      <div class="project-metrics-grid" aria-label="工程亮点速览">
+        
+        <div class="project-metric-card">
+          
+          <div class="project-metric-label">解决痛点</div>
+          <div class="project-metric-value">师生科研任务、资料与周报协同分散</div>
+          
+        </div>
+        
+        <div class="project-metric-card">
+          
+          <div class="project-metric-label">系统架构</div>
+          <div class="project-metric-value">Flutter + Spring Boot + 独立 Spring AI Agent</div>
+          
+        </div>
+        
+        <div class="project-metric-card">
+          
+          <div class="project-metric-label">Agent 机制</div>
+          <div class="project-metric-value">授权上下文检索 + 租约心跳异步任务流</div>
+          
+        </div>
+        
+        <div class="project-metric-card">
+          
+          <div class="project-metric-label">工程交付</div>
+          <div class="project-metric-value">MySQL / MinIO + 一键脚本化部署验证</div>
+          
+        </div>
+        
+      </div>
+      
     </header>
+    
     <details class="reading-outline"><summary>本篇目录</summary><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%A1%B9%E7%9B%AE%E4%BB%8B%E7%BB%8D"><span class="toc-text">项目介绍</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%BB%E8%A6%81%E5%8A%9F%E8%83%BD"><span class="toc-text">主要功能</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%8A%80%E6%9C%AF%E6%A0%88"><span class="toc-text">技术栈</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%B3%BB%E7%BB%9F%E5%A6%82%E4%BD%95%E5%8D%8F%E4%BD%9C"><span class="toc-text">系统如何协作</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%AE%9E%E7%8E%B0%E4%B8%AD%E5%80%BC%E5%BE%97%E8%AE%B0%E5%BD%95%E7%9A%84%E8%AE%BE%E8%AE%A1"><span class="toc-text">实现中值得记录的设计</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%B8%9A%E5%8A%A1%E6%9C%8D%E5%8A%A1%E4%B8%8E-Agent-%E5%88%86%E7%A6%BB"><span class="toc-text">业务服务与 Agent 分离</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%9B%B4%E7%BB%95%E6%8E%88%E6%9D%83%E8%B5%84%E6%96%99%E7%BB%84%E7%BB%87-AI-%E4%B8%8A%E4%B8%8B%E6%96%87"><span class="toc-text">围绕授权资料组织 AI 上下文</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%B7%9F%E8%B8%AA%E5%BC%82%E6%AD%A5%E4%BB%BB%E5%8A%A1%E7%9A%84%E8%BF%90%E8%A1%8C%E8%BF%87%E7%A8%8B"><span class="toc-text">跟踪异步任务的运行过程</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%8A%8A%E6%9C%AC%E5%9C%B0%E9%83%A8%E7%BD%B2%E6%AD%A5%E9%AA%A4%E8%84%9A%E6%9C%AC%E5%8C%96"><span class="toc-text">把本地部署步骤脚本化</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%BA%90%E7%A0%81%E4%B8%8E%E6%96%87%E6%A1%A3"><span class="toc-text">源码与文档</span></a></li></ol></details>
     <div class="prose"><p><img src="/images/projects/yanji-student.png" alt="研迹学生端科研工作空间界面"></p>
 <p><img src="/images/projects/yanji-mentor.png" alt="研迹导师端工作空间界面"></p>
@@ -147,7 +197,14 @@
 <td>Maven 构建，PowerShell 脚本完成配置、数据库初始化、服务启动及健康检查</td>
 </tr>
 </tbody></table>
-<h2 id="系统如何协作"><a href="#系统如何协作" class="headerlink" title="系统如何协作"></a>系统如何协作</h2><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">Flutter Android 客户端</span><br><span class="line">          │ HTTP API</span><br><span class="line">          ▼</span><br><span class="line">Spring Boot 业务后端</span><br><span class="line">          ├── MySQL：用户、阶段、任务与科研记录</span><br><span class="line">          ├── MinIO：论文和附件</span><br><span class="line">          └── AI Agent：独立任务服务</span><br><span class="line">                        ├── 读取授权上下文与检索证据</span><br><span class="line">                        ├── 通过 Spring AI 调用模型</span><br><span class="line">                        └── 回传运行事件与结果</span><br></pre></td></tr></table></figure>
+<h2 id="系统如何协作"><a href="#系统如何协作" class="headerlink" title="系统如何协作"></a>系统如何协作</h2><figure class="mermaid-diagram" data-mermaid-diagram><pre class="mermaid">flowchart TB
+    App[&quot;Flutter Android 客户端&lt;br/&gt;总览 · 任务 · 资料 · AI 助教&quot;] --&gt;|&quot;HTTP API&quot;| Backend[&quot;Spring Boot 业务后端&lt;br/&gt;权限 · 业务接口 · 资料管理&quot;]
+    Backend --&gt; DB[(&quot;MySQL&lt;br/&gt;用户 · 阶段 · 任务 · 周报&quot;)]
+    Backend --&gt; Storage[(&quot;MinIO&lt;br/&gt;论文与附件存储&quot;)]
+    Backend --&gt;|&quot;异步任务认领 / 租约心跳&quot;| Agent[&quot;独立 AI Agent 服务 (Spring AI)&quot;]
+    Agent --&gt; Context[&quot;读取授权上下文 &amp;amp; 检索证据&quot;]
+    Context --&gt; LLM[&quot;模型网关调用大模型&quot;]
+    LLM --&gt;|&quot;回传运行事件与结果&quot;| Backend</pre></figure>
 
 <p>手机通过业务后端访问应用功能。Agent 与文件存储由后端对接，客户端不需要直接连接这些内部服务。仓库提供的本地部署方案让 Windows 电脑运行服务，Android 手机在同一局域网内访问。</p>
 <h2 id="实现中值得记录的设计"><a href="#实现中值得记录的设计" class="headerlink" title="实现中值得记录的设计"></a>实现中值得记录的设计</h2><h3 id="业务服务与-Agent-分离"><a href="#业务服务与-Agent-分离" class="headerlink" title="业务服务与 Agent 分离"></a>业务服务与 Agent 分离</h3><p>业务后端与 Agent 是两个独立的 Java 工程。身份、权限和业务数据由后端管理，模型调用与科研辅助流程集中在 Agent 中，便于分别配置和维护。</p>
@@ -161,6 +218,21 @@
 </ul>
 <p>以上介绍根据仓库当前的部署文档、依赖配置、客户端路由和 Agent 工作流整理；具体安装步骤以仓库 README 为准。</p>
 </div>
+    
+    <section class="article-cta px-box" aria-label="作者与联系方式">
+      <div class="article-cta-body">
+        <div class="article-cta-title">交流与讨论</div>
+        <p>我是 Ella，平时记录 <strong>AI Agent、全栈开发与效率工具</strong> 的学习与实践过程。如果你对这篇内容有任何想法或建议，欢迎随时联系交流。</p>
+      </div>
+      <div class="article-cta-actions">
+        
+        <a class="px-btn px-btn--primary px-btn--sm" href="mailto:19375564788@qq.com"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span>发送邮件</span></a>
+        <button type="button" class="px-btn px-btn--sm" data-copy-email="19375564788@qq.com">复制邮箱</button>
+        
+        <a class="px-btn px-btn--sm" href="https://github.com/abcElla" target="_blank" rel="noopener noreferrer"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4 1-4-2-6-2m12 5v-4a3.5 3.5 0 0 0-1-3c3-.3 6-1.5 6-6a5 5 0 0 0-1.4-3.5A4.5 4.5 0 0 0 18.5 2S17.3 1.7 15 3.4a12 12 0 0 0-6 0C6.7 1.7 5.5 2 5.5 2a4.5 4.5 0 0 0-.1 3.5A5 5 0 0 0 4 9c0 4.5 3 5.7 6 6a3.5 3.5 0 0 0-1 3v4"/></svg><span>GitHub</span></a>
+      </div>
+    </section>
+    
     <footer class="article-footer"><a href="/archives/">继续阅读</a></footer>
   </article>
   <aside class="article-toc" aria-label="文章目录"><h2>文章目录</h2><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%A1%B9%E7%9B%AE%E4%BB%8B%E7%BB%8D"><span class="toc-text">项目介绍</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%BB%E8%A6%81%E5%8A%9F%E8%83%BD"><span class="toc-text">主要功能</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%8A%80%E6%9C%AF%E6%A0%88"><span class="toc-text">技术栈</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%B3%BB%E7%BB%9F%E5%A6%82%E4%BD%95%E5%8D%8F%E4%BD%9C"><span class="toc-text">系统如何协作</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%AE%9E%E7%8E%B0%E4%B8%AD%E5%80%BC%E5%BE%97%E8%AE%B0%E5%BD%95%E7%9A%84%E8%AE%BE%E8%AE%A1"><span class="toc-text">实现中值得记录的设计</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%B8%9A%E5%8A%A1%E6%9C%8D%E5%8A%A1%E4%B8%8E-Agent-%E5%88%86%E7%A6%BB"><span class="toc-text">业务服务与 Agent 分离</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%9B%B4%E7%BB%95%E6%8E%88%E6%9D%83%E8%B5%84%E6%96%99%E7%BB%84%E7%BB%87-AI-%E4%B8%8A%E4%B8%8B%E6%96%87"><span class="toc-text">围绕授权资料组织 AI 上下文</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%B7%9F%E8%B8%AA%E5%BC%82%E6%AD%A5%E4%BB%BB%E5%8A%A1%E7%9A%84%E8%BF%90%E8%A1%8C%E8%BF%87%E7%A8%8B"><span class="toc-text">跟踪异步任务的运行过程</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%8A%8A%E6%9C%AC%E5%9C%B0%E9%83%A8%E7%BD%B2%E6%AD%A5%E9%AA%A4%E8%84%9A%E6%9C%AC%E5%8C%96"><span class="toc-text">把本地部署步骤脚本化</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%BA%90%E7%A0%81%E4%B8%8E%E6%96%87%E6%A1%A3"><span class="toc-text">源码与文档</span></a></li></ol></aside>
@@ -168,6 +240,6 @@
   </div>
 </div>
 </main>
-  <footer class="site-footer"><div><a class="footer-brand" href="/">Ella的闯关记录</a></div><div><a href="/timeline/">学习动态</a><a href="/archives/">文章归档</a><span>© 2026 Ella</span></div></footer>
+  <footer class="site-footer"><div><a class="footer-brand" href="/">Ella的闯关记录</a></div><div><a href="/projects/">项目实践</a><a href="/timeline/">学习动态</a><a href="/archives/">文章归档</a><a href="/atom.xml">RSS</a><a href="mailto:19375564788@qq.com">邮箱</a><span>© 2026 Ella</span></div></footer>
 </body>
 </html>

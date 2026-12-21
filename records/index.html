@@ -1,10 +1,23 @@
+
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fff8fa">
-  <meta name="description" content="算法刷题、技术学习与项目实践，记录每一次从理解到实现的过程。">
+  <meta name="description" content="Ella 的技术学习手记与项目实践：记录 AI Agent、全栈开发、效率工具与数据结构算法的思考与实现。">
+  <link rel="canonical" href="https://abcElla.github.io/records/">
+  <link rel="alternate" type="application/atom+xml" title="Ella的闯关记录" href="/atom.xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ella的闯关记录">
+  <meta property="og:title" content="闯关记录 · Ella的闯关记录">
+  <meta property="og:description" content="Ella 的技术学习手记与项目实践：记录 AI Agent、全栈开发、效率工具与数据结构算法的思考与实现。">
+  <meta property="og:url" content="https://abcElla.github.io/records/">
+  <meta property="og:image" content="https://abcElla.github.io/images/ella-avatar-px.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="闯关记录 · Ella的闯关记录">
+  <meta name="twitter:description" content="Ella 的技术学习手记与项目实践：记录 AI Agent、全栈开发、效率工具与数据结构算法的思考与实现。">
+  <meta name="twitter:image" content="https://abcElla.github.io/images/ella-avatar-px.png">
   <title>闯关记录 · Ella的闯关记录</title>
   <link rel="icon" href="/images/favicon.svg?v=2" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/ella-ui.css">
@@ -27,6 +40,7 @@
       <nav class="navigation" id="navigation" aria-label="主导航">
         
         <a href="/">首页</a>
+        <a href="/projects/">项目实践</a>
         <a href="/records/" class="active" aria-current="page">闯关记录</a>
         <a href="/timeline/">学习动态</a>
         <a href="/about/">关于我</a>
@@ -36,7 +50,45 @@
   </header>
   <main id="main" class="site-main">
 <header class="page-heading"><span class="topic-icon topic-icon--px"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></span><h1>闯关记录</h1></header>
+
+<section class="featured-strip" aria-label="精选代表作">
+  <div class="featured-shelf px-box">
+    <div class="featured-shelf-head">
+      <div class="featured-shelf-title">
+        <span class="featured-shelf-icon" aria-hidden="true"><svg class="px-icon px-mini-svg" viewBox="0 0 18 18" aria-hidden="true"><rect x="3" y="11" width="12" height="4" fill="#f4d172" stroke="#6e3f53" stroke-width="1.3"/><rect x="3" y="5" width="3" height="6" fill="#f4d172" stroke="#6e3f53" stroke-width="1.2"/><rect x="7.5" y="3" width="3" height="8" fill="#ffe89c" stroke="#6e3f53" stroke-width="1.2"/><rect x="12" y="5" width="3" height="6" fill="#f4d172" stroke="#6e3f53" stroke-width="1.2"/><rect x="8" y="12" width="2" height="2" fill="#d64d78"/></svg></span>
+        <h2>精选代表作</h2>
+      </div>
+      <a class="read-link" href="/projects/">查看全部项目与工具 →</a>
+    </div>
+    <div class="featured-grid">
+      
+      <a class="featured-card" href="/2026/12/15/rclone-dual-track-backup-skill/">
+        <div class="featured-card-meta">
+          <span class="featured-card-badge featured-card-badge--tool">开源小工具</span>
+          <time datetime="2026-12-15T06:55:00.000Z">2026.12</time>
+        </div>
+        <h3>Rclone 双轨增量云端自动备份 Skill：服务器防丢与空间释放实践</h3>
+        <p>为解决服务器硬盘空间不足、避免服务器宕机导致代码与实验数据丢失，封装了一套基于 rclone + Google Drive 的双轨增量实时监控与定时备份 Agent Skill。</p>
+      </a>
+      
+      <a class="featured-card" href="/projects/yanji/">
+        <div class="featured-card-meta">
+          <span class="featured-card-badge">完整系统</span>
+          <time datetime="2026-11-25T02:44:46.000Z">2026.11</time>
+        </div>
+        <h3>研迹：师生科研协同与 AI 辅助平台</h3>
+        <p>基于 Flutter、Spring Boot 与 Spring AI 的科研协同应用，整合阶段任务、周报、论文资料和 AI 科研辅助。</p>
+      </a>
+      
+    </div>
+  </div>
+</section>
+
 <section class="records-hub" aria-label="闯关记录栏目">
+  <div class="collection-bar">
+    <h2>探索栏目</h2>
+    <span>4 个知识模块</span>
+  </div>
   <div class="records-grid">
     
     <article class="records-card px-box">
@@ -133,11 +185,17 @@
           <span class="records-card-icon"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg></span>
           <span>项目实践</span>
         </a>
-        <span class="records-card-count">1 篇</span>
+        <span class="records-card-count">2 篇</span>
       </div>
 
       
         <div class="px-boss-track">
+          
+          <a class="hub-tile px-boss-node" href="/2026/12/15/rclone-dual-track-backup-skill/" title="Rclone 双轨增量云端自动备份 Skill：服务器防丢与空间释放实践">
+            <span class="px-boss-sprite"><svg class="px-icon px-boss-flag" viewBox="0 0 24 28" aria-hidden="true"><rect x="6" y="3" width="2" height="19" fill="#6e3f53"/><rect x="8" y="4" width="12" height="8" fill="#e87ca3" stroke="#6e3f53" stroke-width="1.4"/><rect x="10" y="6" width="4" height="4" fill="#ffe89c"/><rect x="18" y="6" width="3" height="4" fill="#b8456e"/><rect x="3" y="21" width="14" height="4" fill="#f3d6a2" stroke="#6e3f53" stroke-width="1.4"/><rect x="5" y="19" width="10" height="3" fill="#fcebc4" stroke="#6e3f53" stroke-width="1.2"/></svg></span>
+            <span class="px-clear-pill">CLEAR</span>
+            <span class="hub-tile-label">Rclone 双轨增量云端自动备份 Skill：服务器防丢与空间释放实践</span>
+          </a>
           
           <a class="hub-tile px-boss-node" href="/projects/yanji/" title="研迹：师生科研协同与 AI 辅助平台">
             <span class="px-boss-sprite"><svg class="px-icon px-boss-flag" viewBox="0 0 24 28" aria-hidden="true"><rect x="6" y="3" width="2" height="19" fill="#6e3f53"/><rect x="8" y="4" width="12" height="8" fill="#e87ca3" stroke="#6e3f53" stroke-width="1.4"/><rect x="10" y="6" width="4" height="4" fill="#ffe89c"/><rect x="18" y="6" width="3" height="4" fill="#b8456e"/><rect x="3" y="21" width="14" height="4" fill="#f3d6a2" stroke="#6e3f53" stroke-width="1.4"/><rect x="5" y="19" width="10" height="3" fill="#fcebc4" stroke="#6e3f53" stroke-width="1.2"/></svg></span>
@@ -145,12 +203,6 @@
             <span class="hub-tile-label">研迹：师生科研协同与 AI 辅助平台</span>
           </a>
           
-          
-          <div class="hub-tile px-boss-node hub-tile--empty" aria-hidden="true">
-            <span class="px-boss-sprite"><svg class="px-icon px-boss-gate" viewBox="0 0 22 24" aria-hidden="true"><rect x="4" y="6" width="14" height="14" fill="#eedde4" stroke="#8e6d7d" stroke-width="1.4"/><rect x="4" y="3" width="3" height="3" fill="#eedde4" stroke="#8e6d7d" stroke-width="1.2"/><rect x="9.5" y="3" width="3" height="3" fill="#eedde4" stroke="#8e6d7d" stroke-width="1.2"/><rect x="15" y="3" width="3" height="3" fill="#eedde4" stroke="#8e6d7d" stroke-width="1.2"/><rect x="8" y="12" width="6" height="8" fill="#d8bfc9"/></svg></span>
-            <span class="px-boss-stage">BOSS 02</span>
-            <span class="hub-tile-label">待挑战</span>
-          </div>
           
           <div class="hub-tile px-boss-node hub-tile--empty" aria-hidden="true">
             <span class="px-boss-sprite"><svg class="px-icon px-boss-gate" viewBox="0 0 22 24" aria-hidden="true"><rect x="4" y="6" width="14" height="14" fill="#eedde4" stroke="#8e6d7d" stroke-width="1.4"/><rect x="4" y="3" width="3" height="3" fill="#eedde4" stroke="#8e6d7d" stroke-width="1.2"/><rect x="9.5" y="3" width="3" height="3" fill="#eedde4" stroke="#8e6d7d" stroke-width="1.2"/><rect x="15" y="3" width="3" height="3" fill="#eedde4" stroke="#8e6d7d" stroke-width="1.2"/><rect x="8" y="12" width="6" height="8" fill="#d8bfc9"/></svg></span>
@@ -179,7 +231,7 @@
           <span class="records-card-icon"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 3C9 1 3 6 4 13c1 6 9 8 13 2 2-3 3-7 3-12Z"/><path d="M4 21 15 9"/></svg></span>
           <span>随记</span>
         </a>
-        <span class="records-card-count">3 篇</span>
+        <span class="records-card-count">2 篇</span>
       </div>
 
       
@@ -187,23 +239,16 @@
         <div class="px-shelf-wrap">
           <div class="px-shelf-items">
             
-            <a class="hub-tile px-shelf-tile" href="/2026/12/15/rclone-dual-track-backup-skill/" title="Rclone 双轨增量云端自动备份 Skill：服务器防丢与空间释放实践">
+            <a class="hub-tile px-shelf-tile" href="/notes/3863a60a-5bb1-4f9a-a691-75273ca2eb4d/" title="研迹核心算法机制总结">
               <span class="px-collect-sprite">
                 <svg class="px-icon px-shelf-svg" viewBox="0 0 20 22" aria-hidden="true"><rect x="8" y="2" width="4" height="3" fill="#d9a166" stroke="#6e3f53" stroke-width="1.3"/><rect x="7" y="5" width="6" height="3" fill="#ffffff" stroke="#6e3f53" stroke-width="1.3"/><rect x="4" y="8" width="12" height="11" fill="#b7e2fa" stroke="#6e3f53" stroke-width="1.4"/><rect x="5" y="12" width="10" height="6" fill="#f5a6c7"/><rect x="9" y="13" width="2" height="2" fill="#fff6cc"/><rect x="6" y="9" width="2" height="3" fill="#ffffff"/></svg>
                 <span class="px-collect-shadow" aria-hidden="true"></span>
               </span>
             </a>
             
-            <a class="hub-tile px-shelf-tile" href="/notes/3863a60a-5bb1-4f9a-a691-75273ca2eb4d/" title="研迹核心算法机制总结">
-              <span class="px-collect-sprite">
-                <svg class="px-icon px-shelf-svg" viewBox="0 0 20 22" aria-hidden="true"><rect x="2" y="3" width="16" height="17" fill="#ffffff" stroke="#6e3f53" stroke-width="1.4"/><rect x="4" y="5" width="12" height="10" fill="#fde0eb"/><rect x="6" y="7" width="3" height="3" fill="#f4c96b"/><rect x="4" y="11" width="6" height="4" fill="#c7698b"/><rect x="10" y="10" width="6" height="5" fill="#e597b6"/><rect x="7" y="1" width="6" height="3" fill="#f2b8cf"/></svg>
-                <span class="px-collect-shadow" aria-hidden="true"></span>
-              </span>
-            </a>
-            
             <a class="hub-tile px-shelf-tile" href="/2026/11/25/personal-blog/" title="Hexo + GitHub Pages：个人博客搭建与实践">
               <span class="px-collect-sprite">
-                <svg class="px-icon px-shelf-svg-wide" viewBox="0 0 22 20" aria-hidden="true"><rect x="2" y="4" width="18" height="13" fill="#fff6ea" stroke="#6e3f53" stroke-width="1.4"/><path d="M3 5 L11 11 L19 5" fill="none" stroke="#d9b296" stroke-width="1.6"/><rect x="9" y="9" width="4" height="4" fill="#d64d78" stroke="#6e3f53" stroke-width="1.1"/></svg>
+                <svg class="px-icon px-shelf-svg" viewBox="0 0 20 22" aria-hidden="true"><rect x="2" y="3" width="16" height="17" fill="#ffffff" stroke="#6e3f53" stroke-width="1.4"/><rect x="4" y="5" width="12" height="10" fill="#fde0eb"/><rect x="6" y="7" width="3" height="3" fill="#f4c96b"/><rect x="4" y="11" width="6" height="4" fill="#c7698b"/><rect x="10" y="10" width="6" height="5" fill="#e597b6"/><rect x="7" y="1" width="6" height="3" fill="#f2b8cf"/></svg>
                 <span class="px-collect-shadow" aria-hidden="true"></span>
               </span>
             </a>
@@ -211,8 +256,6 @@
           </div>
           <div class="px-shelf-plank" aria-hidden="true"></div>
           <div class="px-shelf-labels">
-            
-            <a class="hub-tile-label px-shelf-label" href="/2026/12/15/rclone-dual-track-backup-skill/" title="Rclone 双轨增量云端自动备份 Skill：服务器防丢与空间释放实践">Rclone 双轨增量云端自动备份 Skill：服务器防丢与空间释放实践</a>
             
             <a class="hub-tile-label px-shelf-label" href="/notes/3863a60a-5bb1-4f9a-a691-75273ca2eb4d/" title="研迹核心算法机制总结">研迹核心算法机制总结</a>
             
@@ -231,6 +274,6 @@
   </div>
 </section>
 </main>
-  <footer class="site-footer"><div><a class="footer-brand" href="/">Ella的闯关记录</a></div><div><a href="/timeline/">学习动态</a><a href="/archives/">文章归档</a><span>© 2026 Ella</span></div></footer>
+  <footer class="site-footer"><div><a class="footer-brand" href="/">Ella的闯关记录</a></div><div><a href="/projects/">项目实践</a><a href="/timeline/">学习动态</a><a href="/archives/">文章归档</a><a href="/atom.xml">RSS</a><a href="mailto:19375564788@qq.com">邮箱</a><span>© 2026 Ella</span></div></footer>
 </body>
 </html>

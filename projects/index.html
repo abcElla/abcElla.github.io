@@ -1,10 +1,23 @@
+
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fff8fa">
-  <meta name="description" content="算法刷题、技术学习与项目实践，记录每一次从理解到实现的过程。">
+  <meta name="description" content="Ella 的技术学习手记与项目实践：记录 AI Agent、全栈开发、效率工具与数据结构算法的思考与实现。">
+  <link rel="canonical" href="https://abcElla.github.io/projects/">
+  <link rel="alternate" type="application/atom+xml" title="Ella的闯关记录" href="/atom.xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ella的闯关记录">
+  <meta property="og:title" content="项目实践 · Ella的闯关记录">
+  <meta property="og:description" content="Ella 的技术学习手记与项目实践：记录 AI Agent、全栈开发、效率工具与数据结构算法的思考与实现。">
+  <meta property="og:url" content="https://abcElla.github.io/projects/">
+  <meta property="og:image" content="https://abcElla.github.io/images/ella-avatar-px.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="项目实践 · Ella的闯关记录">
+  <meta name="twitter:description" content="Ella 的技术学习手记与项目实践：记录 AI Agent、全栈开发、效率工具与数据结构算法的思考与实现。">
+  <meta name="twitter:image" content="https://abcElla.github.io/images/ella-avatar-px.png">
   <title>项目实践 · Ella的闯关记录</title>
   <link rel="icon" href="/images/favicon.svg?v=2" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/ella-ui.css">
@@ -27,7 +40,8 @@
       <nav class="navigation" id="navigation" aria-label="主导航">
         
         <a href="/">首页</a>
-        <a href="/records/" class="active" aria-current="page">闯关记录</a>
+        <a href="/projects/" class="active" aria-current="page">项目实践</a>
+        <a href="/records/">闯关记录</a>
         <a href="/timeline/">学习动态</a>
         <a href="/about/">关于我</a>
       </nav>
@@ -43,22 +57,78 @@
   
   <section class="collection-content" aria-label="项目实践列表">
     
-    <div class="project-showcase">
+    
+    <div class="project-filter-bar" role="group" aria-label="项目类型筛选">
+      <button type="button" class="px-btn px-btn--sm is-active" data-project-filter="all" aria-pressed="true">全部 (2)</button>
+      <button type="button" class="px-btn px-btn--sm" data-project-filter="system" aria-pressed="false">完整系统 (1)</button>
+      <button type="button" class="px-btn px-btn--sm" data-project-filter="tool" aria-pressed="false">开源小工具 (1)</button>
+    </div>
+    
+    <div class="project-showcase" data-project-showcase>
       
-      <article class="project-item px-box">
+      <article class="project-item px-box project-item--no-cover" data-project-kind="tool">
+        <span class="px-check-badge" title="已完成" aria-hidden="true"><svg class="px-icon px-check-svg" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="12" y="3" width="2" height="2"/><rect x="10" y="5" width="2" height="2"/><rect x="8" y="7" width="2" height="2"/><rect x="6" y="9" width="2" height="2"/><rect x="4" y="7" width="2" height="2"/><rect x="2" y="5" width="2" height="2"/></svg></span>
+        
+        <div class="project-body">
+          <div class="post-meta">
+            <span class="project-kind-pill project-kind-pill--tool">开源小工具</span>
+            <span class="meta-separator">/</span>
+            <time datetime="2026-12-15T06:55:00.000Z">2026.12.15</time>
+          </div>
+          <h2><a href="/2026/12/15/rclone-dual-track-backup-skill/">Rclone 双轨增量云端自动备份 Skill：服务器防丢与空间释放实践</a></h2>
+          <div class="px-hp-bar" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          <p>为解决服务器硬盘空间不足、避免服务器宕机导致代码与实验数据丢失，封装了一套基于 rclone + Google Drive 的双轨增量实时监控与定时备份 Agent Skill。</p>
+          
+          <div class="project-highlights">
+            
+            <span class="project-highlight-chip"><strong>解决痛点</strong>：服务器空间紧张 &amp; 宕机防丢</span>
+            
+            <span class="project-highlight-chip"><strong>备份架构</strong>：代码 5s 实时监控 + 大文件定时同步</span>
+            
+            <span class="project-highlight-chip"><strong>弱网容错</strong>：SSH 代理断线重连自动补传</span>
+            
+            <span class="project-highlight-chip"><strong>交付形态</strong>：Agent Skill + 独立 Linux 脚本</span>
+            
+          </div>
+          
+          
+          <div class="post-tags"><a href="/search/?tag=Rclone"># Rclone</a><a href="/search/?tag=Google%20Drive"># Google Drive</a><a href="/search/?tag=Agent%20Skill"># Agent Skill</a><a href="/search/?tag=%E6%9C%8D%E5%8A%A1%E5%99%A8%E8%BF%90%E7%BB%B4"># 服务器运维</a><a href="/search/?tag=%E5%BC%80%E6%BA%90%E5%B0%8F%E5%B7%A5%E5%85%B7"># 开源小工具</a><a href="/search/?tag=AI%20Agent"># AI Agent</a></div>
+          
+          <div class="project-links">
+            <a class="px-btn px-btn--primary" href="/2026/12/15/rclone-dual-track-backup-skill/">查看工具与用法</a>
+            <a class="px-btn" href="https://github.com/abcElla/rclone-dual-track-backup-skill" target="_blank" rel="noopener noreferrer">源码仓库</a>
+            
+          </div>
+        </div>
+      </article>
+      
+      <article class="project-item px-box" data-project-kind="system">
         <span class="px-check-badge" title="已完成" aria-hidden="true"><svg class="px-icon px-check-svg" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="12" y="3" width="2" height="2"/><rect x="10" y="5" width="2" height="2"/><rect x="8" y="7" width="2" height="2"/><rect x="6" y="9" width="2" height="2"/><rect x="4" y="7" width="2" height="2"/><rect x="2" y="5" width="2" height="2"/></svg></span>
         
         <a class="project-cover" href="/projects/yanji/"><img src="/images/projects/yanji-student.png" alt="研迹：师生科研协同与 AI 辅助平台" loading="lazy"></a>
         
         <div class="project-body">
           <div class="post-meta">
-            <span>项目实践</span>
+            <span class="project-kind-pill project-kind-pill--system">完整系统</span>
             <span class="meta-separator">/</span>
             <time datetime="2026-11-25T02:44:46.000Z">2026.11.25</time>
           </div>
           <h2><a href="/projects/yanji/">研迹：师生科研协同与 AI 辅助平台</a></h2>
           <div class="px-hp-bar" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
           <p>基于 Flutter、Spring Boot 与 Spring AI 的科研协同应用，整合阶段任务、周报、论文资料和 AI 科研辅助。</p>
+          
+          <div class="project-highlights">
+            
+            <span class="project-highlight-chip"><strong>解决痛点</strong>：师生科研任务、资料与周报协同分散</span>
+            
+            <span class="project-highlight-chip"><strong>系统架构</strong>：Flutter + Spring Boot + 独立 Spring AI Agent</span>
+            
+            <span class="project-highlight-chip"><strong>Agent 机制</strong>：授权上下文检索 + 租约心跳异步任务流</span>
+            
+            <span class="project-highlight-chip"><strong>工程交付</strong>：MySQL / MinIO + 一键脚本化部署验证</span>
+            
+          </div>
+          
           
           <div class="post-tags"><a href="/search/?tag=Flutter"># Flutter</a><a href="/search/?tag=Spring%20Boot"># Spring Boot</a><a href="/search/?tag=Spring%20AI"># Spring AI</a><a href="/search/?tag=AI%20Agent"># AI Agent</a></div>
           
@@ -77,6 +147,6 @@
   
 </div>
 </main>
-  <footer class="site-footer"><div><a class="footer-brand" href="/">Ella的闯关记录</a></div><div><a href="/timeline/">学习动态</a><a href="/archives/">文章归档</a><span>© 2026 Ella</span></div></footer>
+  <footer class="site-footer"><div><a class="footer-brand" href="/">Ella的闯关记录</a></div><div><a href="/projects/">项目实践</a><a href="/timeline/">学习动态</a><a href="/archives/">文章归档</a><a href="/atom.xml">RSS</a><a href="mailto:19375564788@qq.com">邮箱</a><span>© 2026 Ella</span></div></footer>
 </body>
 </html>
