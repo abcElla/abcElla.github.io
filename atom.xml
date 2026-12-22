@@ -2,207 +2,215 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>Ella的闯关记录</title>
   <subtitle>记录思考，积累成长</subtitle>
-  <link href="https://abcElla.github.io/atom.xml" rel="self"/>
-  <link href="https://abcElla.github.io/"/>
-  <updated>2026-12-21T13:05:00.000Z</updated>
-  <id>https://abcElla.github.io/</id>
+  <link href="https://abcella.github.io/atom.xml" rel="self"/>
+  <link href="https://abcella.github.io/"/>
+  <updated>2026-12-22T08:24:00.000Z</updated>
+  <id>https://abcella.github.io/</id>
   <author><name>Ella</name></author>
   <entry>
+    <title>第九章 上下文工程</title>
+    <link href="https://abcella.github.io/notion/43e3db4f4b7c80969c4fc863e593aae1/"/>
+    <id>https://abcella.github.io/notion/43e3db4f4b7c80969c4fc863e593aae1/</id>
+    <published>2026-12-22T07:50:00.000Z</published>
+    <updated>2026-12-22T08:24:00.000Z</updated>
+    <summary type="text">在前面的章节中，我们已经为智能体引入了记忆系统与RAG。然而，要让智能体在真实复杂场景中稳定地“思考”与“行动”，仅有记忆与检索还不够——我们需要一套工程化方法，持续、系统地为模型构造恰当的“上下文”。这就是本章的主题：上下文工程（Cont…</summary>
+  </entry>
+  <entry>
     <title>第八章 记忆与检索</title>
-    <link href="https://abcElla.github.io/notion/4383db4f4b7c8070a525c645a7b277ad/"/>
-    <id>https://abcElla.github.io/notion/4383db4f4b7c8070a525c645a7b277ad/</id>
+    <link href="https://abcella.github.io/notion/4383db4f4b7c8070a525c645a7b277ad/"/>
+    <id>https://abcella.github.io/notion/4383db4f4b7c8070a525c645a7b277ad/</id>
     <published>2026-12-16T11:53:00.000Z</published>
-    <updated>2026-12-21T13:05:00.000Z</updated>
+    <updated>2026-12-22T07:49:00.000Z</updated>
     <summary type="text">在前面的章节中，我们构建了HelloAgents框架的基础架构，实现了多种智能体范式和工具系统。不过，我们的框架还缺少一个关键能力：记忆。如果智能体无法记住之前的交互内容，也无法从历史经验中学习，那么在连续对话或复杂任务中，其表现将受到极大…</summary>
   </entry>
   <entry>
     <title>专题学习题目</title>
-    <link href="https://abcElla.github.io/notion/4373db4f4b7c801c8148c4cf1c22f608/"/>
-    <id>https://abcElla.github.io/notion/4373db4f4b7c801c8148c4cf1c22f608/</id>
+    <link href="https://abcella.github.io/notion/4373db4f4b7c801c8148c4cf1c22f608/"/>
+    <id>https://abcella.github.io/notion/4373db4f4b7c801c8148c4cf1c22f608/</id>
     <published>2026-12-15T12:53:00.000Z</published>
     <updated>2026-12-21T08:48:00.000Z</updated>
     <summary type="text">要计算 sumRange(left, right)，则需要计算数组 nums 在下标 right 和下标 left - 1 的前缀和，然后计算两个前缀和的差。</summary>
   </entry>
   <entry>
     <title>线性结构</title>
-    <link href="https://abcElla.github.io/notion/4373db4f4b7c80358678d22b1982ee7d/"/>
-    <id>https://abcElla.github.io/notion/4373db4f4b7c80358678d22b1982ee7d/</id>
+    <link href="https://abcella.github.io/notion/4373db4f4b7c80358678d22b1982ee7d/"/>
+    <id>https://abcella.github.io/notion/4373db4f4b7c80358678d22b1982ee7d/</id>
     <published>2026-12-15T12:19:00.000Z</published>
     <updated>2026-12-20T10:24:00.000Z</updated>
     <summary type="text">数组在计算机内存中，是一段连续的存储空间。</summary>
   </entry>
   <entry>
     <title>Rclone 双轨增量云端自动备份 Skill：服务器防丢与空间释放实践</title>
-    <link href="https://abcElla.github.io/2026/12/15/rclone-dual-track-backup-skill/"/>
-    <id>https://abcElla.github.io/2026/12/15/rclone-dual-track-backup-skill/</id>
+    <link href="https://abcella.github.io/2026/12/15/rclone-dual-track-backup-skill/"/>
+    <id>https://abcella.github.io/2026/12/15/rclone-dual-track-backup-skill/</id>
     <published>2026-12-15T06:55:00.000Z</published>
     <updated>2026-12-21T03:11:38.979Z</updated>
     <summary type="text">为解决服务器硬盘空间不足、避免服务器宕机导致代码与实验数据丢失，封装了一套基于 rclone + Google Drive 的双轨增量实时监控与定时备份 Agent Skill。</summary>
   </entry>
   <entry>
     <title>第七章 构建你的智能体框架</title>
-    <link href="https://abcElla.github.io/notion/4363db4f4b7c80d18d11e261df8a0d84/"/>
-    <id>https://abcElla.github.io/notion/4363db4f4b7c80d18d11e261df8a0d84/</id>
+    <link href="https://abcella.github.io/notion/4363db4f4b7c80d18d11e261df8a0d84/"/>
+    <id>https://abcella.github.io/notion/4363db4f4b7c80d18d11e261df8a0d84/</id>
     <published>2026-12-14T12:59:00.000Z</published>
     <updated>2026-12-15T12:18:00.000Z</updated>
     <summary type="text">在前面的章节中，我们讲解了智能体的基础知识，并体验了主流框架带来的开发便利。从本章开始，我们将进入一个更具挑战也更有价值的阶段：从零开始，逐步构建一个智能体框架——HelloAgents。</summary>
   </entry>
   <entry>
     <title>第六章 框架开发实践</title>
-    <link href="https://abcElla.github.io/notion/4313db4f4b7c803ebcade394a267dea4/"/>
-    <id>https://abcElla.github.io/notion/4313db4f4b7c803ebcade394a267dea4/</id>
+    <link href="https://abcella.github.io/notion/4313db4f4b7c803ebcade394a267dea4/"/>
+    <id>https://abcella.github.io/notion/4313db4f4b7c803ebcade394a267dea4/</id>
     <published>2026-12-09T13:29:00.000Z</published>
     <updated>2026-12-11T08:10:00.000Z</updated>
     <summary type="text">第六章的核心是从第四章的“手写脚本”跃迁到“工程化框架开发”，本质是理解不同框架如何对 Agent Loop、状态管理、多智能体协作与控制流 做抽象。</summary>
   </entry>
   <entry>
     <title>研迹核心算法机制总结</title>
-    <link href="https://abcElla.github.io/notes/3863a60a-5bb1-4f9a-a691-75273ca2eb4d/"/>
-    <id>https://abcElla.github.io/notes/3863a60a-5bb1-4f9a-a691-75273ca2eb4d/</id>
+    <link href="https://abcella.github.io/notes/3863a60a-5bb1-4f9a-a691-75273ca2eb4d/"/>
+    <id>https://abcella.github.io/notes/3863a60a-5bb1-4f9a-a691-75273ca2eb4d/</id>
     <published>2026-12-07T13:23:41.217Z</published>
     <updated>2026-12-07T13:23:41.217Z</updated>
     <summary type="text">研迹核心算法机制总结</summary>
   </entry>
   <entry>
     <title>Hello-Agent</title>
-    <link href="https://abcElla.github.io/notion/4283db4f4b7c80a4bc88cb09a43a9208/"/>
-    <id>https://abcElla.github.io/notion/4283db4f4b7c80a4bc88cb09a43a9208/</id>
+    <link href="https://abcella.github.io/notion/4283db4f4b7c80a4bc88cb09a43a9208/"/>
+    <id>https://abcella.github.io/notion/4283db4f4b7c80a4bc88cb09a43a9208/</id>
     <published>2026-11-30T02:46:00.000Z</published>
-    <updated>2026-12-16T11:53:00.000Z</updated>
+    <updated>2026-12-22T07:50:00.000Z</updated>
     <summary type="text">Hello-Agent：从 Notion 同步的学习笔记与相关子页面。</summary>
   </entry>
   <entry>
     <title>第四章 智能体经典范式构建</title>
-    <link href="https://abcElla.github.io/notion/4283db4f4b7c80f88c7cd3d4ac3b9ee1/"/>
-    <id>https://abcElla.github.io/notion/4283db4f4b7c80f88c7cd3d4ac3b9ee1/</id>
+    <link href="https://abcella.github.io/notion/4283db4f4b7c80f88c7cd3d4ac3b9ee1/"/>
+    <id>https://abcella.github.io/notion/4283db4f4b7c80f88c7cd3d4ac3b9ee1/</id>
     <published>2026-11-30T02:46:00.000Z</published>
     <updated>2026-12-09T13:27:00.000Z</updated>
     <summary type="text">一个现代的智能体，其核心能力在于能将大语言模型的推理能力与外部世界联通。它能够自主地理解用户意图、拆解复杂任务，并通过调用代码解释器、搜索引擎、API等一系列“工具”，来获取信息、执行操作，最终达成目标。 然而，智能体并非万能，它同样面临着…</summary>
   </entry>
   <entry>
     <title>Agent Harness架构讲解</title>
-    <link href="https://abcElla.github.io/notion/4263db4f4b7c803bbbfbf1fd18b842a2/"/>
-    <id>https://abcElla.github.io/notion/4263db4f4b7c803bbbfbf1fd18b842a2/</id>
+    <link href="https://abcella.github.io/notion/4263db4f4b7c803bbbfbf1fd18b842a2/"/>
+    <id>https://abcella.github.io/notion/4263db4f4b7c803bbbfbf1fd18b842a2/</id>
     <published>2026-11-28T12:25:00.000Z</published>
     <updated>2026-11-30T02:41:00.000Z</updated>
     <summary type="text">一个 Agent 能回答问题，也能调用工具，但要让它连续工作几十步，还能处理失败、等待审批、恢复任务，就需要一套完整的运行机制。Harness 就是围绕模型建立的执行与治理系统：管理模型看见什么、能够做什么，以及任务如何结束。</summary>
   </entry>
   <entry>
     <title>意图识别</title>
-    <link href="https://abcElla.github.io/notion/4263db4f4b7c8023a75be551a7dd317e/"/>
-    <id>https://abcElla.github.io/notion/4263db4f4b7c8023a75be551a7dd317e/</id>
+    <link href="https://abcella.github.io/notion/4263db4f4b7c8023a75be551a7dd317e/"/>
+    <id>https://abcella.github.io/notion/4263db4f4b7c8023a75be551a7dd317e/</id>
     <published>2026-11-28T11:54:00.000Z</published>
     <updated>2026-11-28T12:24:00.000Z</updated>
     <summary type="text">在AI世界里，意图识别（Intent Recognition）就是让机器理解用户说话背后的真实目的。</summary>
   </entry>
   <entry>
     <title>大模型应用开发</title>
-    <link href="https://abcElla.github.io/notion/4253db4f4b7c80058588d17c05429c84/"/>
-    <id>https://abcElla.github.io/notion/4253db4f4b7c80058588d17c05429c84/</id>
+    <link href="https://abcella.github.io/notion/4253db4f4b7c80058588d17c05429c84/"/>
+    <id>https://abcella.github.io/notion/4253db4f4b7c80058588d17c05429c84/</id>
     <published>2026-11-27T01:51:00.000Z</published>
     <updated>2026-11-30T01:43:00.000Z</updated>
     <summary type="text">本章聚焦“如何把大模型应用做成一个可长期演进、可观测、可回滚的线上系统”</summary>
   </entry>
   <entry>
     <title>Agent概念合集</title>
-    <link href="https://abcElla.github.io/notion/4243db4f4b7c80769993e896c6b6e6de/"/>
-    <id>https://abcElla.github.io/notion/4243db4f4b7c80769993e896c6b6e6de/</id>
+    <link href="https://abcella.github.io/notion/4243db4f4b7c80769993e896c6b6e6de/"/>
+    <id>https://abcella.github.io/notion/4243db4f4b7c80769993e896c6b6e6de/</id>
     <published>2026-11-26T13:32:00.000Z</published>
     <updated>2026-11-27T01:50:00.000Z</updated>
     <summary type="text">AI Agent（智能体） 是一个具备以下三大能力的智能系统：</summary>
   </entry>
   <entry>
     <title>Hexo + GitHub Pages：个人博客搭建与实践</title>
-    <link href="https://abcElla.github.io/2026/11/25/personal-blog/"/>
-    <id>https://abcElla.github.io/2026/11/25/personal-blog/</id>
+    <link href="https://abcella.github.io/2026/11/25/personal-blog/"/>
+    <id>https://abcella.github.io/2026/11/25/personal-blog/</id>
     <published>2026-11-25T04:00:00.000Z</published>
     <updated>2026-11-28T04:00:00.000Z</updated>
     <summary type="text">从环境准备、本地预览到 GitHub Pages 发布，记录个人博客的搭建流程，以及 Notion 同步、算法专题和 Loopy 游戏首页的实现。</summary>
   </entry>
   <entry>
     <title>研迹：师生科研协同与 AI 辅助平台</title>
-    <link href="https://abcElla.github.io/projects/yanji/"/>
-    <id>https://abcElla.github.io/projects/yanji/</id>
+    <link href="https://abcella.github.io/projects/yanji/"/>
+    <id>https://abcella.github.io/projects/yanji/</id>
     <published>2026-11-25T02:44:46.000Z</published>
     <updated>2026-12-21T03:11:59.371Z</updated>
     <summary type="text">基于 Flutter、Spring Boot 与 Spring AI 的科研协同应用，整合阶段任务、周报、论文资料和 AI 科研辅助。</summary>
   </entry>
   <entry>
     <title>Agent开发理解</title>
-    <link href="https://abcElla.github.io/notion/4223db4f4b7c80d68398c164fe17e079/"/>
-    <id>https://abcElla.github.io/notion/4223db4f4b7c80d68398c164fe17e079/</id>
+    <link href="https://abcella.github.io/notion/4223db4f4b7c80d68398c164fe17e079/"/>
+    <id>https://abcella.github.io/notion/4223db4f4b7c80d68398c164fe17e079/</id>
     <published>2026-11-24T01:51:00.000Z</published>
     <updated>2026-11-28T11:54:00.000Z</updated>
     <summary type="text">Agent开发理解：从 Notion 同步的学习笔记与相关子页面。</summary>
   </entry>
   <entry>
     <title>计算机基础</title>
-    <link href="https://abcElla.github.io/notion/41c3db4f4b7c80bd9982eb8e0fc62552/"/>
-    <id>https://abcElla.github.io/notion/41c3db4f4b7c80bd9982eb8e0fc62552/</id>
+    <link href="https://abcella.github.io/notion/41c3db4f4b7c80bd9982eb8e0fc62552/"/>
+    <id>https://abcella.github.io/notion/41c3db4f4b7c80bd9982eb8e0fc62552/</id>
     <published>2026-11-18T12:44:00.000Z</published>
     <updated>2026-11-19T09:13:00.000Z</updated>
     <summary type="text">简单来说，操作系统这门课的核心任务就解决两个问题：一是如何管理硬件，二是如何服务软件。</summary>
   </entry>
   <entry>
     <title>LeetCode Hot 100 题解</title>
-    <link href="https://abcElla.github.io/notion/41b3db4f4b7c80e3ab7ad1eda3f0c917/"/>
-    <id>https://abcElla.github.io/notion/41b3db4f4b7c80e3ab7ad1eda3f0c917/</id>
+    <link href="https://abcella.github.io/notion/41b3db4f4b7c80e3ab7ad1eda3f0c917/"/>
+    <id>https://abcella.github.io/notion/41b3db4f4b7c80e3ab7ad1eda3f0c917/</id>
     <published>2026-11-17T06:15:00.000Z</published>
     <updated>2026-12-14T12:56:00.000Z</updated>
     <summary type="text">由于互为字母异位词的两个字符串包含的字母相同，因此对两个字符串分别进行排序之后得到的字符串一定是相同的，故可以将排序之后的字符串作为哈希表的键。</summary>
   </entry>
   <entry>
     <title>Java</title>
-    <link href="https://abcElla.github.io/notion/4093db4f4b7c8015b811d7595ee1492f/"/>
-    <id>https://abcElla.github.io/notion/4093db4f4b7c8015b811d7595ee1492f/</id>
+    <link href="https://abcella.github.io/notion/4093db4f4b7c8015b811d7595ee1492f/"/>
+    <id>https://abcella.github.io/notion/4093db4f4b7c8015b811d7595ee1492f/</id>
     <published>2026-10-30T01:49:00.000Z</published>
     <updated>2026-11-13T02:59:00.000Z</updated>
     <summary type="text">线程对象被new出来，但还没有调用start()方法时的状态。</summary>
   </entry>
   <entry>
     <title>暴力搜索到动态规划</title>
-    <link href="https://abcElla.github.io/notion/3fd3db4f4b7c80da95c3fe55b4b9356d/"/>
-    <id>https://abcElla.github.io/notion/3fd3db4f4b7c80da95c3fe55b4b9356d/</id>
+    <link href="https://abcella.github.io/notion/3fd3db4f4b7c80da95c3fe55b4b9356d/"/>
+    <id>https://abcella.github.io/notion/3fd3db4f4b7c80da95c3fe55b4b9356d/</id>
     <published>2026-10-18T08:58:00.000Z</published>
     <updated>2026-11-16T06:56:00.000Z</updated>
     <summary type="text">如何更好地理解回溯，我会建议大家多画递归树。</summary>
   </entry>
   <entry>
     <title>Agent</title>
-    <link href="https://abcElla.github.io/notion/3fa3db4f4b7c80c9a9c5dce5b58ea226/"/>
-    <id>https://abcElla.github.io/notion/3fa3db4f4b7c80c9a9c5dce5b58ea226/</id>
+    <link href="https://abcella.github.io/notion/3fa3db4f4b7c80c9a9c5dce5b58ea226/"/>
+    <id>https://abcella.github.io/notion/3fa3db4f4b7c80c9a9c5dce5b58ea226/</id>
     <published>2026-10-15T02:12:00.000Z</published>
     <updated>2026-11-30T02:46:00.000Z</updated>
     <summary type="text">Agent Harness架构讲解</summary>
   </entry>
   <entry>
-    <title>树与图</title>
-    <link href="https://abcElla.github.io/notion/3f93db4f4b7c8015b9e2d4503553f268/"/>
-    <id>https://abcElla.github.io/notion/3f93db4f4b7c8015b9e2d4503553f268/</id>
-    <published>2026-10-14T12:27:00.000Z</published>
-    <updated>2026-10-29T08:05:00.000Z</updated>
-    <summary type="text">图论数据范围：节点数N，边数M</summary>
-  </entry>
-  <entry>
     <title>算法学习</title>
-    <link href="https://abcElla.github.io/notion/3f93db4f4b7c8000b487ca9b9dc621d2/"/>
-    <id>https://abcElla.github.io/notion/3f93db4f4b7c8000b487ca9b9dc621d2/</id>
+    <link href="https://abcella.github.io/notion/3f93db4f4b7c8000b487ca9b9dc621d2/"/>
+    <id>https://abcella.github.io/notion/3f93db4f4b7c8000b487ca9b9dc621d2/</id>
     <published>2026-10-14T12:27:00.000Z</published>
     <updated>2026-12-15T12:53:00.000Z</updated>
     <summary type="text">算法学习：从 Notion 同步的学习笔记与相关子页面。</summary>
   </entry>
   <entry>
+    <title>树与图</title>
+    <link href="https://abcella.github.io/notion/3f93db4f4b7c8015b9e2d4503553f268/"/>
+    <id>https://abcella.github.io/notion/3f93db4f4b7c8015b9e2d4503553f268/</id>
+    <published>2026-10-14T12:27:00.000Z</published>
+    <updated>2026-10-29T08:05:00.000Z</updated>
+    <summary type="text">图论数据范围：节点数N，边数M</summary>
+  </entry>
+  <entry>
     <title>八股学习</title>
-    <link href="https://abcElla.github.io/notion/3f03db4f4b7c809aa284ed7db5e4dd8c/"/>
-    <id>https://abcElla.github.io/notion/3f03db4f4b7c809aa284ed7db5e4dd8c/</id>
+    <link href="https://abcella.github.io/notion/3f03db4f4b7c809aa284ed7db5e4dd8c/"/>
+    <id>https://abcella.github.io/notion/3f03db4f4b7c809aa284ed7db5e4dd8c/</id>
     <published>2026-10-05T08:51:00.000Z</published>
     <updated>2026-11-26T01:58:00.000Z</updated>
     <summary type="text">八股学习：从 Notion 同步的学习笔记与相关子页面。</summary>
   </entry>
   <entry>
     <title>Redis</title>
-    <link href="https://abcElla.github.io/notion/3f03db4f4b7c80a3869df105b0deb324/"/>
-    <id>https://abcElla.github.io/notion/3f03db4f4b7c80a3869df105b0deb324/</id>
+    <link href="https://abcella.github.io/notion/3f03db4f4b7c80a3869df105b0deb324/"/>
+    <id>https://abcella.github.io/notion/3f03db4f4b7c80a3869df105b0deb324/</id>
     <published>2026-10-05T04:15:00.000Z</published>
     <updated>2026-10-14T03:13:00.000Z</updated>
     <summary type="text">Redis是一个基于内存的高性能Key-Value数据库。在工程实践中，我们主要利用它极其快速的读写能力（QPS可达10万+）来做缓存，同时利用它丰富的数据结构来实现复杂的业务逻辑（如排行榜、计数器）。</summary>

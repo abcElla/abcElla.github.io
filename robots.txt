@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://abcElla.github.io/sitemap.xml
+Sitemap: https://abcella.github.io/sitemap.xml

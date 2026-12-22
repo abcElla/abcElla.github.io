@@ -7,18 +7,18 @@
   <meta name="theme-color" content="#fff8fa">
   <meta name="description" content="在前面的章节中，我们构建了HelloAgents框架的基础架构，实现了多种智能体范式和工具系统。不过，我们的框架还缺少一个关键能力：记忆。如果智能体无法记住之前的交互内容，也无法从历史经验中学习，那么在连续对话或复杂任务中，其表现将受到极大…">
   <meta name="google-site-verification" content="c2RST7YdH0MbghANlnP6NK-nxDUU5BM5bPJBPw0efTQ">
-  <link rel="canonical" href="https://abcElla.github.io/notion/4383db4f4b7c8070a525c645a7b277ad/">
+  <link rel="canonical" href="https://abcella.github.io/notion/4383db4f4b7c8070a525c645a7b277ad/">
   <link rel="alternate" type="application/atom+xml" title="Ella的闯关记录" href="/atom.xml">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Ella的闯关记录">
   <meta property="og:title" content="第八章 记忆与检索 · Ella的闯关记录">
   <meta property="og:description" content="在前面的章节中，我们构建了HelloAgents框架的基础架构，实现了多种智能体范式和工具系统。不过，我们的框架还缺少一个关键能力：记忆。如果智能体无法记住之前的交互内容，也无法从历史经验中学习，那么在连续对话或复杂任务中，其表现将受到极大…">
-  <meta property="og:url" content="https://abcElla.github.io/notion/4383db4f4b7c8070a525c645a7b277ad/">
-  <meta property="og:image" content="https://abcElla.github.io/images/ella-avatar-px.png">
+  <meta property="og:url" content="https://abcella.github.io/notion/4383db4f4b7c8070a525c645a7b277ad/">
+  <meta property="og:image" content="https://abcella.github.io/images/ella-avatar-px.png">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="第八章 记忆与检索 · Ella的闯关记录">
   <meta name="twitter:description" content="在前面的章节中，我们构建了HelloAgents框架的基础架构，实现了多种智能体范式和工具系统。不过，我们的框架还缺少一个关键能力：记忆。如果智能体无法记住之前的交互内容，也无法从历史经验中学习，那么在连续对话或复杂任务中，其表现将受到极大…">
-  <meta name="twitter:image" content="https://abcElla.github.io/images/ella-avatar-px.png">
+  <meta name="twitter:image" content="https://abcella.github.io/images/ella-avatar-px.png">
   <title>第八章 记忆与检索 · Ella的闯关记录</title>
   <link rel="icon" href="/images/favicon.svg?v=2" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/ella-ui.css">
@@ -59,7 +59,7 @@
       <a class="sidebar-back" href="/records/">← 返回闯关记录</a>
       <a class="sidebar-module-title" href="/notes/">
         <span>技术笔记</span>
-        <span class="sidebar-count">15</span>
+        <span class="sidebar-count">16</span>
       </a>
       <ul class="sidebar-list sidebar-list--root">
         
@@ -169,6 +169,14 @@
 </li>
 
       
+      
+<li class="sidebar-item">
+  
+  <a class="sidebar-link" href="/notion/43e3db4f4b7c80969c4fc863e593aae1/">第九章 上下文工程</a>
+  
+</li>
+
+      
     </ul>
   </details>
   
@@ -226,7 +234,7 @@
       </div>
       <h1>第八章 记忆与检索</h1>
       <div class="tag-list"><a href="/search/?tag=AI%20Agent"># AI Agent</a><a href="/search/?tag=Hello-Agent"># Hello-Agent</a><a href="/search/?tag=RAG"># RAG</a></div>
-      <p class="article-source">来源：Notion · 最近更新 <time datetime="2026-12-21T13:05:00.000Z">2026.12.21</time></p>
+      <p class="article-source">来源：Notion · 最近更新 <time datetime="2026-12-22T07:49:00.000Z">2026.12.22</time></p>
       
       
     </header>
@@ -1079,176 +1087,33 @@ return &amp;quot;\n\n&amp;quot;.join(paragraphs)
 <li>用户询问”我之前加载过哪些文档？” → 从情景记忆中检索</li>
 <li>系统可以追踪用户的学习历程和文档使用情况</li>
 </ul>
-<h2 id="智能问答功能：记草稿-→-查书回答-→-记履历"><a href="#智能问答功能：记草稿-→-查书回答-→-记履历" class="headerlink" title="智能问答功能：记草稿 → 查书回答 → 记履历"></a>智能问答功能：记草稿 → 查书回答 → 记履历</h2><p>用户每次调用 <code>assistant.ask(&quot;什么是大语言模型？&quot;)</code>，内部严格走 4 步接力：</p>
-<ol>
-<li><b>守门检查</b>：如果 <code>self.current_document</code> 是空的，直接提醒 <code>&quot;⚠️ 请先加载文档！&quot;</code> 并返回。</li>
-<li><b>记进工作记忆（</b><b><code>working</code></b><b>）</b>：先把当前问题写进 <code>working</code> 记忆（<code>importance=0.6</code>），相当于在手边草稿纸上记下“此刻正在问什么”。</li>
-<li><b>交给 </b><b><code>RAGTool</code></b><b> 翻书答题</b>：</li>
-</ol>
-<figure class="highlight py"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">answer = <span class="variable language_">self</span>.rag_tool.execute(</span><br><span class="line">    <span class="string">&quot;ask&quot;</span>,</span><br><span class="line">    question=question,</span><br><span class="line">    limit=<span class="number">5</span>,</span><br><span class="line">    enable_advanced_search=use_advanced_search,</span><br><span class="line">    enable_mqe=use_advanced_search,</span><br><span class="line">    enable_hyde=use_advanced_search</span><br><span class="line">)</span><br></pre></td></tr></table></figure>
+<h2 id="智能问答功能：记草稿-→-查书回答-→-记履历"><a href="#智能问答功能：记草稿-→-查书回答-→-记履历" class="headerlink" title="智能问答功能：记草稿 → 查书回答 → 记履历"></a>智能问答功能：记草稿 → 查书回答 → 记履历</h2><p>文档加载完成后，用户就可以向文档提问了。我们实现一个<code>ask</code>方法来处理用户的问题：</p>
+<figure class="highlight py"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">ask</span>(<span class="params">self, question: <span class="built_in">str</span>, use_advanced_search: <span class="built_in">bool</span> = <span class="literal">True</span></span>) -&gt; <span class="built_in">str</span>:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;向文档提问</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">    Args:</span></span><br><span class="line"><span class="string">        question: 用户问题</span></span><br><span class="line"><span class="string">        use_advanced_search: 是否使用高级检索（MQE + HyDE）</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">    Returns:</span></span><br><span class="line"><span class="string">        str: 答案</span></span><br><span class="line"><span class="string">    &quot;&quot;&quot;</span></span><br><span class="line">    <span class="keyword">if</span> <span class="keyword">not</span> <span class="variable language_">self</span>.current_document:</span><br><span class="line">        <span class="keyword">return</span> <span class="string">&quot;⚠️ 请先加载文档！&quot;</span></span><br><span class="line"></span><br><span class="line">    <span class="comment"># 【MemoryTool】记录问题到工作记忆</span></span><br><span class="line">    <span class="variable language_">self</span>.memory_tool.execute(</span><br><span class="line">        <span class="string">&quot;add&quot;</span>,</span><br><span class="line">        content=<span class="string">f&quot;提问: <span class="subst">&#123;question&#125;</span>&quot;</span>,</span><br><span class="line">        memory_type=<span class="string">&quot;working&quot;</span>,</span><br><span class="line">        importance=<span class="number">0.6</span>,</span><br><span class="line">        session_id=<span class="variable language_">self</span>.session_id</span><br><span class="line">    )</span><br><span class="line"></span><br><span class="line">    <span class="comment"># 【RAGTool】使用高级检索获取答案</span></span><br><span class="line">    answer = <span class="variable language_">self</span>.rag_tool.execute(</span><br><span class="line">        <span class="string">&quot;ask&quot;</span>,</span><br><span class="line">        question=question,</span><br><span class="line">        limit=<span class="number">5</span>,</span><br><span class="line">        enable_advanced_search=use_advanced_search,</span><br><span class="line">        enable_mqe=use_advanced_search,</span><br><span class="line">        enable_hyde=use_advanced_search</span><br><span class="line">    )</span><br><span class="line"></span><br><span class="line">    <span class="comment"># 【MemoryTool】记录到情景记忆</span></span><br><span class="line">    <span class="variable language_">self</span>.memory_tool.execute(</span><br><span class="line">        <span class="string">&quot;add&quot;</span>,</span><br><span class="line">        content=<span class="string">f&quot;关于&#x27;<span class="subst">&#123;question&#125;</span>&#x27;的学习&quot;</span>,</span><br><span class="line">        memory_type=<span class="string">&quot;episodic&quot;</span>,</span><br><span class="line">        importance=<span class="number">0.7</span>,</span><br><span class="line">        event_type=<span class="string">&quot;qa_interaction&quot;</span>,</span><br><span class="line">        session_id=<span class="variable language_">self</span>.session_id</span><br><span class="line">    )</span><br><span class="line"></span><br><span class="line">    <span class="variable language_">self</span>.stats[<span class="string">&quot;questions_asked&quot;</span>] += <span class="number">1</span></span><br><span class="line"></span><br><span class="line">    <span class="keyword">return</span> answer</span><br></pre></td></tr></table></figure>
 
-<ul>
-<li>这里用一个总开关 <code>use_advanced_search</code>（默认 <code>True</code>）<b>同时控制</b>高级检索、MQE 和 HyDE 三个参数，最终取最相关的 <code>limit=5</code> 条结果辅助 LLM 生成答案。<ul>
-<li>按教程的说法，MQE 通过多角度改写通常能显著拉高召回率（原文给出的经验说法是约 30%–50%，不过实际提升幅度一般会随文档类型和提问方式变化）；</li>
-<li>HyDE 则靠“先生成假设答案再搜真文档”来缩小问答语义鸿沟。</li>
+<p>当我们调用<code>self.rag_tool.execute(&quot;ask&quot;, ...)</code>时，RAGTool内部执行了以下高级检索流程：</p>
+<ol>
+<li><b>多查询扩展（MQE）</b>：</li>
+</ol>
+<figure class="highlight py"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 生成多样化查询</span></span><br><span class="line">expanded_queries = <span class="variable language_">self</span>._generate_multi_queries(question)</span><br><span class="line"><span class="comment"># 例如，对于&quot;什么是大语言模型？&quot;，可能生成：</span></span><br><span class="line"><span class="comment"># - &quot;大语言模型的定义是什么？&quot;</span></span><br><span class="line"><span class="comment"># - &quot;请解释一下大语言模型&quot;</span></span><br><span class="line"><span class="comment"># - &quot;LLM是什么意思？&quot;</span></span><br></pre></td></tr></table></figure>
+
+<p>MQE通过LLM生成语义等价但表述不同的查询，从多个角度理解用户意图，提升召回率30%-50%。</p>
+<ol start="2">
+<li><b>假设文档嵌入（HyDE）</b>：<ul>
+<li>生成假设答案文档，桥接查询和文档的语义鸿沟</li>
+<li>使用假设答案的向量进行检索</li>
 </ul>
 </li>
-</ul>
-<ol start="4">
-<li><b>记进情景记忆（</b><b><code>episodic</code></b><b>）并计数</b>：把 <code>&quot;关于&#39;{question}&#39;的学习&quot;</code> 作为一次问答事件（<code>event_type=&quot;qa_interaction&quot;</code>、<code>importance=0.7</code>）归档，然后 <code>questions_asked += 1</code>，最后把 <code>answer</code> 返回给用户。</li>
 </ol>
-<h2 id="其他核心功能：四个收尾小工具"><a href="#其他核心功能：四个收尾小工具" class="headerlink" title="其他核心功能：四个收尾小工具"></a>其他核心功能：四个收尾小工具</h2><p>剩下的 4 个方法都很短，各自只干一件清晰的小事：</p>
-<table>
-<tr>
-<td>
-<b>方法名</b>
-</td>
-<td>
-<b>核心作用</b>
-</td>
-<td>
-<b>底层调用了什么</b>
-</td>
-<td>
-<b>关键细节说明</b>
-</td>
-</tr>
-<tr>
-<td>
-<b><code>add_note(content, concept)</code></b>
-</td>
-<td>
-记学习笔记
-</td>
-<td>
-<code>memory_tool.execute("add", memory_type="semantic", importance=0.8, ...)</code>
-</td>
-<td>
-用 <code>semantic</code>（语义记忆）存提炼出来的概念知识；没传 <code>concept</code> 时默认归类为 <code>"general"</code>；同步 <code>concepts_learned += 1</code>
-</td>
-</tr>
-<tr>
-<td>
-<b><code>recall(query, limit=5)</code></b>
-</td>
-<td>
-回顾学习历程
-</td>
-<td>
-<code>memory_tool.execute("search", query=query, limit=limit)</code>
-</td>
-<td>
-直接搜记忆库（可查之前加载的文档、问过的问题、记过的笔记）
-</td>
-</tr>
-<tr>
-<td>
-<b><code>get_stats()</code></b>
-</td>
-<td>
-看当前进度看板
-</td>
-<td>
-纯内存计算
-</td>
-<td>
-用当前时间减去 <code>session_start</code> 得到会话时长，返回一个中文键名的状态字典（如 <code>"会话时长": "120秒"</code>）
-</td>
-</tr>
-<tr>
-<td>
-<b><code>generate_report(save_to_file=True)</code></b>
-</td>
-<td>
-导出学习报告
-</td>
-<td>
-<code>memory_tool.execute("summary", limit=10)</code> + <code>rag_tool.execute("stats")</code>
-</td>
-<td>
-把会话信息、学习指标、记忆摘要、RAG 库状态拼成一个大字典；开启保存时写成 <code>learning_report_{session_id}.json</code>
-</td>
-</tr>
-</table>
+<h2 id="其他核心功能：四个收尾小工具"><a href="#其他核心功能：四个收尾小工具" class="headerlink" title="其他核心功能：四个收尾小工具"></a>其他核心功能：四个收尾小工具</h2><p>除了加载文档和智能问答，我们还需要实现笔记记录、学习回顾、统计查看和报告生成等功能：</p>
+<figure class="highlight py"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">add_note</span>(<span class="params">self, content: <span class="built_in">str</span>, concept: <span class="type">Optional</span>[<span class="built_in">str</span>] = <span class="literal">None</span></span>):</span><br><span class="line">    <span class="string">&quot;&quot;&quot;添加学习笔记&quot;&quot;&quot;</span></span><br><span class="line">    <span class="variable language_">self</span>.memory_tool.execute(</span><br><span class="line">        <span class="string">&quot;add&quot;</span>,</span><br><span class="line">        content=content,</span><br><span class="line">        memory_type=<span class="string">&quot;semantic&quot;</span>,</span><br><span class="line">        importance=<span class="number">0.8</span>,</span><br><span class="line">        concept=concept <span class="keyword">or</span> <span class="string">&quot;general&quot;</span>,</span><br><span class="line">        session_id=<span class="variable language_">self</span>.session_id</span><br><span class="line">    )</span><br><span class="line">    <span class="variable language_">self</span>.stats[<span class="string">&quot;concepts_learned&quot;</span>] += <span class="number">1</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">recall</span>(<span class="params">self, query: <span class="built_in">str</span>, limit: <span class="built_in">int</span> = <span class="number">5</span></span>) -&gt; <span class="built_in">str</span>:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;回顾学习历程&quot;&quot;&quot;</span></span><br><span class="line">    result = <span class="variable language_">self</span>.memory_tool.execute(</span><br><span class="line">        <span class="string">&quot;search&quot;</span>,</span><br><span class="line">        query=query,</span><br><span class="line">        limit=limit</span><br><span class="line">    )</span><br><span class="line">    <span class="keyword">return</span> result</span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">get_stats</span>(<span class="params">self</span>) -&gt; <span class="type">Dict</span>[<span class="built_in">str</span>, <span class="type">Any</span>]:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;获取学习统计&quot;&quot;&quot;</span></span><br><span class="line">    duration = (datetime.now() - <span class="variable language_">self</span>.stats[<span class="string">&quot;session_start&quot;</span>]).total_seconds()</span><br><span class="line">    <span class="keyword">return</span> &#123;</span><br><span class="line">        <span class="string">&quot;会话时长&quot;</span>: <span class="string">f&quot;<span class="subst">&#123;duration:<span class="number">.0</span>f&#125;</span>秒&quot;</span>,</span><br><span class="line">        <span class="string">&quot;加载文档&quot;</span>: <span class="variable language_">self</span>.stats[<span class="string">&quot;documents_loaded&quot;</span>],</span><br><span class="line">        <span class="string">&quot;提问次数&quot;</span>: <span class="variable language_">self</span>.stats[<span class="string">&quot;questions_asked&quot;</span>],</span><br><span class="line">        <span class="string">&quot;学习笔记&quot;</span>: <span class="variable language_">self</span>.stats[<span class="string">&quot;concepts_learned&quot;</span>],</span><br><span class="line">        <span class="string">&quot;当前文档&quot;</span>: <span class="variable language_">self</span>.current_document <span class="keyword">or</span> <span class="string">&quot;未加载&quot;</span></span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">generate_report</span>(<span class="params">self, save_to_file: <span class="built_in">bool</span> = <span class="literal">True</span></span>) -&gt; <span class="type">Dict</span>[<span class="built_in">str</span>, <span class="type">Any</span>]:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;生成学习报告&quot;&quot;&quot;</span></span><br><span class="line">    memory_summary = <span class="variable language_">self</span>.memory_tool.execute(<span class="string">&quot;summary&quot;</span>, limit=<span class="number">10</span>)</span><br><span class="line">    rag_stats = <span class="variable language_">self</span>.rag_tool.execute(<span class="string">&quot;stats&quot;</span>)</span><br><span class="line"></span><br><span class="line">    duration = (datetime.now() - <span class="variable language_">self</span>.stats[<span class="string">&quot;session_start&quot;</span>]).total_seconds()</span><br><span class="line">    report = &#123;</span><br><span class="line">        <span class="string">&quot;session_info&quot;</span>: &#123;</span><br><span class="line">            <span class="string">&quot;session_id&quot;</span>: <span class="variable language_">self</span>.session_id,</span><br><span class="line">            <span class="string">&quot;user_id&quot;</span>: <span class="variable language_">self</span>.user_id,</span><br><span class="line">            <span class="string">&quot;start_time&quot;</span>: <span class="variable language_">self</span>.stats[<span class="string">&quot;session_start&quot;</span>].isoformat(),</span><br><span class="line">            <span class="string">&quot;duration_seconds&quot;</span>: duration</span><br><span class="line">        &#125;,</span><br><span class="line">        <span class="string">&quot;learning_metrics&quot;</span>: &#123;</span><br><span class="line">            <span class="string">&quot;documents_loaded&quot;</span>: <span class="variable language_">self</span>.stats[<span class="string">&quot;documents_loaded&quot;</span>],</span><br><span class="line">            <span class="string">&quot;questions_asked&quot;</span>: <span class="variable language_">self</span>.stats[<span class="string">&quot;questions_asked&quot;</span>],</span><br><span class="line">            <span class="string">&quot;concepts_learned&quot;</span>: <span class="variable language_">self</span>.stats[<span class="string">&quot;concepts_learned&quot;</span>]</span><br><span class="line">        &#125;,</span><br><span class="line">        <span class="string">&quot;memory_summary&quot;</span>: memory_summary,</span><br><span class="line">        <span class="string">&quot;rag_status&quot;</span>: rag_stats</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">if</span> save_to_file:</span><br><span class="line">        report_file = <span class="string">f&quot;learning_report_<span class="subst">&#123;self.session_id&#125;</span>.json&quot;</span></span><br><span class="line">        <span class="keyword">with</span> <span class="built_in">open</span>(report_file, <span class="string">&#x27;w&#x27;</span>, encoding=<span class="string">&#x27;utf-8&#x27;</span>) <span class="keyword">as</span> f:</span><br><span class="line">            json.dump(report, f, ensure_ascii=<span class="literal">False</span>, indent=<span class="number">2</span>, default=<span class="built_in">str</span>)</span><br><span class="line">        report[<span class="string">&quot;report_file&quot;</span>] = report_file</span><br><span class="line"></span><br><span class="line">    <span class="keyword">return</span> report</span><br></pre></td></tr></table></figure>
 
-<p>关于 <code>generate_report</code> 存文件那行代码，有 3 个实用的 Python 参数顺手认识一下：</p>
+<p>这些方法分别实现了：</p>
 <ul>
-<li><code>ensure_ascii=False</code>：保留正常中文，不会把汉字转成 <code>\u4e2d\u6587</code> 这种看不懂的编码。</li>
-<li><code>indent=2</code>：自动缩进排版，打开 JSON 文件更好读。</li>
-<li><code>default=str</code>：万一 <code>report</code> 里面混进了 <code>datetime</code> 之类 JSON 本身不认识的对象，自动转成字符串，避免报错。</li>
+<li><b>add_note</b>：将学习笔记保存到语义记忆</li>
+<li><b>recall</b>：从记忆系统中检索学习历程</li>
+<li><b>get_stats</b>：获取当前会话的统计信息</li>
+<li><b>generate_report</b>：生成详细的学习报告并保存为JSON文件</li>
 </ul>
-<p><b>一张表看懂：这个助手把什么塞进了哪种记忆？</b></p>
-<p>看完上面全部代码，其实最精髓的设计就在这张<b>记忆分工表</b>里：</p>
-<table>
-<tr>
-<td>
-<b>记忆类型</b>
-</td>
-<td>
-<b>写入时机</b>
-</td>
-<td>
-<b>重要性 importance</b>
-</td>
-<td>
-<b>存了什么内容</b>
-</td>
-<td>
-<b>为什么选它</b>
-</td>
-</tr>
-<tr>
-<td>
-<b><code>working</code></b><b>（工作记忆）</b>
-</td>
-<td>
-<code>ask</code> 提问前
-</td>
-<td>
-<code>0.6</code>
-</td>
-<td>
-<code>"提问: {question}"</code>
-</td>
-<td>
-短期任务草稿，记录当下正在思考的问题
-</td>
-</tr>
-<tr>
-<td>
-<b><code>episodic</code></b><b>（情景记忆）</b>
-</td>
-<td>
-<code>load_document</code> 成功时<br /><br /><code>ask</code> 回答后
-</td>
-<td>
-<code>0.9</code><br /><br /><code>0.7</code>
-</td>
-<td>
-<code>"加载了文档《...》"</code><br /><br /><code>"关于'...'的学习"</code>
-</td>
-<td>
-带时间戳和 <code>event_type</code> 的具体事件，方便回顾历史
-</td>
-</tr>
-<tr>
-<td>
-<b><code>semantic</code></b><b>（语义记忆）</b>
-</td>
-<td>
-<code>add_note</code> 记笔记时
-</td>
-<td>
-<code>0.8</code>
-</td>
-<td>
-用户的笔记正文 + <code>concept</code> 标签
-</td>
-<td>
-跨时间沉淀下来的知识概念与理解，最值得长期留存
-</td>
-</tr>
-</table>
 </div>
     
     <footer class="article-footer"><a href="/archives/">继续阅读</a></footer>
