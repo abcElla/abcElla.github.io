@@ -234,7 +234,7 @@
       </div>
       <h1>第九章 上下文工程</h1>
       <div class="tag-list"><a href="/search/?tag=AI%20Agent"># AI Agent</a><a href="/search/?tag=Hello-Agent"># Hello-Agent</a></div>
-      <p class="article-source">来源：Notion · 最近更新 <time datetime="2026-12-22T08:24:00.000Z">2026.12.22</time></p>
+      <p class="article-source">来源：Notion · 最近更新 <time datetime="2026-12-22T11:04:00.000Z">2026.12.22</time></p>
       
       
     </header>
@@ -321,7 +321,78 @@
 </ul>
 <p>更麻烦的是，只要智能体开始一轮一轮循环运行，它每干完一轮都会顺手造出一大堆<b>可能对下一轮有用</b>的新纸条（搜索结果、工具输出、中间结论）。如果只往桌上堆、从不收拾，桌面很快就会被废纸埋掉。这些信息必须被<b>周期性地提炼、浓缩、断舍离</b>。</p>
 <p>所以说，上下文工程既是严谨的技术，也是讲究分寸的艺术——它每天都在干一件事：<b>从不断膨胀的“候选信息宇宙”里，慧眼挑出此刻最值得坐进有限上下文窗口的那一小撮精华。</b></p>
-<h1 id="为什么上下文工程重要"><a href="#为什么上下文工程重要" class="headerlink" title="为什么上下文工程重要"></a>为什么上下文工程重要</h1><h2 id="有效上下文的“解剖学”"><a href="#有效上下文的“解剖学”" class="headerlink" title="有效上下文的“解剖学”"></a>有效上下文的“解剖学”</h2><h2 id="上下文检索与智能体式搜索"><a href="#上下文检索与智能体式搜索" class="headerlink" title="上下文检索与智能体式搜索"></a>上下文检索与智能体式搜索</h2><h2 id="面向长时程任务的上下文工程"><a href="#面向长时程任务的上下文工程" class="headerlink" title="面向长时程任务的上下文工程"></a>面向长时程任务的上下文工程</h2><h1 id="在Hello-Agents中的实践：ContextBuilder"><a href="#在Hello-Agents中的实践：ContextBuilder" class="headerlink" title="在Hello-Agents中的实践：ContextBuilder"></a>在Hello-Agents中的实践：ContextBuilder</h1><h1 id="NoteTool：结构化笔记"><a href="#NoteTool：结构化笔记" class="headerlink" title="NoteTool：结构化笔记"></a>NoteTool：结构化笔记</h1><h1 id="TerminalTool：限时文件系统访问"><a href="#TerminalTool：限时文件系统访问" class="headerlink" title="TerminalTool：限时文件系统访问"></a>TerminalTool：限时文件系统访问</h1><h1 id="长程智能体实战：代码库维护助手"><a href="#长程智能体实战：代码库维护助手" class="headerlink" title="长程智能体实战：代码库维护助手"></a>长程智能体实战：代码库维护助手</h1></div>
+<h1 id="为什么上下文工程重要"><a href="#为什么上下文工程重要" class="headerlink" title="为什么上下文工程重要"></a>为什么上下文工程重要</h1><p>模型是越跑越快、胃口越来越大了，但有个扎心的现实：<b>LLM 和人一样，东西看得太多就会“走神”、犯迷糊</b>。著名的“针堆找针（needle-in-a-haystack）”测试就扒出了一个现象，叫<b>上下文腐蚀（context rot）</b>——桌面上的 tokens 越堆越多，模型精准捞出某条关键信息的能力反而一路往下掉。</p>
+<p>虽然不同模型“掉链子”的坡度有缓有陡，但这几乎是所有大模型的通病。<b>上下文必须被视作一种有限资源，且具有边际收益递减</b>。所以别把上下文窗口当成无限容量的免费网盘，它更像一笔<b>会越花越少的“注意力预算”</b>：每多塞进一个 token，都是在扣减这笔预算，而且多到后面往往收益递减甚至倒扣分。</p>
+<p>为什么会这样？根子埋在 LLM 的底层构造里：</p>
+<ul>
+<li><b>注意力被平方级“摊薄”</b>：Transformer 允许每个 token 都跟上下文里的其他所有 token 建立联系，理论上要织出一张 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>n</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">n^2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span> 规模的关系网。好比一个圆桌会议，人数翻倍，彼此两两交流的关系线却会炸出好几倍——桌子越坐越满，模型分给每条关系的精力自然就被扯薄了，“装得多”和“看得准”天生是一对冤家。</li>
+<li><b>练短跑多，跑马拉松少</b>：模型是从训练数据里学会怎么分配注意力的，而现实语料里短文本通常比超长文本常见得多。就像平时 mostly 练 400 米的选手临时被拉去跑全马，对“全篇超长距离依赖”见得少，专门练出来的本事自然也少些。</li>
+<li><b>拉长尺子会损失刻度</b>：像位置编码插值（position encoding interpolation）这类技术，确实能让模型在推理时“硬撑”着处理比训练期更长的文本，但有点像把一把 10 厘米的橡皮尺用力拉长到 1 米——大致还能读数，可具体位置没以前量得准了。</li>
+</ul>
+<p>好消息是，这些因素叠加出来的是一个<b>缓慢下滑的斜坡</b>，而不是突然断电的“悬崖”：长上下文下模型依然很能打，只是跟短上下文比起来，精准找资料和长链条推理的准头通常会打点折扣。正因如此，<b>有意识地做上下文工程</b>，才成了打造靠谱智能体的必修课。</p>
+<h2 id="有效上下文的“解剖学”"><a href="#有效上下文的“解剖学”" class="headerlink" title="有效上下文的“解剖学”"></a>有效上下文的“解剖学”</h2><p>既然注意力预算是有限的，优秀的上下文工程目标就一句话：<b>用尽可能少、但高信号密度的 tokens，最大化获得期望结果的概率。</b> 拆解开来，桌面上最重要的三样家当得这么打磨：</p>
+<ul>
+<li><p><b>系统提示（System Prompt）——分寸感要“刚刚好”</b></p>
+<p>
+写指令最怕掉进两个极端坑里：
+</p>
+
+<ul>
+<li><b>过度硬编码（微操狂魔）</b>：往提示词里塞满复杂脆弱的 <code>if-else</code> 细则，跟写死面条代码一样，稍微换个场景就崩，后期维护累到崩溃。</li>
+<li><b>过于空泛（甩手掌柜）</b>：光喊口号给个大方向，啥具体信号也不给，还一厢情愿地以为模型跟你“心有灵犀”。</li>
+</ul>
+<p>
+更稳的做法是<b>分区收纳</b>：用 XML 标签或 Markdown 标题把内容切干净，比如把背景放进 <code>`<background_information>`</code>、指令放进 <code>`<instructions>`</code>，再加上工具指引、输出格式等。追求的是能把期望行为勾勒清楚的“最小必要信息集”<b>——注意，</b>“最小”不等于“最短”（省字省到缺胳膊少腿反而误事）。实战时建议先拿最强模型配最精简的提示试跑，看它在哪栽跟头，再顺着失败原因精准补指令和例子。
+</p></li>
+<li><p><b>工具（Tools）——宁要一把好使的瑞士军刀，不要五十把差不多长的剪刀</b></p>
+<p>
+工具相当于智能体伸手去查信息、办实事的“契约”，既要返回<b>省 token 的干净结果</b>，又要引导模型利索地干活。合格的工具得满足：职责单一、彼此少重叠、接口语义明白、遇到报错扛得住、参数描述一眼看懂不让人猜。
+</p>
+
+<p>
+最常见的翻车现场就是“臃肿工具集”<b>——好几个工具功能边界糊成一团，光“该挑哪个工具”就能把模型绕晕。记住那句扎心大实话：如果连人类工程师都犯嘀咕该用哪个，别指望智能体比你更明白。 精挑细选一个</b>最小可行工具集（MVTS），长期跑下来会稳得多。
+</p></li>
+<li><p><b>示例（Few-shot）——放几份代表作，别抄整本错题集</b></p>
+<p>
+示例几乎总是加分项，但千万别把所有刁钻边界情况一股脑全倒进去。精挑细选一组<b>多样又典型</b>的范例，直接给模型看“什么叫干得漂亮”。对 LLM 来说，几份好样板往往胜过一千句唠叨。
+</p></li>
+</ul>
+<p>总指导思想就六个字：<b>信息充分但紧致。</b> 就像 <b>图 9.2 Calibrating the system prompt</b> 展示的那样，把这张“起始说明书”校准好，接下来就能进入运行时的动态检索环节了。</p>
+<p><img src="/notion-assets/7d0b25246b8a1f50442202a6.png" alt="笔记插图"></p>
+<h2 id="上下文检索与智能体式搜索"><a href="#上下文检索与智能体式搜索" class="headerlink" title="上下文检索与智能体式搜索"></a>上下文检索与智能体式搜索</h2><p>先记一个极简定义：<b>智能体 &#x3D; 关在循环里、能自己决定调用工具的 LLM。</b> 模型底子越来越强，能放给它的“自主权”也就越大——让它自己去复杂问题里摸索、撞墙了也能自己爬起来。</p>
+<p>这也带来了一个大转向：工程界正从“出发前一次性打包检索（预计算 embedding 检索）”<b>，慢慢过渡到</b>“随用随拿的及时（Just-in-time, JIT）上下文”。</p>
+<ul>
+<li><b>传统预检索</b>：像出门前怕用得着，硬把半个图书馆塞进背包里。</li>
+<li><b>JIT 及时上下文</b>：只在兜里揣一张<b>轻量索引</b>（文件路径、数据库查询语句、URL 等），真干活时用工具按需把那一页翻出来。模型还能自己写精准查询、缓存重要结果，或者用 <code>head</code>&#x2F;<code>tail</code> 这种小命令偷窥超大文件的一角，根本不用把整块数据砸进桌面。这跟人的习惯如出一辙——你也不会把所有资料死记硬背在脑子里，而是靠文件夹、收件箱、书签这些外部路标随时去翻。</li>
+</ul>
+<p>更妙的是，这些“路标”自带的<b>元数据</b>本身就能帮模型长心眼：目录层级、命名规则、时间戳都在偷偷剧透用途和新鲜度——哪怕还没打开文件，一眼看到 <code>tests/test_utils.py</code> 和 <code>src/core/test_utils.py</code>，你就知道谁是陪练测试、谁是核心家当。</p>
+<p>让智能体自己探路还能解锁<b>渐进式披露（progressive disclosure）</b>：就像打着手电筒进暗室，每往前走一步，照亮的新信息都会反过来指明下一步往哪拐——文件大小暗示复杂度、文件名暗示职责、时间戳暗示是否过时。这样模型就能一层层搭起认知，工作记忆里始终只留“此刻真用得上的那一小撮”，其余靠“记笔记”存到外面，既聚焦又不被大而全压垮。</p>
+<p>当然，世上没有免费午餐：<b>现场边查边看，通常比预先算好慢一拍</b>，而且得有靠谱的工程护栏（把工具和搜路习惯教明白）。要是撒手不管，智能体很容易乱用工具、一头扎进死胡同或者漏看关键文件，白白烧掉一堆 token。</p>
+<p>所以很多实战场景里，<b>混搭策略最香</b>：开局先预塞少量“高价值导航图”（比如项目的 <code>README</code> 或约定指南）保证起步快，再配上 <code>glob</code>、<code>grep</code> 这类轻量搜索工具，让智能体运行时现查具体文件——既绕开了“索引过期”和复杂语法树解析的沉没成本，又兼顾了速度和灵活度。</p>
+<h2 id="面向长时程任务的上下文工程"><a href="#面向长时程任务的上下文工程" class="headerlink" title="面向长时程任务的上下文工程"></a>面向长时程任务的上下文工程</h2><p>碰到<b>长时程任务</b>——比如迁移一个庞大代码库、连做几个小时的系统性调研——动作序列动辄撑爆上下文窗口。光指望“把窗口越做越大”治不了根，因为上下文污染和注意力退化照样找上门。这时候就得祭出三件专门对付长跑的工程法宝：</p>
+<ul>
+<li><b>压缩整合（Compaction）——定期“换本新笔记，做好交接班”</b><p>
+眼看当前对话快把桌面塞满了，就让模型做一份<b>高保真总结</b>，带着这份精华重启一个干净的新窗口接着干。
+</p>
+
+<ul>
+<li><b>留什么、扔什么</b>：保住架构决策、还没修好的缺陷、关键实现细节；把重复的工具输出和过程废话统统扫进垃圾桶。新窗口里只放<b>压缩摘要 + 最近少量最相关的工件</b>（比如刚翻过的那几个文件）。</li>
+<li><b>调优窍门</b>：先保<b>召回</b>（宁可稍微多留点，别把关键信息漏丢了），再抠<b>精确度</b>（慢慢削掉冗余）。如果想稳妥点做“轻触式”清理，优先把<b>深层历史里又长又旧的工具调用记录和返回结果</b>清掉就行。</li>
+</ul>
+</li>
+<li><b>结构化笔记（Structured note-taking）——桌面外挂一本“随身便利贴”</b><p>
+也叫“智能体记忆”：隔一会儿就把关键进度、结论写到上下文<b>外面的持久化存储</b>里，后面用到了再拉回来。花很少的 token，就能稳稳记住长远状态和依赖关系——比如维护一份 <code>TODO</code> 清单、<code>NOTES.md</code>、关键结论和卡点索引。哪怕中途经历了几十次工具调用、窗口都重置好几轮了，进度和逻辑照样接得上。这招不只管写代码，换到长期策略、游戏/仿真里的目标管理和计数也同样好用；再配合前面第 8 章学的 <code>MemoryTool</code>，直接就能搭出文件式或向量式的外部记忆库，运行时随时查。
+</p></li>
+<li><b>子代理架构（Sub-agent architectures）——总指挥只看“侦察兵简报”</b><p>
+与其让一个主大脑同时包揽规划和翻遍几百个文件，不如玩一把分工：<b>主代理</b>坐镇全局做高层规划和拍板，派出一群专长<b>子代理</b>各自钻进“干干净净的新上下文窗口”里使劲搜、调工具、深挖细节，最后每人只交回一份凝练摘要（常见也就 <b>1,000–2,000 tokens</b>）。
+</p>
+
+<ul>
+<li><b>妙在哪</b>：把“脏活累活”和成堆的杂乱搜索记录全关在子代理自己屋里，不弄脏主代理的桌面；尤其适合能<b>并行多线探索</b>的复杂研究和分析任务。公开的多智能体研究系统经验也表明，这类分工在复杂调研题上相比单兵作战往往有明显优势。</li>
+</ul>
+</li>
+</ul>
+<h1 id="在Hello-Agents中的实践：ContextBuilder"><a href="#在Hello-Agents中的实践：ContextBuilder" class="headerlink" title="在Hello-Agents中的实践：ContextBuilder"></a>在Hello-Agents中的实践：ContextBuilder</h1><h1 id="NoteTool：结构化笔记"><a href="#NoteTool：结构化笔记" class="headerlink" title="NoteTool：结构化笔记"></a>NoteTool：结构化笔记</h1><h1 id="TerminalTool：限时文件系统访问"><a href="#TerminalTool：限时文件系统访问" class="headerlink" title="TerminalTool：限时文件系统访问"></a>TerminalTool：限时文件系统访问</h1><h1 id="长程智能体实战：代码库维护助手"><a href="#长程智能体实战：代码库维护助手" class="headerlink" title="长程智能体实战：代码库维护助手"></a>长程智能体实战：代码库维护助手</h1></div>
     
     <footer class="article-footer"><a href="/archives/">继续阅读</a></footer>
   </article>
