@@ -4,7 +4,7 @@
   <subtitle>记录思考，积累成长</subtitle>
   <link href="https://abcella.github.io/atom.xml" rel="self"/>
   <link href="https://abcella.github.io/"/>
-  <updated>2026-12-24T08:40:00.000Z</updated>
+  <updated>2026-12-24T13:13:00.000Z</updated>
   <id>https://abcella.github.io/</id>
   <author><name>Ella</name></author>
   <entry>
@@ -12,7 +12,7 @@
     <link href="https://abcella.github.io/notion/43e3db4f4b7c80969c4fc863e593aae1/"/>
     <id>https://abcella.github.io/notion/43e3db4f4b7c80969c4fc863e593aae1/</id>
     <published>2026-12-22T07:50:00.000Z</published>
-    <updated>2026-12-23T13:38:00.000Z</updated>
+    <updated>2026-12-24T13:13:00.000Z</updated>
     <summary type="text">在前面的章节中，我们已经为智能体引入了记忆系统与RAG。然而，要让智能体在真实复杂场景中稳定地“思考”与“行动”，仅有记忆与检索还不够——我们需要一套工程化方法，持续、系统地为模型构造恰当的“上下文”。这就是本章的主题：上下文工程（Cont…</summary>
   </entry>
   <entry>
@@ -184,20 +184,20 @@
     <summary type="text">Agent Harness架构讲解</summary>
   </entry>
   <entry>
-    <title>算法学习</title>
-    <link href="https://abcella.github.io/notion/3f93db4f4b7c8000b487ca9b9dc621d2/"/>
-    <id>https://abcella.github.io/notion/3f93db4f4b7c8000b487ca9b9dc621d2/</id>
-    <published>2026-10-14T12:27:00.000Z</published>
-    <updated>2026-12-15T12:53:00.000Z</updated>
-    <summary type="text">算法学习：从 Notion 同步的学习笔记与相关子页面。</summary>
-  </entry>
-  <entry>
     <title>树与图</title>
     <link href="https://abcella.github.io/notion/3f93db4f4b7c8015b9e2d4503553f268/"/>
     <id>https://abcella.github.io/notion/3f93db4f4b7c8015b9e2d4503553f268/</id>
     <published>2026-10-14T12:27:00.000Z</published>
     <updated>2026-10-29T08:05:00.000Z</updated>
     <summary type="text">图论数据范围：节点数N，边数M</summary>
+  </entry>
+  <entry>
+    <title>算法学习</title>
+    <link href="https://abcella.github.io/notion/3f93db4f4b7c8000b487ca9b9dc621d2/"/>
+    <id>https://abcella.github.io/notion/3f93db4f4b7c8000b487ca9b9dc621d2/</id>
+    <published>2026-10-14T12:27:00.000Z</published>
+    <updated>2026-12-15T12:53:00.000Z</updated>
+    <summary type="text">算法学习：从 Notion 同步的学习笔记与相关子页面。</summary>
   </entry>
   <entry>
     <title>八股学习</title>
