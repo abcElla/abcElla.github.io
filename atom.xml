@@ -4,7 +4,7 @@
   <subtitle>记录思考，积累成长</subtitle>
   <link href="https://abcella.github.io/atom.xml" rel="self"/>
   <link href="https://abcella.github.io/"/>
-  <updated>2026-12-23T14:08:00.000Z</updated>
+  <updated>2026-12-24T08:40:00.000Z</updated>
   <id>https://abcella.github.io/</id>
   <author><name>Ella</name></author>
   <entry>
@@ -28,7 +28,7 @@
     <link href="https://abcella.github.io/notion/4373db4f4b7c801c8148c4cf1c22f608/"/>
     <id>https://abcella.github.io/notion/4373db4f4b7c801c8148c4cf1c22f608/</id>
     <published>2026-12-15T12:53:00.000Z</published>
-    <updated>2026-12-23T14:08:00.000Z</updated>
+    <updated>2026-12-24T08:40:00.000Z</updated>
     <summary type="text">要计算 sumRange(left, right)，则需要计算数组 nums 在下标 right 和下标 left - 1 的前缀和，然后计算两个前缀和的差。</summary>
   </entry>
   <entry>
@@ -36,7 +36,7 @@
     <link href="https://abcella.github.io/notion/4373db4f4b7c80358678d22b1982ee7d/"/>
     <id>https://abcella.github.io/notion/4373db4f4b7c80358678d22b1982ee7d/</id>
     <published>2026-12-15T12:19:00.000Z</published>
-    <updated>2026-12-23T13:41:00.000Z</updated>
+    <updated>2026-12-24T03:23:00.000Z</updated>
     <summary type="text">数组在计算机内存中，是一段连续的存储空间。</summary>
   </entry>
   <entry>
