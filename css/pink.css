@@ -1541,3 +1541,5 @@ summary.notion-row::-webkit-details-marker { display: none; }
 @media (max-width: 760px) {
   .project-item { grid-template-columns: minmax(0, 1fr); }
 }
+.px-modal-summary-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
+.px-modal-summary-list .px-modal-summary-banner { margin: 0; }
