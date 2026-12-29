@@ -4,15 +4,23 @@
   <subtitle>记录思考，积累成长</subtitle>
   <link href="https://abcella.github.io/atom.xml" rel="self"/>
   <link href="https://abcella.github.io/"/>
-  <updated>2026-12-28T12:51:00.000Z</updated>
+  <updated>2026-12-29T02:59:00.000Z</updated>
   <id>https://abcella.github.io/</id>
   <author><name>Ella</name></author>
+  <entry>
+    <title>让博客被 Google 和 Bing 搜到：GitHub Pages 收录实操与避坑记录</title>
+    <link href="https://abcella.github.io/2026/12/29/blog-seo-google-bing/"/>
+    <id>https://abcella.github.io/2026/12/29/blog-seo-google-bing/</id>
+    <published>2026-12-29T02:40:00.000Z</published>
+    <updated>2026-12-29T02:57:20.776Z</updated>
+    <summary type="text">用通俗的方式记录把 Hexo + GitHub Pages 博客提交到 Google 和 Bing 的完整流程，以及踩过的坑与加速收录方法。</summary>
+  </entry>
   <entry>
     <title>第十章 智能体通信协议</title>
     <link href="https://abcella.github.io/notion/4413db4f4b7c8042ae97e0c158d06281/"/>
     <id>https://abcella.github.io/notion/4413db4f4b7c8042ae97e0c158d06281/</id>
     <published>2026-12-25T07:51:00.000Z</published>
-    <updated>2026-12-28T12:51:00.000Z</updated>
+    <updated>2026-12-29T02:59:00.000Z</updated>
     <summary type="text">在前面的章节中，我们构建了功能完备的单体智能体，它们具备推理、工具调用和记忆能力。然而，当我们尝试构建更复杂的 AI 系统时，自然会有疑问：如何让智能体与外部世界高效交互？如何让多个智能体相互协作？</summary>
   </entry>
   <entry>

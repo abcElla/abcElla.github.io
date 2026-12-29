@@ -1,0 +1,229 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff8fa">
+  <meta name="description" content="用通俗的方式记录把 Hexo + GitHub Pages 博客提交到 Google 和 Bing 的完整流程，以及踩过的坑与加速收录方法。">
+  <meta name="google-site-verification" content="c2RST7YdH0MbghANlnP6NK-nxDUU5BM5bPJBPw0efTQ">
+  <link rel="canonical" href="https://abcella.github.io/2026/12/29/blog-seo-google-bing/">
+  <link rel="alternate" type="application/atom+xml" title="Ella的闯关记录" href="/atom.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Ella的闯关记录">
+  <meta property="og:title" content="让博客被 Google 和 Bing 搜到：GitHub Pages 收录实操与避坑记录 · Ella的闯关记录">
+  <meta property="og:description" content="用通俗的方式记录把 Hexo + GitHub Pages 博客提交到 Google 和 Bing 的完整流程，以及踩过的坑与加速收录方法。">
+  <meta property="og:url" content="https://abcella.github.io/2026/12/29/blog-seo-google-bing/">
+  <meta property="og:image" content="https://abcella.github.io/images/ella-avatar-px.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="让博客被 Google 和 Bing 搜到：GitHub Pages 收录实操与避坑记录 · Ella的闯关记录">
+  <meta name="twitter:description" content="用通俗的方式记录把 Hexo + GitHub Pages 博客提交到 Google 和 Bing 的完整流程，以及踩过的坑与加速收录方法。">
+  <meta name="twitter:image" content="https://abcella.github.io/images/ella-avatar-px.png">
+  <title>让博客被 Google 和 Bing 搜到：GitHub Pages 收录实操与避坑记录 · Ella的闯关记录</title>
+  <link rel="icon" href="/images/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/ella-ui.css">
+  
+  <link rel="stylesheet" href="/css/pink.css">
+  
+  
+  
+  <script defer src="/assets/ella-ui.js"></script>
+  <script defer src="/js/main.js"></script>
+  <script defer src="/assets/knowledge.js"></script>
+  
+<meta name="generator" content="Hexo 8.1.2"></head>
+<body class="is-reading-page">
+  <a class="skip-link" href="#main">跳转到内容</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/" aria-label="Ella的闯关记录，首页"><span class="brand-px-icon" aria-hidden="true"><svg class="px-icon px-mini-svg" viewBox="0 0 18 18" aria-hidden="true"><rect x="2" y="5" width="14" height="9" fill="#fde0eb" stroke="#6e3f53" stroke-width="1.4"/><rect x="5" y="7" width="2" height="5" fill="#6e3f53"/><rect x="3.5" y="8.5" width="5" height="2" fill="#6e3f53"/><rect x="11" y="8" width="2" height="2" fill="#d64d78"/><rect x="13" y="10" width="2" height="2" fill="#a13d61"/></svg></span><span>Ella<span class="brand-period">.</span></span></a>
+      <button class="menu-toggle" type="button" aria-label="展开导航" aria-expanded="false" aria-controls="navigation"><span></span><span></span><span></span></button>
+      <nav class="navigation" id="navigation" aria-label="主导航">
+        
+        <a href="/">首页</a>
+        <a href="/portfolio/">精选作品集</a>
+        <a href="/records/" class="active" aria-current="page">闯关记录</a>
+        <a href="/timeline/">学习动态</a>
+        <a href="/about/">关于我</a>
+      </nav>
+      <div class="header-tools"><button type="button" class="search-link" data-search-open aria-haspopup="dialog" aria-controls="global-search-modal" aria-label="搜索笔记和项目"><svg class="px-icon px-header-svg" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="4" y="2" width="5" height="2"/><rect x="2" y="4" width="2" height="5"/><rect x="9" y="4" width="2" height="5"/><rect x="4" y="9" width="5" height="2"/><rect x="10" y="10" width="2" height="2"/><rect x="12" y="12" width="2" height="2"/></svg><span>搜索</span></button><a class="github-link" href="https://github.com/abcElla" target="_blank" rel="noopener noreferrer" aria-label="Ella 的 GitHub"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4 1-4-2-6-2m12 5v-4a3.5 3.5 0 0 0-1-3c3-.3 6-1.5 6-6a5 5 0 0 0-1.4-3.5A4.5 4.5 0 0 0 18.5 2S17.3 1.7 15 3.4a12 12 0 0 0-6 0C6.7 1.7 5.5 2 5.5 2a4.5 4.5 0 0 0-.1 3.5A5 5 0 0 0 4 9c0 4.5 3 5.7 6 6a3.5 3.5 0 0 0-1 3v4"/></svg><span>GitHub</span></a></div>
+    </div>
+  </header>
+  <main id="main" class="site-main">
+<div class="records-shell records-shell--article">
+  
+<aside class="records-sidebar" aria-label="随记目录">
+  <details class="records-sidebar-box" open>
+    <summary class="records-sidebar-toggle">随记目录</summary>
+    <nav class="records-sidebar-nav" aria-label="随记导航">
+      <a class="sidebar-back" href="/records/">← 返回闯关记录</a>
+      <a class="sidebar-module-title" href="/journal/">
+        <span>随记</span>
+        <span class="sidebar-count">3</span>
+      </a>
+      <ul class="sidebar-list sidebar-list--root">
+        
+          
+          
+          <li class="sidebar-item"><a class="sidebar-link is-active" href="/2026/12/29/blog-seo-google-bing/" aria-current="page">让博客被 Google 和 Bing 搜到：GitHub Pages 收录实操与避坑记录</a></li>
+          
+          <li class="sidebar-item"><a class="sidebar-link" href="/notes/3863a60a-5bb1-4f9a-a691-75273ca2eb4d/">研迹核心算法机制总结</a></li>
+          
+          <li class="sidebar-item"><a class="sidebar-link" href="/2026/11/25/personal-blog/">Hexo + GitHub Pages：个人博客搭建与实践</a></li>
+          
+        
+      </ul>
+    </nav>
+  </details>
+</aside>
+
+
+  <div class="records-main">
+
+<div class="article-layout">
+  <article class="article">
+    <header class="article-header">
+      <a class="back-link" href="/journal/">返回随记</a>
+      <div class="post-meta">
+        <span>随记</span>
+        <span class="meta-separator">/</span>
+        <time datetime="2026-12-29T02:40:00.000Z">2026.12.29</time>
+      </div>
+      <h1>让博客被 Google 和 Bing 搜到：GitHub Pages 收录实操与避坑记录</h1>
+      <div class="tag-list"><a href="#search-tag-Hexo" data-search-tag="Hexo"># Hexo</a><a href="#search-tag-GitHub%20Pages" data-search-tag="GitHub Pages"># GitHub Pages</a><a href="#search-tag-SEO" data-search-tag="SEO"># SEO</a><a href="#search-tag-%E4%B8%AA%E4%BA%BA%E5%8D%9A%E5%AE%A2" data-search-tag="个人博客"># 个人博客</a><a href="#search-tag-%E5%BB%BA%E7%AB%99%E8%AE%B0%E5%BD%95" data-search-tag="建站记录"># 建站记录</a></div>
+      
+      
+      
+    </header>
+    
+    <details class="reading-outline"><summary>本篇目录</summary><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E3%80%81%E5%85%88%E7%BB%99%E5%8D%9A%E5%AE%A2%E8%A1%A5%E9%BD%90-3-%E4%B8%AA%E2%80%9C%E6%8C%87%E8%B7%AF%E7%89%8C%E2%80%9D"><span class="toc-text">一、先给博客补齐 3 个“指路牌”</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%E3%80%81%E6%8F%90%E4%BA%A4%E5%88%B0-Google-Search-Console"><span class="toc-text">二、提交到 Google Search Console</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89%E3%80%81%E6%8F%90%E4%BA%A4%E5%88%B0-Bing-Webmaster-Tools%EF%BC%88%E6%9C%80%E7%9C%81%E4%BA%8B%EF%BC%89"><span class="toc-text">三、提交到 Bing Webmaster Tools（最省事）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B%E3%80%81%E5%AE%9E%E9%99%85%E6%93%8D%E4%BD%9C%E4%B8%AD%E8%B8%A9%E8%BF%87%E7%9A%84-3-%E4%B8%AA%E5%9D%91"><span class="toc-text">四、实际操作中踩过的 3 个坑</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%9D%91-1%EF%BC%9A%E5%9F%9F%E5%90%8D%E5%A4%A7%E5%B0%8F%E5%86%99%E4%B8%8D%E4%B8%80%E8%87%B4"><span class="toc-text">坑 1：域名大小写不一致</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%9D%91-2%EF%BC%9AGoogle-%E4%B8%80%E7%9B%B4%E6%98%BE%E7%A4%BA%E3%80%8C%E6%97%A0%E6%B3%95%E6%8A%93%E5%8F%96%E3%80%8D%EF%BC%8C%E4%B8%94%E3%80%8C%E4%B8%8A%E6%AC%A1%E8%AF%BB%E5%8F%96%E6%97%B6%E9%97%B4%E3%80%8D%E4%B8%BA%E7%A9%BA"><span class="toc-text">坑 2：Google 一直显示「无法抓取」，且「上次读取时间」为空</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%9D%91-3%EF%BC%9ABing-%E5%B7%B2%E7%BB%8F-Success-%E4%BA%86%EF%BC%8C%E4%B8%BA%E4%BB%80%E4%B9%88%E6%90%9C-site-abcella-github-io-%E8%BF%98%E6%98%AF%E7%A9%BA%E7%9A%84%EF%BC%9F"><span class="toc-text">坑 3：Bing 已经 Success 了，为什么搜 site:abcella.github.io 还是空的？</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94%E3%80%81%E5%B9%B3%E6%97%B6%E6%80%8E%E4%B9%88%E6%9F%A5%E7%9C%8B%E6%94%B6%E5%BD%95%E8%BF%9B%E5%BA%A6%EF%BC%9F"><span class="toc-text">五、平时怎么查看收录进度？</span></a></li></ol></details>
+    <div class="prose"><p>博客搭好并部署到 GitHub Pages 后，其实只是把“小店”开起来了。如果只靠自己发链接，别人很难在搜索引擎里直接搜到你。为了让 Google 和 Bing 认识这个站点，最近完整走了一遍站长验证与站点地图提交流程，顺手把原理、步骤和遇到的几个典型坑用大白话记下来。</p>
+<span id="more"></span>
+
+<h2 id="一、先给博客补齐-3-个“指路牌”"><a href="#一、先给博客补齐-3-个“指路牌”" class="headerlink" title="一、先给博客补齐 3 个“指路牌”"></a>一、先给博客补齐 3 个“指路牌”</h2><p>在去找搜索引擎之前，先给博客准备了几个标准文件，方便爬虫快速读懂全站结构：</p>
+<table>
+<thead>
+<tr>
+<th>文件 &#x2F; 标签</th>
+<th>通俗理解</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>sitemap.xml</code></td>
+<td>店铺的完整菜单</td>
+<td>列出全站所有页面和文章链接，让搜索引擎不用盲目乱翻</td>
+</tr>
+<tr>
+<td><code>robots.txt</code></td>
+<td>门口的欢迎告示牌</td>
+<td>告诉爬虫“欢迎来逛（<code>Allow: /</code>）”，并把菜单地址（<code>Sitemap</code>）写在上面</td>
+</tr>
+<tr>
+<td><code>atom.xml</code></td>
+<td>更新订阅单（RSS）</td>
+<td>方便读者用阅读器订阅更新，也能作为 Google 的备用站点地图</td>
+</tr>
+<tr>
+<td><code>Open Graph</code> &#x2F; <code>canonical</code></td>
+<td>社交名片与标准门牌</td>
+<td>转发链接到微信、GitHub 时显示标题、简介和封面图，同时告诉搜索引擎唯一规范网址</td>
+</tr>
+</tbody></table>
+<p>这里在主题脚本里直接写了一个轻量的 Hexo 生成器，每次执行 <code>hexo generate</code> 时都会自动产出最新的 <code>sitemap.xml</code>、<code>atom.xml</code> 和 <code>robots.txt</code>，不用额外装一堆第三方插件，也会自动把算法专题总结页一起收进去。</p>
+<h2 id="二、提交到-Google-Search-Console"><a href="#二、提交到-Google-Search-Console" class="headerlink" title="二、提交到 Google Search Console"></a>二、提交到 Google Search Console</h2><p>Google 的站长后台叫 <strong>Google Search Console</strong>（<a target="_blank" rel="noopener" href="https://search.google.com/search-console">search.google.com&#x2F;search-console</a>），核心就两步：</p>
+<ol>
+<li><strong>证明“这个网站是你的”</strong><ul>
+<li>在后台选择「网址前缀」，填入 <code>https://abcella.github.io/</code>；</li>
+<li>选择 <strong>HTML 标记</strong> 验证方式，Google 会给出一行 <code>&lt;meta name=&quot;google-site-verification&quot; content=&quot;...&quot;&gt;</code>；</li>
+<li>把这行代码放进主题模板的 <code>&lt;head&gt;</code> 中，重新构建并推送到 GitHub Pages，等页面生效后点「验证」即可通过。</li>
+</ul>
+</li>
+</ol>
+<p><img src="/images/seo/gsc-verify.png" alt="Google Search Console 所有权验证弹窗（HTML 文件与 HTML 标记）"></p>
+<ol start="2">
+<li><strong>提交站点地图 &amp; 检查收录</strong><ul>
+<li>进入左侧「站点地图（Sitemaps）」，填入 <code>sitemap.xml</code> 并点击提交；</li>
+</ul>
+</li>
+</ol>
+<p><img src="/images/seo/gsc-sitemap.png" alt="Google Search Console 站点地图提交界面"></p>
+<ul>
+<li>也可以在顶部「网址检查」输入框里粘贴首页或重点文章链接，实时查看 Google 是否已抓取；没抓过时直接点「请求编入索引」主动提醒爬虫。</li>
+</ul>
+<p><img src="/images/seo/gsc-indexed.png" alt="Google Search Console 网址检查显示首页已编入索引"></p>
+<h2 id="三、提交到-Bing-Webmaster-Tools（最省事）"><a href="#三、提交到-Bing-Webmaster-Tools（最省事）" class="headerlink" title="三、提交到 Bing Webmaster Tools（最省事）"></a>三、提交到 Bing Webmaster Tools（最省事）</h2><p>Bing 的站长后台是 <strong>Bing Webmaster Tools</strong>（<a target="_blank" rel="noopener" href="https://www.bing.com/webmasters">bing.com&#x2F;webmasters</a>）。</p>
+<p>如果前面已经搞定了 Google Search Console，Bing 这一步非常省心：</p>
+<ul>
+<li>登录时直接选 <strong>使用 Google 账号登录</strong>；</li>
+<li>进后台后选择 <strong>从 Google Search Console 导入（Import from GSC）</strong>，授权一次就能把站点和 <code>sitemap.xml</code> 一键同步过来，完全不用再加一遍验证标签；</li>
+<li>正常情况下，过一小段时间刷新左侧「Sitemaps」，状态就会从 <code>Processing</code> 变成绿色的 <code>Success</code>，并显示已发现的全部页面数量。</li>
+</ul>
+<p><img src="/images/seo/bing-sitemap-success.png" alt="Bing Webmaster Tools 站点地图抓取成功（已发现 47 个页面）"></p>
+<h2 id="四、实际操作中踩过的-3-个坑"><a href="#四、实际操作中踩过的-3-个坑" class="headerlink" title="四、实际操作中踩过的 3 个坑"></a>四、实际操作中踩过的 3 个坑</h2><h3 id="坑-1：域名大小写不一致"><a href="#坑-1：域名大小写不一致" class="headerlink" title="坑 1：域名大小写不一致"></a>坑 1：域名大小写不一致</h3><p>一开始 <code>_config.yml</code> 里写的是 <code>url: https://abcElla.github.io</code>（带大写 <code>E</code>），而 Google Search Console 里登记的前缀是全小写 <code>https://abcella.github.io/</code>。Bing 会自动忽略域名大小写，但 Google 对前缀匹配更严格。建议在配置、站点地图和规范网址里统一使用<strong>全小写域名</strong>。</p>
+<h3 id="坑-2：Google-一直显示「无法抓取」，且「上次读取时间」为空"><a href="#坑-2：Google-一直显示「无法抓取」，且「上次读取时间」为空" class="headerlink" title="坑 2：Google 一直显示「无法抓取」，且「上次读取时间」为空"></a>坑 2：Google 一直显示「无法抓取」，且「上次读取时间」为空</h3><p>提交之后，Bing 很快就显示 <code>Success</code> 并发现了全部 47 个页面，但 Google 那边过了好几天依然显示「无法抓取」，而且「上次读取时间」是空白的。</p>
+<p>排查了线上链接后确认 <code>robots.txt</code> 和 <code>sitemap.xml</code> 都是 <code>HTTP 200 OK</code>、XML 格式也完全正常；在「网址检查」里查首页，Google 其实早就显示 <strong>「网址已收录到 Google」</strong>。</p>
+<p>这其实是 Google Search Console 对 <code>*.github.io</code> 子域名非常常见的一个现象：首次提交如果碰上「临时处理错误」，GSC 会把这条记录卡住很久不重试。不过<strong>只要首页已编入索引、页面间有正常内链，Googlebot 依然会顺着链接抓取内页，重点文章也可以直接用「网址检查 → 请求编入索引」手动提交。</strong></p>
+<h3 id="坑-3：Bing-已经-Success-了，为什么搜-site-abcella-github-io-还是空的？"><a href="#坑-3：Bing-已经-Success-了，为什么搜-site-abcella-github-io-还是空的？" class="headerlink" title="坑 3：Bing 已经 Success 了，为什么搜 site:abcella.github.io 还是空的？"></a>坑 3：Bing 已经 <code>Success</code> 了，为什么搜 <code>site:abcella.github.io</code> 还是空的？</h3><p>搜索引擎把网页放进搜索结果其实分 <strong>3 个阶段</strong>：</p>
+<ol>
+<li><strong>发现（Discovered）</strong>：读完 <code>sitemap.xml</code>，知道了你有哪些链接（<code>Success</code> + <code>47 URLs discovered</code> 只代表完成了这一步）；</li>
+<li><strong>抓取（Crawled）</strong>：爬虫排队挨个访问并解析页面；</li>
+<li><strong>编入索引（Indexed）</strong>：审核通过后放进公开搜索库，此时才能被搜到。</li>
+</ol>
+<p>新站从第 1 步到第 3 步通常需要 <strong>3～7 天</strong>（有时 1～2 周）。除了在 Bing 后台用「URL Inspection → Request Indexing」给首页和核心项目页插队外，还有一个对 Bing 特别有效的提速办法：<strong>给新站增加真实外链</strong>。</p>
+<p>所谓“外链”，就是别的权威网站上有链接指向你的博客。Bing 很看重外链信号——如果全网没有任何地方提到这个新域名，Bing 会把它的抓取优先级排得很低。对技术博客来说，最简单、零成本的高质量外链来源就是你自己的 <strong>GitHub</strong>：</p>
+<ol>
+<li><strong>GitHub 个人主页的 Website 栏</strong>：打开自己的 GitHub 主页，点击左侧头像下方的 <strong>Edit profile</strong>，在 <strong>Website</strong> 一栏填入 <code>https://abcella.github.io</code> 并保存。GitHub 主页本身权重极高，搜索引擎爬虫经常光顾，顺着这个链接就能直接发现你的博客首页；</li>
+<li><strong>开源项目仓库的 About 栏与 <code>README.md</code></strong>：进入你自己的项目仓库（比如 <code>yanji_code</code>、<code>rclone-dual-track-backup-skill</code>），点右侧 <strong>About</strong> 旁边的小齿轮，在 <strong>Website</strong> 栏填上对应博客项目详情页的地址；同时在仓库 <code>README.md</code> 的文档或架构介绍处附上博客原文链接。这样不仅方便看仓库的人点进博客看图文复盘，还能帮爬虫直接发现你的核心内页，明显加快收录。</li>
+</ol>
+<p><img src="/images/seo/github-backlinks-guide.svg" alt="在 GitHub 个人主页和项目仓库添加博客外链的操作示意"></p>
+<h2 id="五、平时怎么查看收录进度？"><a href="#五、平时怎么查看收录进度？" class="headerlink" title="五、平时怎么查看收录进度？"></a>五、平时怎么查看收录进度？</h2><p>最简单的两个方法：</p>
+<ul>
+<li><strong>在搜索引擎直接查</strong>：在 Google 或 Bing 搜索框输入 <code>site:abcella.github.io</code>，能看到当前已经收录的所有页面；</li>
+<li><strong>看站长后台</strong>：<ul>
+<li>Google：看左侧「编制索引 → 网页」以及顶部「网址检查」；</li>
+<li>Bing：看左侧「Sitemaps」「Site Explorer」和「Search Performance」。</li>
+</ul>
+</li>
+</ul>
+<p>之后每次在本地更新笔记并 <code>npm run deploy</code> 时，<code>sitemap.xml</code> 和 <code>atom.xml</code> 都会自动跟着更新，搜索引擎也会定期回来抓取，就不需要再手动折腾了。</p>
+</div>
+    
+    <footer class="article-footer"><a href="/archives/">继续阅读</a></footer>
+  </article>
+  <aside class="article-toc" aria-label="文章目录"><h2>文章目录</h2><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E3%80%81%E5%85%88%E7%BB%99%E5%8D%9A%E5%AE%A2%E8%A1%A5%E9%BD%90-3-%E4%B8%AA%E2%80%9C%E6%8C%87%E8%B7%AF%E7%89%8C%E2%80%9D"><span class="toc-text">一、先给博客补齐 3 个“指路牌”</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%E3%80%81%E6%8F%90%E4%BA%A4%E5%88%B0-Google-Search-Console"><span class="toc-text">二、提交到 Google Search Console</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89%E3%80%81%E6%8F%90%E4%BA%A4%E5%88%B0-Bing-Webmaster-Tools%EF%BC%88%E6%9C%80%E7%9C%81%E4%BA%8B%EF%BC%89"><span class="toc-text">三、提交到 Bing Webmaster Tools（最省事）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B%E3%80%81%E5%AE%9E%E9%99%85%E6%93%8D%E4%BD%9C%E4%B8%AD%E8%B8%A9%E8%BF%87%E7%9A%84-3-%E4%B8%AA%E5%9D%91"><span class="toc-text">四、实际操作中踩过的 3 个坑</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%9D%91-1%EF%BC%9A%E5%9F%9F%E5%90%8D%E5%A4%A7%E5%B0%8F%E5%86%99%E4%B8%8D%E4%B8%80%E8%87%B4"><span class="toc-text">坑 1：域名大小写不一致</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%9D%91-2%EF%BC%9AGoogle-%E4%B8%80%E7%9B%B4%E6%98%BE%E7%A4%BA%E3%80%8C%E6%97%A0%E6%B3%95%E6%8A%93%E5%8F%96%E3%80%8D%EF%BC%8C%E4%B8%94%E3%80%8C%E4%B8%8A%E6%AC%A1%E8%AF%BB%E5%8F%96%E6%97%B6%E9%97%B4%E3%80%8D%E4%B8%BA%E7%A9%BA"><span class="toc-text">坑 2：Google 一直显示「无法抓取」，且「上次读取时间」为空</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%9D%91-3%EF%BC%9ABing-%E5%B7%B2%E7%BB%8F-Success-%E4%BA%86%EF%BC%8C%E4%B8%BA%E4%BB%80%E4%B9%88%E6%90%9C-site-abcella-github-io-%E8%BF%98%E6%98%AF%E7%A9%BA%E7%9A%84%EF%BC%9F"><span class="toc-text">坑 3：Bing 已经 Success 了，为什么搜 site:abcella.github.io 还是空的？</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94%E3%80%81%E5%B9%B3%E6%97%B6%E6%80%8E%E4%B9%88%E6%9F%A5%E7%9C%8B%E6%94%B6%E5%BD%95%E8%BF%9B%E5%BA%A6%EF%BC%9F"><span class="toc-text">五、平时怎么查看收录进度？</span></a></li></ol></aside>
+</div>
+  </div>
+</div>
+</main>
+  <footer class="site-footer"><div><a class="footer-brand" href="/">Ella的闯关记录</a></div><div><a href="/atom.xml">RSS</a><span>© 2026 Ella</span></div></footer>
+  <dialog id="global-search-modal" class="px-modal search-modal" data-search-modal data-index="/assets/search-index.json" aria-label="全站搜索">
+    <div class="search-modal-head">
+      <div class="search-modal-title">
+        <svg class="px-icon px-header-svg" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="4" y="2" width="5" height="2"/><rect x="2" y="4" width="2" height="5"/><rect x="9" y="4" width="2" height="5"/><rect x="4" y="9" width="5" height="2"/><rect x="10" y="10" width="2" height="2"/><rect x="12" y="12" width="2" height="2"/></svg>
+        <h2>全站搜索</h2>
+      </div>
+      <button type="button" class="px-btn px-btn--sm" data-search-close aria-label="关闭搜索">关闭</button>
+    </div>
+    <form class="search-form" role="search">
+      <label class="sr-only" for="modal-search-query">关键词</label>
+      <input id="modal-search-query" name="q" type="search" placeholder="搜索标题、正文或题目，例如 LRU" autocomplete="off">
+      <label class="sr-only" for="modal-search-section">栏目</label>
+      <select id="modal-search-section" name="section">
+        <option value="">全部内容</option>
+        <option value="algorithms">算法笔记</option>
+        <option value="notes">技术笔记</option>
+        <option value="projects">项目实践</option>
+        <option value="journal">随记</option>
+      </select>
+      <label class="sr-only" for="modal-search-tag">标签</label>
+      <select id="modal-search-tag" name="tag">
+        <option value="">全部标签</option>
+      </select>
+    </form>
+    <p class="search-status" role="status" aria-live="polite"></p>
+    <button class="button button-outline search-retry" type="button" hidden>重试加载</button>
+    <div class="search-results search-modal-results"></div>
+  </dialog>
+</body>
+</html>
