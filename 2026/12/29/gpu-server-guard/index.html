@@ -1,0 +1,272 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff8fa">
+  <meta name="description" content="面向多人共用 Linux / GPU 训练服务器的轻量防护工具，结合 earlyoom、tailscaled 内存与调度保护及可选防误触电源键配置，支持一键安装/巡检/卸载与 Agent Skill 接入。">
+  <meta name="google-site-verification" content="c2RST7YdH0MbghANlnP6NK-nxDUU5BM5bPJBPw0efTQ">
+  <link rel="canonical" href="https://abcella.github.io/2026/12/29/gpu-server-guard/">
+  <link rel="alternate" type="application/atom+xml" title="Ella的闯关记录" href="/atom.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Ella的闯关记录">
+  <meta property="og:title" content="gpu-server-guard：GPU 服务器防 OOM 假死与 SSH/Tailscale 断连一键防护工具 · Ella的闯关记录">
+  <meta property="og:description" content="面向多人共用 Linux / GPU 训练服务器的轻量防护工具，结合 earlyoom、tailscaled 内存与调度保护及可选防误触电源键配置，支持一键安装/巡检/卸载与 Agent Skill 接入。">
+  <meta property="og:url" content="https://abcella.github.io/2026/12/29/gpu-server-guard/">
+  <meta property="og:image" content="https://abcella.github.io/images/ella-avatar-px.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="gpu-server-guard：GPU 服务器防 OOM 假死与 SSH/Tailscale 断连一键防护工具 · Ella的闯关记录">
+  <meta name="twitter:description" content="面向多人共用 Linux / GPU 训练服务器的轻量防护工具，结合 earlyoom、tailscaled 内存与调度保护及可选防误触电源键配置，支持一键安装/巡检/卸载与 Agent Skill 接入。">
+  <meta name="twitter:image" content="https://abcella.github.io/images/ella-avatar-px.png">
+  <title>gpu-server-guard：GPU 服务器防 OOM 假死与 SSH/Tailscale 断连一键防护工具 · Ella的闯关记录</title>
+  <link rel="icon" href="/images/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/ella-ui.css">
+  
+  <link rel="stylesheet" href="/css/pink.css">
+  
+  
+  
+  <script defer src="/assets/ella-ui.js"></script>
+  <script defer src="/js/main.js"></script>
+  <script defer src="/assets/knowledge.js"></script>
+  
+<meta name="generator" content="Hexo 8.1.2"></head>
+<body class="is-reading-page">
+  <a class="skip-link" href="#main">跳转到内容</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/" aria-label="Ella的闯关记录，首页"><span class="brand-px-icon" aria-hidden="true"><svg class="px-icon px-mini-svg" viewBox="0 0 18 18" aria-hidden="true"><rect x="2" y="5" width="14" height="9" fill="#fde0eb" stroke="#6e3f53" stroke-width="1.4"/><rect x="5" y="7" width="2" height="5" fill="#6e3f53"/><rect x="3.5" y="8.5" width="5" height="2" fill="#6e3f53"/><rect x="11" y="8" width="2" height="2" fill="#d64d78"/><rect x="13" y="10" width="2" height="2" fill="#a13d61"/></svg></span><span>Ella<span class="brand-period">.</span></span></a>
+      <button class="menu-toggle" type="button" aria-label="展开导航" aria-expanded="false" aria-controls="navigation"><span></span><span></span><span></span></button>
+      <nav class="navigation" id="navigation" aria-label="主导航">
+        
+        <a href="/">首页</a>
+        <a href="/portfolio/">精选作品集</a>
+        <a href="/records/" class="active" aria-current="page">闯关记录</a>
+        <a href="/timeline/">学习动态</a>
+        <a href="/about/">关于我</a>
+      </nav>
+      <div class="header-tools"><button type="button" class="search-link" data-search-open aria-haspopup="dialog" aria-controls="global-search-modal" aria-label="搜索笔记和项目"><svg class="px-icon px-header-svg" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="4" y="2" width="5" height="2"/><rect x="2" y="4" width="2" height="5"/><rect x="9" y="4" width="2" height="5"/><rect x="4" y="9" width="5" height="2"/><rect x="10" y="10" width="2" height="2"/><rect x="12" y="12" width="2" height="2"/></svg><span>搜索</span></button><a class="github-link" href="https://github.com/abcElla" target="_blank" rel="noopener noreferrer" aria-label="Ella 的 GitHub"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4 1-4-2-6-2m12 5v-4a3.5 3.5 0 0 0-1-3c3-.3 6-1.5 6-6a5 5 0 0 0-1.4-3.5A4.5 4.5 0 0 0 18.5 2S17.3 1.7 15 3.4a12 12 0 0 0-6 0C6.7 1.7 5.5 2 5.5 2a4.5 4.5 0 0 0-.1 3.5A5 5 0 0 0 4 9c0 4.5 3 5.7 6 6a3.5 3.5 0 0 0-1 3v4"/></svg><span>GitHub</span></a></div>
+    </div>
+  </header>
+  <main id="main" class="site-main">
+<div class="records-shell records-shell--article">
+  
+<aside class="records-sidebar" aria-label="项目实践目录">
+  <details class="records-sidebar-box" open>
+    <summary class="records-sidebar-toggle">项目实践目录</summary>
+    <nav class="records-sidebar-nav" aria-label="项目实践导航">
+      <a class="sidebar-back" href="/records/">← 返回闯关记录</a>
+      <a class="sidebar-module-title" href="/projects/">
+        <span>项目实践</span>
+        <span class="sidebar-count">3</span>
+      </a>
+      <ul class="sidebar-list sidebar-list--root">
+        
+          
+          
+          <li class="sidebar-item"><a class="sidebar-link is-active" href="/2026/12/29/gpu-server-guard/" aria-current="page">gpu-server-guard：GPU 服务器防 OOM 假死与 SSH/Tailscale 断连一键防护工具</a></li>
+          
+          <li class="sidebar-item"><a class="sidebar-link" href="/2026/12/15/rclone-dual-track-backup-skill/">Rclone 双轨增量云端自动备份工具：服务器防丢与空间释放实践</a></li>
+          
+          <li class="sidebar-item"><a class="sidebar-link" href="/projects/yanji/">研迹：师生科研协同与 AI 辅助平台</a></li>
+          
+        
+      </ul>
+    </nav>
+  </details>
+</aside>
+
+
+  <div class="records-main">
+
+<div class="article-layout">
+  <article class="article">
+    <header class="article-header">
+      <a class="back-link" href="/projects/">返回项目实践</a>
+      <div class="post-meta">
+        <span>项目实践</span>
+        <span class="meta-separator">/</span>
+        <time datetime="2026-12-29T15:07:00.000Z">2026.12.29</time>
+      </div>
+      <h1>gpu-server-guard：GPU 服务器防 OOM 假死与 SSH/Tailscale 断连一键防护工具</h1>
+      <div class="tag-list"><a href="#search-tag-Linux" data-search-tag="Linux"># Linux</a><a href="#search-tag-GPU%E6%9C%8D%E5%8A%A1%E5%99%A8" data-search-tag="GPU服务器"># GPU服务器</a><a href="#search-tag-earlyoom" data-search-tag="earlyoom"># earlyoom</a><a href="#search-tag-Tailscale" data-search-tag="Tailscale"># Tailscale</a><a href="#search-tag-Agent%20Skill" data-search-tag="Agent Skill"># Agent Skill</a><a href="#search-tag-%E6%9C%8D%E5%8A%A1%E5%99%A8%E8%BF%90%E7%BB%B4" data-search-tag="服务器运维"># 服务器运维</a><a href="#search-tag-%E5%BC%80%E6%BA%90%E5%B0%8F%E5%B7%A5%E5%85%B7" data-search-tag="开源小工具"># 开源小工具</a><a href="#search-tag-AI%20Agent" data-search-tag="AI Agent"># AI Agent</a></div>
+      
+      
+      <div class="project-actions">
+        <span data-ui-button="primary"><a class="button button-primary" href="https://github.com/abcElla/gpu-server-guard" target="_blank" rel="noopener noreferrer">源码仓库</a></span>
+        
+      </div>
+      
+      
+      <div class="project-metrics-grid" aria-label="工程亮点速览">
+        
+        <div class="project-metric-card">
+          
+          <div class="project-metric-label">解决痛点</div>
+          <div class="project-metric-value">内存耗尽整机假死 &amp; Tailscale/SSH 失联</div>
+          
+        </div>
+        
+        <div class="project-metric-card">
+          
+          <div class="project-metric-label">核心机制</div>
+          <div class="project-metric-value">earlyoom 提前止损 + tailscaled 内存/调度保护</div>
+          
+        </div>
+        
+        <div class="project-metric-card">
+          
+          <div class="project-metric-label">零中断生效</div>
+          <div class="project-metric-value">不重启服务不闪断 SSH，支持白名单与防误触电源键</div>
+          
+        </div>
+        
+        <div class="project-metric-card">
+          
+          <div class="project-metric-label">交付形态</div>
+          <div class="project-metric-value">一键安装/巡检/卸载脚本 + Agent Skill</div>
+          
+        </div>
+        
+      </div>
+      
+    </header>
+    
+    <details class="reading-outline"><summary>本篇目录</summary><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%A7%A3%E5%86%B3%E4%BB%80%E4%B9%88%E7%97%9B%E7%82%B9%EF%BC%9F"><span class="toc-text">解决什么痛点？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%A0%B8%E5%BF%83%E5%8A%9F%E8%83%BD"><span class="toc-text">核心功能</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%A1%B9%E7%9B%AE%E7%BB%93%E6%9E%84"><span class="toc-text">项目结构</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%BF%AB%E9%80%9F%E5%BC%80%E5%A7%8B"><span class="toc-text">快速开始</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E4%B8%80%E9%94%AE%E5%AE%89%E8%A3%85%E4%B8%8E%E9%85%8D%E7%BD%AE"><span class="toc-text">1. 一键安装与配置</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E4%B8%80%E9%94%AE%E5%B7%A1%E6%A3%80%E7%8A%B6%E6%80%81%E4%B8%8E%E8%B5%84%E6%BA%90%E5%8D%A0%E7%94%A8"><span class="toc-text">2. 一键巡检状态与资源占用</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E5%8D%B8%E8%BD%BD%E4%B8%8E%E8%BF%98%E5%8E%9F"><span class="toc-text">3. 卸载与还原</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BD%9C%E4%B8%BA-Agent-Skill-%E4%BD%BF%E7%94%A8"><span class="toc-text">作为 Agent Skill 使用</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%B8%B8%E7%94%A8%E5%8F%82%E6%95%B0%E8%AF%B4%E6%98%8E%EF%BC%88scripts-install-sh%EF%BC%89"><span class="toc-text">常用参数说明（scripts&#x2F;install.sh）</span></a></li></ol></details>
+    <div class="prose"><h2 id="解决什么痛点？"><a href="#解决什么痛点？" class="headerlink" title="解决什么痛点？"></a>解决什么痛点？</h2><p>在多人共用 Linux &#x2F; GPU 训练服务器跑深度学习或强化学习实验时，经常会碰到三类让人头疼的故障：</p>
+<ol>
+<li><strong>内存 + Swap 被吃光后整机卡死 20–30 分钟</strong>：Linux 默认内核 OOM Killer 反应极慢，期间大量页面抖动（OOM Thrashing）导致整台机器完全无响应。</li>
+<li><strong>Tailscale 率先假死崩溃</strong>：<code>tailscaled</code> 默认 <code>oom_score_adj=0</code>，缺少内存和调度保护，在 Swap 抖动时会先触发内部 deadlock watchdog 退出并重启超时，导致所有远程 SSH 连接失联。</li>
+<li><strong>公共实验室误碰机箱电源键</strong>：短按电源键默认触发 <code>systemd-logind</code> 正常关机，所有训练任务瞬间中断。</li>
+</ol>
+<p><a target="_blank" rel="noopener" href="https://github.com/abcElla/gpu-server-guard">gpu-server-guard</a> 将这套排查与加固流程封装成了一键运维脚本，同时根目录内置标准 <code>SKILL.md</code>，可以直接作为 AI Agent（Antigravity &#x2F; Claude Code &#x2F; Codex 等）的 Skill 使用。</p>
+<span id="more"></span>
+
+<h2 id="核心功能"><a href="#核心功能" class="headerlink" title="核心功能"></a>核心功能</h2><ul>
+<li><strong><code>tailscaled</code> 内存与调度保护</strong>：写入 <code>/etc/systemd/system/tailscaled.service.d/99-gpu-server-guard.conf</code>（<code>OOMScoreAdjust=-900</code>、<code>MemoryMin=128M</code>、<code>Nice=-10</code>），并对当前运行中的 <code>tailscaled</code> 即时生效，<strong>不重启服务、不闪断当前 SSH</strong>。</li>
+<li><strong><code>earlyoom</code> 提前止损守护进程</strong>：当可用内存 ≤ 4% 且 Swap 剩余 ≤ 10% 时，立即向 <code>oom_score</code> 最高的单个大内存进程发送 <code>SIGTERM</code>（≤ 2% &#x2F; ≤ 5% 发送 <code>SIGKILL</code>），在整机卡死前 1 秒释放内存。</li>
+<li><strong>可自定义进程白名单（<code>--avoid</code> &#x2F; <code>--extra-avoid</code>）</strong>：默认保护 <code>systemd</code>、<code>sshd</code>、<code>sshd-session</code>、<code>tailscaled</code>、<code>tmux</code>，可按需追加个人后台守护进程（例如 <code>rclone</code>、同步脚本、<code>frpc</code> 等）。</li>
+<li><strong>可选防误触电源键（<code>--ignore-power-key</code>）</strong>：配置 <code>HandlePowerKey=ignore</code>，仅忽略短按电源键，不影响长按强断电。</li>
+<li><strong>一键只读巡检（<code>scripts/status.sh</code>）</strong>：快速查看内存 &#x2F; Swap、GPU、保护配置状态、Top 10 内存进程及 <code>oom_score</code>。</li>
+</ul>
+<h2 id="项目结构"><a href="#项目结构" class="headerlink" title="项目结构"></a>项目结构</h2><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">gpu-server-guard/</span><br><span class="line">├── README.md</span><br><span class="line">├── SKILL.md                 # AI Agent Skill 入口</span><br><span class="line">├── LICENSE</span><br><span class="line">└── scripts/</span><br><span class="line">    ├── install.sh           # 一键安装与加固（支持 --dry-run 预览）</span><br><span class="line">    ├── status.sh            # 一键只读巡检（内存/Swap/GPU/保护状态/Top 10 进程）</span><br><span class="line">    └── uninstall.sh         # 一键卸载与还原（可选 --purge-earlyoom）</span><br></pre></td></tr></table></figure>
+
+<h2 id="快速开始"><a href="#快速开始" class="headerlink" title="快速开始"></a>快速开始</h2><h3 id="1-一键安装与配置"><a href="#1-一键安装与配置" class="headerlink" title="1. 一键安装与配置"></a>1. 一键安装与配置</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line">git <span class="built_in">clone</span> https://github.com/abcElla/gpu-server-guard.git</span><br><span class="line"><span class="built_in">cd</span> gpu-server-guard</span><br><span class="line"></span><br><span class="line"><span class="comment"># 基础安装（保护 tailscaled + 启用 earlyoom）</span></span><br><span class="line"><span class="built_in">sudo</span> bash scripts/install.sh</span><br><span class="line"></span><br><span class="line"><span class="comment"># 进阶示例：追加自定义白名单 + 忽略短按电源键</span></span><br><span class="line"><span class="built_in">sudo</span> bash scripts/install.sh \</span><br><span class="line">  --mem 4,2 \</span><br><span class="line">  --swap 10,5 \</span><br><span class="line">  --extra-avoid <span class="string">&quot;rclone,gdrive_autosync,gdrive_cron_sync,sync_to_gdrive&quot;</span> \</span><br><span class="line">  --ignore-power-key</span><br></pre></td></tr></table></figure>
+
+<p>首次部署建议先加 <code>--dry-run</code> 预览生成参数，确认无误后再正式执行。</p>
+<h3 id="2-一键巡检状态与资源占用"><a href="#2-一键巡检状态与资源占用" class="headerlink" title="2. 一键巡检状态与资源占用"></a>2. 一键巡检状态与资源占用</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">bash scripts/status.sh</span><br></pre></td></tr></table></figure>
+
+<h3 id="3-卸载与还原"><a href="#3-卸载与还原" class="headerlink" title="3. 卸载与还原"></a>3. 卸载与还原</h3><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 移除配置并停用 earlyoom（保留软件包）</span></span><br><span class="line"><span class="built_in">sudo</span> bash scripts/uninstall.sh</span><br><span class="line"></span><br><span class="line"><span class="comment"># 彻底卸载 earlyoom 软件包</span></span><br><span class="line"><span class="built_in">sudo</span> bash scripts/uninstall.sh --purge-earlyoom</span><br></pre></td></tr></table></figure>
+
+<h2 id="作为-Agent-Skill-使用"><a href="#作为-Agent-Skill-使用" class="headerlink" title="作为 Agent Skill 使用"></a>作为 Agent Skill 使用</h2><p>仓库根目录内置标准 <code>SKILL.md</code>，直接软链或复制到 Agent Skills 目录即可（兼容 Antigravity、Claude Code、Codex 等）：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">mkdir</span> -p ~/.gemini/config/skills</span><br><span class="line"><span class="built_in">ln</span> -s <span class="string">&quot;<span class="subst">$(pwd)</span>&quot;</span> ~/.gemini/config/skills/gpu-server-guard</span><br></pre></td></tr></table></figure>
+
+<p>加载后直接对 AI 助手说：</p>
+<blockquote>
+<p>「帮我检查这台服务器的断连风险并配好 OOM 保护」</p>
+</blockquote>
+<p>Agent 会先执行 <code>scripts/status.sh</code> 扫描当前环境、自动识别你的后台守护脚本，再给出定制化的安装命令并验证生效结果。</p>
+<h2 id="常用参数说明（scripts-install-sh）"><a href="#常用参数说明（scripts-install-sh）" class="headerlink" title="常用参数说明（scripts/install.sh）"></a>常用参数说明（<code>scripts/install.sh</code>）</h2><table>
+<thead>
+<tr>
+<th align="left">参数</th>
+<th align="left">默认值</th>
+<th align="left">说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>--mem &lt;term,kill&gt;</code></td>
+<td align="left"><code>4,2</code></td>
+<td align="left">可用内存百分比触发阈值（SIGTERM, SIGKILL）</td>
+</tr>
+<tr>
+<td align="left"><code>--swap &lt;term,kill&gt;</code></td>
+<td align="left"><code>10,5</code></td>
+<td align="left">剩余 Swap 百分比触发阈值（SIGTERM, SIGKILL）</td>
+</tr>
+<tr>
+<td align="left"><code>--report &lt;seconds&gt;</code></td>
+<td align="left"><code>3600</code></td>
+<td align="left"><code>earlyoom</code> 日志汇报间隔（秒）</td>
+</tr>
+<tr>
+<td align="left"><code>--avoid &lt;regex&gt;</code></td>
+<td align="left"><code>systemd|sshd|sshd-session|tailscaled|tmux</code></td>
+<td align="left">覆盖默认白名单正则</td>
+</tr>
+<tr>
+<td align="left"><code>--extra-avoid &lt;list&gt;</code></td>
+<td align="left">空</td>
+<td align="left">逗号分隔的额外白名单进程名</td>
+</tr>
+<tr>
+<td align="left"><code>--no-tailscale</code></td>
+<td align="left">关</td>
+<td align="left">跳过 <code>tailscaled</code> 保护</td>
+</tr>
+<tr>
+<td align="left"><code>--ignore-power-key</code></td>
+<td align="left">关</td>
+<td align="left">忽略短按机箱电源键关机</td>
+</tr>
+<tr>
+<td align="left"><code>--dry-run</code></td>
+<td align="left">关</td>
+<td align="left">仅预览配置，不修改系统</td>
+</tr>
+</tbody></table>
+</div>
+    
+    <section class="article-cta px-box" aria-label="作者与联系方式">
+      <div class="article-cta-body">
+        <div class="article-cta-title">交流与讨论</div>
+        <p>我是 Ella，平时记录 <strong>AI Agent、全栈开发与效率工具</strong> 的学习与实践过程。如果你对这篇内容有任何想法或建议，欢迎随时联系交流。</p>
+      </div>
+      <div class="article-cta-actions">
+        
+        <a class="px-btn px-btn--primary px-btn--sm" href="mailto:19375564788@qq.com"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span>发送邮件</span></a>
+        <button type="button" class="px-btn px-btn--sm" data-copy-email="19375564788@qq.com">复制邮箱</button>
+        
+        <a class="px-btn px-btn--sm" href="https://github.com/abcElla" target="_blank" rel="noopener noreferrer"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4 1-4-2-6-2m12 5v-4a3.5 3.5 0 0 0-1-3c3-.3 6-1.5 6-6a5 5 0 0 0-1.4-3.5A4.5 4.5 0 0 0 18.5 2S17.3 1.7 15 3.4a12 12 0 0 0-6 0C6.7 1.7 5.5 2 5.5 2a4.5 4.5 0 0 0-.1 3.5A5 5 0 0 0 4 9c0 4.5 3 5.7 6 6a3.5 3.5 0 0 0-1 3v4"/></svg><span>GitHub</span></a>
+      </div>
+    </section>
+    
+    <footer class="article-footer"><a href="/archives/">继续阅读</a></footer>
+  </article>
+  <aside class="article-toc" aria-label="文章目录"><h2>文章目录</h2><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%A7%A3%E5%86%B3%E4%BB%80%E4%B9%88%E7%97%9B%E7%82%B9%EF%BC%9F"><span class="toc-text">解决什么痛点？</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%A0%B8%E5%BF%83%E5%8A%9F%E8%83%BD"><span class="toc-text">核心功能</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%A1%B9%E7%9B%AE%E7%BB%93%E6%9E%84"><span class="toc-text">项目结构</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%BF%AB%E9%80%9F%E5%BC%80%E5%A7%8B"><span class="toc-text">快速开始</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E4%B8%80%E9%94%AE%E5%AE%89%E8%A3%85%E4%B8%8E%E9%85%8D%E7%BD%AE"><span class="toc-text">1. 一键安装与配置</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E4%B8%80%E9%94%AE%E5%B7%A1%E6%A3%80%E7%8A%B6%E6%80%81%E4%B8%8E%E8%B5%84%E6%BA%90%E5%8D%A0%E7%94%A8"><span class="toc-text">2. 一键巡检状态与资源占用</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E5%8D%B8%E8%BD%BD%E4%B8%8E%E8%BF%98%E5%8E%9F"><span class="toc-text">3. 卸载与还原</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BD%9C%E4%B8%BA-Agent-Skill-%E4%BD%BF%E7%94%A8"><span class="toc-text">作为 Agent Skill 使用</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%B8%B8%E7%94%A8%E5%8F%82%E6%95%B0%E8%AF%B4%E6%98%8E%EF%BC%88scripts-install-sh%EF%BC%89"><span class="toc-text">常用参数说明（scripts&#x2F;install.sh）</span></a></li></ol></aside>
+</div>
+  </div>
+</div>
+</main>
+  <footer class="site-footer"><div><a class="footer-brand" href="/">Ella的闯关记录</a></div><div><a href="/atom.xml">RSS</a><span>© 2026 Ella</span></div></footer>
+  <dialog id="global-search-modal" class="px-modal search-modal" data-search-modal data-index="/assets/search-index.json" aria-label="全站搜索">
+    <div class="search-modal-head">
+      <div class="search-modal-title">
+        <svg class="px-icon px-header-svg" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="4" y="2" width="5" height="2"/><rect x="2" y="4" width="2" height="5"/><rect x="9" y="4" width="2" height="5"/><rect x="4" y="9" width="5" height="2"/><rect x="10" y="10" width="2" height="2"/><rect x="12" y="12" width="2" height="2"/></svg>
+        <h2>全站搜索</h2>
+      </div>
+      <button type="button" class="px-btn px-btn--sm" data-search-close aria-label="关闭搜索">关闭</button>
+    </div>
+    <form class="search-form" role="search">
+      <label class="sr-only" for="modal-search-query">关键词</label>
+      <input id="modal-search-query" name="q" type="search" placeholder="搜索标题、正文或题目，例如 LRU" autocomplete="off">
+      <label class="sr-only" for="modal-search-section">栏目</label>
+      <select id="modal-search-section" name="section">
+        <option value="">全部内容</option>
+        <option value="algorithms">算法笔记</option>
+        <option value="notes">技术笔记</option>
+        <option value="projects">项目实践</option>
+        <option value="journal">随记</option>
+      </select>
+      <label class="sr-only" for="modal-search-tag">标签</label>
+      <select id="modal-search-tag" name="tag">
+        <option value="">全部标签</option>
+      </select>
+    </form>
+    <p class="search-status" role="status" aria-live="polite"></p>
+    <button class="button button-outline search-retry" type="button" hidden>重试加载</button>
+    <div class="search-results search-modal-results"></div>
+  </dialog>
+</body>
+</html>
