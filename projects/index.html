@@ -60,12 +60,50 @@
     
     
     <div class="project-filter-bar" role="group" aria-label="项目类型筛选">
-      <button type="button" class="px-btn px-btn--sm is-active" data-project-filter="all" aria-pressed="true">全部 (3)</button>
-      <button type="button" class="px-btn px-btn--sm" data-project-filter="system" aria-pressed="false">完整系统 (1)</button>
+      <button type="button" class="px-btn px-btn--sm is-active" data-project-filter="all" aria-pressed="true">全部 (4)</button>
+      <button type="button" class="px-btn px-btn--sm" data-project-filter="system" aria-pressed="false">完整系统 (2)</button>
       <button type="button" class="px-btn px-btn--sm" data-project-filter="tool" aria-pressed="false">开源小工具 (2)</button>
     </div>
     
     <div class="project-showcase" data-project-showcase>
+      
+      <article class="project-item px-box" data-project-kind="system">
+        <span class="px-check-badge" title="已完成" aria-hidden="true"><svg class="px-icon px-check-svg" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="12" y="3" width="2" height="2"/><rect x="10" y="5" width="2" height="2"/><rect x="8" y="7" width="2" height="2"/><rect x="6" y="9" width="2" height="2"/><rect x="4" y="7" width="2" height="2"/><rect x="2" y="5" width="2" height="2"/></svg></span>
+        
+        <a class="project-cover" href="/projects/gpu-lab-copilot/"><img src="/images/projects/gpu-lab-copilot.png" alt="GLCopilot：实验室 GPU 服务器算力监控、防崩调度与 AI Ops 平台" loading="lazy"></a>
+        
+        <div class="project-body">
+          <div class="post-meta">
+            <span class="project-kind-pill project-kind-pill--system">完整系统</span>
+            <span class="meta-separator">/</span>
+            <time datetime="2026-12-30T12:18:00.000Z">2026.12.30</time>
+          </div>
+          <h2><a href="/projects/gpu-lab-copilot/">GLCopilot：实验室 GPU 服务器算力监控、防崩调度与 AI Ops 平台</a></h2>
+          <div class="px-hp-bar" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          <p>面向多人共享 Linux / GPU 服务器的科研算力监控、防崩实验调度与 AI Ops Copilot 平台，统一编排 OOM 防断连护盾、双轨增量云端备份与原生 ReAct 智能体。</p>
+          
+          <div class="project-highlights">
+            
+            <span class="project-highlight-chip"><strong>解决痛点</strong>：多人共享 GPU 算力监控、防撞车调度与故障排查</span>
+            
+            <span class="project-highlight-chip"><strong>底层整合</strong>：统一编排 gpu-server-guard 护盾 + rclone 双轨云端备份</span>
+            
+            <span class="project-highlight-chip"><strong>防崩调度</strong>：AI 预评估 + 资源闸门排队 + 防覆盖准入 + 崩溃冷却恢复</span>
+            
+            <span class="project-highlight-chip"><strong>智能交互</strong>：Vue 3 三栏控制台 + 原生 ReAct Ops Copilot + MCP Server</span>
+            
+          </div>
+          
+          
+          <div class="post-tags"><a href="#search-tag-Vue%203" data-search-tag="Vue 3"># Vue 3</a><a href="#search-tag-Python" data-search-tag="Python"># Python</a><a href="#search-tag-AI%20Agent" data-search-tag="AI Agent"># AI Agent</a><a href="#search-tag-MCP" data-search-tag="MCP"># MCP</a><a href="#search-tag-GPU%E6%9C%8D%E5%8A%A1%E5%99%A8" data-search-tag="GPU服务器"># GPU服务器</a><a href="#search-tag-%E6%9C%8D%E5%8A%A1%E5%99%A8%E8%BF%90%E7%BB%B4" data-search-tag="服务器运维"># 服务器运维</a></div>
+          
+          <div class="project-links">
+            <a class="px-btn px-btn--primary" href="/projects/gpu-lab-copilot/">阅读项目详情</a>
+            <a class="px-btn" href="https://github.com/abcElla/gpu-lab-copilot" target="_blank" rel="noopener noreferrer">源码仓库</a>
+            
+          </div>
+        </div>
+      </article>
       
       <article class="project-item px-box project-item--no-cover" data-project-kind="tool">
         <span class="px-check-badge" title="已完成" aria-hidden="true"><svg class="px-icon px-check-svg" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="12" y="3" width="2" height="2"/><rect x="10" y="5" width="2" height="2"/><rect x="8" y="7" width="2" height="2"/><rect x="6" y="9" width="2" height="2"/><rect x="4" y="7" width="2" height="2"/><rect x="2" y="5" width="2" height="2"/></svg></span>
@@ -93,7 +131,7 @@
           </div>
           
           
-          <div class="post-tags"><a href="#search-tag-Linux" data-search-tag="Linux"># Linux</a><a href="#search-tag-GPU%E6%9C%8D%E5%8A%A1%E5%99%A8" data-search-tag="GPU服务器"># GPU服务器</a><a href="#search-tag-earlyoom" data-search-tag="earlyoom"># earlyoom</a><a href="#search-tag-Tailscale" data-search-tag="Tailscale"># Tailscale</a><a href="#search-tag-Agent%20Skill" data-search-tag="Agent Skill"># Agent Skill</a><a href="#search-tag-%E6%9C%8D%E5%8A%A1%E5%99%A8%E8%BF%90%E7%BB%B4" data-search-tag="服务器运维"># 服务器运维</a></div>
+          <div class="post-tags"><a href="#search-tag-GPU%E6%9C%8D%E5%8A%A1%E5%99%A8" data-search-tag="GPU服务器"># GPU服务器</a><a href="#search-tag-%E6%9C%8D%E5%8A%A1%E5%99%A8%E8%BF%90%E7%BB%B4" data-search-tag="服务器运维"># 服务器运维</a><a href="#search-tag-Linux" data-search-tag="Linux"># Linux</a><a href="#search-tag-earlyoom" data-search-tag="earlyoom"># earlyoom</a><a href="#search-tag-Tailscale" data-search-tag="Tailscale"># Tailscale</a><a href="#search-tag-Agent%20Skill" data-search-tag="Agent Skill"># Agent Skill</a></div>
           
           <div class="project-links">
             <a class="px-btn px-btn--primary" href="/2026/12/29/gpu-server-guard/">查看工具与用法</a>
@@ -129,7 +167,7 @@
           </div>
           
           
-          <div class="post-tags"><a href="#search-tag-Agent%20Skill" data-search-tag="Agent Skill"># Agent Skill</a><a href="#search-tag-%E6%9C%8D%E5%8A%A1%E5%99%A8%E8%BF%90%E7%BB%B4" data-search-tag="服务器运维"># 服务器运维</a><a href="#search-tag-Rclone" data-search-tag="Rclone"># Rclone</a><a href="#search-tag-Google%20Drive" data-search-tag="Google Drive"># Google Drive</a><a href="#search-tag-%E5%BC%80%E6%BA%90%E5%B0%8F%E5%B7%A5%E5%85%B7" data-search-tag="开源小工具"># 开源小工具</a><a href="#search-tag-AI%20Agent" data-search-tag="AI Agent"># AI Agent</a></div>
+          <div class="post-tags"><a href="#search-tag-%E6%9C%8D%E5%8A%A1%E5%99%A8%E8%BF%90%E7%BB%B4" data-search-tag="服务器运维"># 服务器运维</a><a href="#search-tag-Agent%20Skill" data-search-tag="Agent Skill"># Agent Skill</a><a href="#search-tag-Rclone" data-search-tag="Rclone"># Rclone</a><a href="#search-tag-Google%20Drive" data-search-tag="Google Drive"># Google Drive</a><a href="#search-tag-%E5%BC%80%E6%BA%90%E5%B0%8F%E5%B7%A5%E5%85%B7" data-search-tag="开源小工具"># 开源小工具</a><a href="#search-tag-AI%20Agent" data-search-tag="AI Agent"># AI Agent</a></div>
           
           <div class="project-links">
             <a class="px-btn px-btn--primary" href="/2026/12/15/rclone-dual-track-backup-skill/">查看工具与用法</a>
@@ -167,7 +205,7 @@
           </div>
           
           
-          <div class="post-tags"><a href="#search-tag-Flutter" data-search-tag="Flutter"># Flutter</a><a href="#search-tag-Spring%20Boot" data-search-tag="Spring Boot"># Spring Boot</a><a href="#search-tag-Spring%20AI" data-search-tag="Spring AI"># Spring AI</a><a href="#search-tag-AI%20Agent" data-search-tag="AI Agent"># AI Agent</a></div>
+          <div class="post-tags"><a href="#search-tag-AI%20Agent" data-search-tag="AI Agent"># AI Agent</a><a href="#search-tag-Flutter" data-search-tag="Flutter"># Flutter</a><a href="#search-tag-Spring%20Boot" data-search-tag="Spring Boot"># Spring Boot</a><a href="#search-tag-Spring%20AI" data-search-tag="Spring AI"># Spring AI</a></div>
           
           <div class="project-links">
             <a class="px-btn px-btn--primary" href="/projects/yanji/">阅读项目详情</a>

@@ -4,9 +4,25 @@
   <subtitle>记录思考，积累成长</subtitle>
   <link href="https://abcella.github.io/atom.xml" rel="self"/>
   <link href="https://abcella.github.io/"/>
-  <updated>2026-12-29T15:10:20.785Z</updated>
+  <updated>2026-12-30T12:53:00.000Z</updated>
   <id>https://abcella.github.io/</id>
   <author><name>Ella</name></author>
+  <entry>
+    <title>技巧</title>
+    <link href="https://abcella.github.io/notion/4463db4f4b7c80f89723e13cc120ef8b/"/>
+    <id>https://abcella.github.io/notion/4463db4f4b7c80f89723e13cc120ef8b/</id>
+    <published>2026-12-30T12:49:00.000Z</published>
+    <updated>2026-12-30T12:53:00.000Z</updated>
+    <summary type="text">不要把二分仅仅看作是在有序数组里找数字，二分的本质是在具有单调性的定义域内，寻找满足性质的边界。</summary>
+  </entry>
+  <entry>
+    <title>GLCopilot：实验室 GPU 服务器算力监控、防崩调度与 AI Ops 平台</title>
+    <link href="https://abcella.github.io/projects/gpu-lab-copilot/"/>
+    <id>https://abcella.github.io/projects/gpu-lab-copilot/</id>
+    <published>2026-12-30T12:18:00.000Z</published>
+    <updated>2026-12-30T12:21:21.554Z</updated>
+    <summary type="text">面向多人共享 Linux / GPU 服务器的科研算力监控、防崩实验调度与 AI Ops Copilot 平台，统一编排 OOM 防断连护盾、双轨增量云端备份与原生 ReAct 智能体。</summary>
+  </entry>
   <entry>
     <title>gpu-server-guard：GPU 服务器防 OOM 假死与 SSH/Tailscale 断连一键防护工具</title>
     <link href="https://abcella.github.io/2026/12/29/gpu-server-guard/"/>
@@ -52,7 +68,7 @@
     <link href="https://abcella.github.io/notion/4373db4f4b7c801c8148c4cf1c22f608/"/>
     <id>https://abcella.github.io/notion/4373db4f4b7c801c8148c4cf1c22f608/</id>
     <published>2026-12-15T12:53:00.000Z</published>
-    <updated>2026-12-29T12:21:00.000Z</updated>
+    <updated>2026-12-30T12:48:00.000Z</updated>
     <summary type="text">要计算 sumRange(left, right)，则需要计算数组 nums 在下标 right 和下标 left - 1 的前缀和，然后计算两个前缀和的差。</summary>
   </entry>
   <entry>
@@ -212,7 +228,7 @@
     <link href="https://abcella.github.io/notion/3f93db4f4b7c8000b487ca9b9dc621d2/"/>
     <id>https://abcella.github.io/notion/3f93db4f4b7c8000b487ca9b9dc621d2/</id>
     <published>2026-10-14T12:27:00.000Z</published>
-    <updated>2026-12-15T12:53:00.000Z</updated>
+    <updated>2026-12-30T12:49:00.000Z</updated>
     <summary type="text">算法学习：从 Notion 同步的学习笔记与相关子页面。</summary>
   </entry>
   <entry>
@@ -230,13 +246,5 @@
     <published>2026-10-05T08:51:00.000Z</published>
     <updated>2026-11-26T01:58:00.000Z</updated>
     <summary type="text">八股学习：从 Notion 同步的学习笔记与相关子页面。</summary>
-  </entry>
-  <entry>
-    <title>Redis</title>
-    <link href="https://abcella.github.io/notion/3f03db4f4b7c80a3869df105b0deb324/"/>
-    <id>https://abcella.github.io/notion/3f03db4f4b7c80a3869df105b0deb324/</id>
-    <published>2026-10-05T04:15:00.000Z</published>
-    <updated>2026-10-14T03:13:00.000Z</updated>
-    <summary type="text">Redis是一个基于内存的高性能Key-Value数据库。在工程实践中，我们主要利用它极其快速的读写能力（QPS可达10万+）来做缓存，同时利用它丰富的数据结构来实现复杂的业务逻辑（如排行榜、计数器）。</summary>
   </entry>
 </feed>
